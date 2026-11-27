@@ -1,0 +1,71 @@
+# Pages CMS — admin for adding work to the site.
+# Open https://app.pagescms.org, sign in with GitHub, pick this repository,
+# then choose "Projects". Saving commits to GitHub and Vercel republishes the site.
+
+media:
+  input: assets/img/work
+  output: /assets/img/work
+
+content:
+  - name: projects
+    label: Projects
+    type: file
+    path: data/projects.json
+    format: json
+    fields:
+      - name: projects
+        label: Projects (the first 3 show on the home page)
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Project title
+            type: string
+            required: true
+          - name: client
+            label: Client name
+            type: string
+            required: true
+          - name: slug
+            label: Page address (short, lowercase-with-dashes, unique — e.g. acme-cafe-rebrand)
+            type: string
+            required: true
+          - name: year
+            label: Year
+            type: string
+          - name: tags
+            label: Services (also the filters on the Work page)
+            type: select
+            options:
+              multiple: true
+              values: [Strategy, Branding, Websites, E-commerce, Social Media, Content, Meta Ads, Google Ads, Google Business Profile, Video, AI Video, AEO & GEO, Data & Analytics]
+          - name: image
+            label: Cover photo (landscape, about 1400 × 930 px)
+            type: image
+            required: true
+          - name: summary
+            label: One-line summary (shown on the card)
+            type: text
+            options:
+              maxlength: 160
+          - name: challenge
+            label: The challenge
+            type: text
+          - name: approach
+            label: What we did
+            type: text
+          - name: outcome
+            label: The outcome (real results only)
+            type: text
+          - name: deliverables
+            label: Deliverables
+            type: string
+            list: true
+          - name: hidden
+            label: Hide from the site
+            type: boolean
+            default: false
+          - name: sample
+            label: Placeholder (shows a "Sample" tag)
+            type: boolean
+            default: false

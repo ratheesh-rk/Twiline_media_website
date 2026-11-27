@@ -1,0 +1,167 @@
+{
+  "projects": [
+    {
+      "hidden": false,
+      "sample": false,
+      "slug": "ghar-decor-palette-online-store",
+      "title": "An online store for a home textiles brand",
+      "client": "Ghar Decor Palette",
+      "year": "",
+      "tags": [
+        "Websites",
+        "E-commerce"
+      ],
+      "summary": "A warm, easy to browse online store for bedsheets, comforters and home linen, delivering across India.",
+      "image": "assets/img/work/ghar-website",
+      "challenge": "",
+      "approach": "Ghar is a home textiles store in Palakkad, Kerala. We designed and built an online store that feels like walking into their shop: soft colours, big product photography and collections for every room. Customers can browse by category, find the current offers on the home page and check out securely, with delivery across India.",
+      "outcome": "",
+      "deliverables": [
+        "Online store design and build",
+        "Product categories and collections",
+        "Offers and new arrivals sections",
+        "Secure checkout",
+        "Mobile layout"
+      ]
+    },
+    {
+      "hidden": false,
+      "sample": false,
+      "slug": "trident-mea-website",
+      "title": "A website for a technology company in the UAE",
+      "client": "Trident MEA Technologies",
+      "year": "",
+      "tags": [
+        "Websites"
+      ],
+      "summary": "A clear, trustworthy website for an IT and cybersecurity company serving the Middle East and Africa.",
+      "image": "assets/img/work/trident-mea-website",
+      "challenge": "",
+      "approach": "Trident MEA works across cybersecurity, IT infrastructure, healthcare technology and customer experience. We organised that range into clear practice pages, so each type of buyer can find what is relevant to them quickly, and gave every page an easy way to talk to an expert.",
+      "outcome": "",
+      "deliverables": [
+        "Website design and build",
+        "Practice and solution pages",
+        "Healthcare and biomedical section",
+        "Talk to an expert enquiry flow"
+      ]
+    },
+    {
+      "hidden": false,
+      "sample": false,
+      "slug": "gplus-fitness-social-media-ads",
+      "title": "Content, social media and ads for a fitness equipment brand",
+      "client": "Gplus Fitness Equipments",
+      "year": "",
+      "tags": [
+        "Social Media",
+        "Content",
+        "Meta Ads"
+      ],
+      "summary": "Regular content, a well kept Instagram and Meta ads for a gym and fitness equipment supplier.",
+      "image": "assets/img/work/gplus-cover",
+      "challenge": "",
+      "approach": "Gplus supplies cardio, strength and play equipment to gyms and homes. We plan and create their content, run their Instagram and manage their Meta ads, so the right buyers keep seeing their equipment.",
+      "outcome": "",
+      "deliverables": [
+        "Content planning and creatives",
+        "Instagram management",
+        "Meta ads"
+      ]
+    },
+    {
+      "hidden": false,
+      "sample": false,
+      "slug": "saafora-website",
+      "title": "A website for an interior and exterior solutions company",
+      "client": "SAAFORA",
+      "year": "",
+      "tags": [
+        "Websites"
+      ],
+      "summary": "A calm, premium website that explains eight specialist services and shows the finished projects behind them.",
+      "image": "assets/img/work/saafora-website",
+      "challenge": "",
+      "approach": "SAAFORA, part of SMG Group, handles everything from façades, glass and windows to ceilings, partitions and interiors. We built a website that presents all of it as one team with one standard: a full screen video opening, a simple four step approach, a clear page for each of the eight solution areas, and a projects section that leads into an enquiry.",
+      "outcome": "",
+      "deliverables": [
+        "Website design and build",
+        "Pages for eight solution areas",
+        "Projects gallery",
+        "Video hero",
+        "Enquiry flow"
+      ]
+    },
+    {
+      "hidden": false,
+      "sample": false,
+      "year": "",
+      "challenge": "",
+      "outcome": "",
+      "slug": "orgo-club-business-dashboard",
+      "title": "A dashboard and CRM to run a mushroom farm",
+      "client": "The Orgo Club",
+      "tags": [
+        "Data & Analytics",
+        "Websites"
+      ],
+      "summary": "One place to run the whole business: sales, money, production, stock, customers and subscriptions.",
+      "image": "assets/img/work/orgo-club-crm",
+      "approach": "The Orgo Club grows oyster mushrooms and makes products like mushroom pickle and dosa batter. We built them a custom dashboard and CRM that runs the whole business in one place. The team can see sales, collections, expenses and profit at a glance, record harvests and production batches, get alerts when stock or raw materials run low, and manage customers, subscriptions, deliveries and daily tasks.",
+      "deliverables": [
+        "Custom business dashboard",
+        "Sales, expenses and profit tracking",
+        "Production and harvest records",
+        "Stock and inventory alerts",
+        "Customers, subscriptions and deliveries",
+        "Tasks and calendar"
+      ]
+    },
+    {
+      "hidden": false,
+      "sample": false,
+      "year": "",
+      "challenge": "",
+      "outcome": "",
+      "slug": "zerozec-prelaunch",
+      "title": "Getting a new brand ready for launch",
+      "client": "Zero Zec",
+      "tags": [
+        "Data & Analytics",
+        "Content",
+        "Video"
+      ],
+      "summary": "Data, tech, content and the launch marketing plan for a brand before it goes live.",
+      "image": "assets/img/work/zerozec-cover",
+      "approach": "Zero Zec is getting ready to launch, and we are working with them on the groundwork: the data and tech setup behind the business, content and video, and the digital marketing plan for launch day and the weeks after.",
+      "deliverables": [
+        "Data and analytics setup",
+        "Tech solutions",
+        "Content and video",
+        "Launch marketing plan"
+      ]
+    },
+    {
+      "hidden": false,
+      "sample": false,
+      "year": "",
+      "challenge": "",
+      "outcome": "",
+      "slug": "new-alumin-palace-content",
+      "title": "Content and video for a local business",
+      "client": "New Alumin Palace",
+      "tags": [
+        "Content",
+        "Video"
+      ],
+      "summary": "Content and video for a Palakkad business, made for Instagram.",
+      "image": "assets/img/work/new-alumin-palace-cover",
+      "approach": "We created content and video for New Alumin Palace in Palakkad, made to show their work clearly on Instagram and give people a reason to stop scrolling.",
+      "deliverables": [
+        "Content creation",
+        "Video production and editing",
+        "Instagram posts"
+      ]
+    }
+  ]
+}
