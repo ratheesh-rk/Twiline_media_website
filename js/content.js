@@ -13,15 +13,19 @@ window.TWILINE = {
   /* ── Contact & integrations ─────────────────────────────────── */
   config: {
     email: 'twilinemedia@gmail.com',
-    whatsapp: '919995243891',              // country code + number, digits only
-    phoneDisplay: '+91 99952 43891',
+    whatsapp: '918848648277',              // country code + number, digits only
+    phoneDisplay: '+91 88486 48277',
 
     // Booking link (Calendly, Cal.com…). Empty = "Book a call" goes to the contact page.
     bookingUrl: '',
 
-    // Contact form: free access key from https://web3forms.com (sends enquiries to your email).
-    // Empty = the form opens the visitor's email app with everything filled in.
-    web3formsKey: '',
+    // Contact form, first one that is set wins:
+    //  1. googleScriptUrl: Web app URL of scripts/contact-form.gs (Google Apps Script in the
+    //     twilinemedia@gmail.com account). Emails the brief from our own Gmail and saves it to a sheet.
+    //  2. web3formsKey: Web3Forms access key (public by design).
+    //  3. Otherwise FormSubmit to the email above.
+    googleScriptUrl: 'https://script.google.com/macros/s/AKfycbwyxjZOoZy1-Nv6jge1NsCuOj1ZNYVUht0I759FqQA6RSND4z3AwYYbr4GgDXRr-Sn8/exec',
+    web3formsKey: '6e25009a-7e16-4c3d-b807-0a327a689941',
 
     // Google Analytics 4 measurement ID, e.g. 'G-XXXXXXXXXX'.
     // Empty = no analytics. When set, visitors are asked for consent first.

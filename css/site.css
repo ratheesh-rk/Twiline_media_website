@@ -1066,3 +1066,38 @@ p { text-wrap: pretty; }
 address, .fc-addr { font-style: normal; }
 .fc-addr { line-height: 1.5; }
 .side-list address { text-align: right; font-size: 14px; line-height: 1.5; font-weight: 500; max-width: 250px; }
+
+/* ── SEO hero: descriptive H1 with a small location line above it */
+.hero-kicker {
+  font-family: var(--ff-mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 1.25rem;
+}
+.hero-h1.hero-h1-seo { font-size: clamp(42px, 4.8vw, 78px); line-height: 1; }
+@media (max-width: 640px) {
+  .hero-h1.hero-h1-seo { font-size: clamp(36px, 10vw, 50px); }
+  .hero-kicker { font-size: 11px; }
+}
+
+/* ── Service pages */
+.crumbs { display: flex; flex-wrap: wrap; gap: .5rem; font-size: 14px; color: var(--muted); margin-bottom: 1.5rem; }
+.crumbs a { color: inherit; text-decoration: none; }
+.crumbs a:hover { color: var(--dark); }
+.crumbs [aria-current] { color: var(--dark); }
+.svc-ctas { margin-top: 2rem; }
+.svc-more-h { font-family: var(--ff-display); font-weight: 500; font-size: 24px; margin-bottom: 1rem; }
+.svc-more { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; padding: 0; }
+.svc-more a {
+  display: inline-block; padding: .55rem 1rem; border: 1px solid var(--border); border-radius: 999px;
+  font-size: 15px; color: var(--dark); text-decoration: none; transition: background .3s var(--ease), border-color .3s var(--ease);
+}
+.svc-more a:hover { background: #fff; border-color: var(--dark); }
+
+/* Project tags link to the matching service page */
+.case-tags a { font-family: var(--ff-mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; padding: 6px 12px; border-radius: 100px; border: 1px solid var(--border); color: inherit; text-decoration: none; transition: border-color .3s var(--ease), background .3s var(--ease); }
+.case-tags a:hover { border-color: var(--dark); background: #fff; }
+
+/* Footer: Explore, Services and Get in touch side by side on wider screens */
+@media (min-width: 761px) { .footer-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+#mf-conviction { white-space: nowrap; }
+@media (min-width: 761px) { .footer-top { grid-template-columns: 1fr 1.5fr; } }
+.fc-addr { font-size: 14px; color: rgba(238,236,231,.75); margin-bottom: .7rem; }

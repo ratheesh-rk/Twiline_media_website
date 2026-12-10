@@ -63,8 +63,11 @@
     ? `<img src="${esc(base)}" alt="${esc(alt)}" loading="lazy" width="720" height="480">`
     : `<img src="${esc(base)}-sm.webp" srcset="${esc(base)}-sm.webp 720w, ${esc(base)}.webp 1400w" sizes="${sizes}" alt="${esc(alt)}" loading="lazy" width="720" height="480">`;
 
+  // every project has its own static page (built by scripts/build-projects.js)
+  const projectUrl = p => `work-${encodeURIComponent(p.slug)}.html`;
+
   function workCard(p) {
-    return `<a class="work-card reveal" href="project.html?p=${encodeURIComponent(p.slug)}" data-tags="${esc((p.tags || []).join('|'))}">
+    return `<a class="work-card reveal" href="${projectUrl(p)}" data-tags="${esc((p.tags || []).join('|'))}">
       <div class="work-media">${img(p.image, '', '(max-width: 900px) 92vw, 33vw')}${sampleTag(p)}</div>
       <div class="work-body">
         <div class="work-meta"><span>${esc(p.client)}</span><span>${esc((p.tags || []).join(' · '))}</span></div>
@@ -75,7 +78,13 @@
   }
 
   const wp = $('[data-render="work-preview"]');
-  if (wp) wp.innerHTML = projects.slice(0, 3).map(workCard).join('');
+  if (wp) {
+    // optional data-tags="Websites|E-commerce" shows only matching projects (used on service pages)
+    const want = (wp.dataset.tags || '').split('|').filter(Boolean);
+    const list = want.length ? projects.filter(p => (p.tags || []).some(t => want.includes(t))) : projects;
+    wp.innerHTML = list.slice(0, Number(wp.dataset.limit) || 3).map(workCard).join('');
+    if (!list.length) { const sec = wp.closest('[data-hide-empty]'); if (sec) sec.hidden = true; }
+  }
 
   const wg = $('[data-render="work-grid"]');
   if (wg) {
@@ -157,7 +166,7 @@
           ${section('The outcome', p.outcome)}
           ${(p.deliverables || []).length ? `<div class="case-block reveal"><h2>Deliverables</h2><ul class="case-list">${p.deliverables.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>` : ''}
         </div>
-        ${next && next !== p ? `<a class="case-next" href="project.html?p=${encodeURIComponent(next.slug)}"><span>Next project</span><strong>${esc(next.title)} — ${esc(next.client)} →</strong></a>` : ''}`);
+        ${next && next !== p ? `<a class="case-next" href="${projectUrl(next)}"><span>Next project</span><strong>${esc(next.title)} — ${esc(next.client)} →</strong></a>` : ''}`);
     }
   }
 
@@ -179,21 +188,42 @@
       if (!form.checkValidity()) { form.reportValidity(); return; }
       const d = Object.fromEntries(new FormData(form));
       const subject = `New brief from ${d.name}${d.company ? ' (' + d.company + ')' : ''} — ${d.topic}`;
-      if (CFG.web3formsKey) {
+      // Google Apps Script (emails from our own Gmail + saves to a sheet) when set,
+      // then Web3Forms when a key is set, otherwise FormSubmit
+      if (CFG.googleScriptUrl || CFG.web3formsKey || CFG.email) {
         const btn = $('button[type="submit"]', form);
         btn.disabled = true; status.textContent = 'Sending…'; status.className = 'form-status';
         try {
-          const res = await fetch('https://api.web3forms.com/submit', {
-            method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ access_key: CFG.web3formsKey, subject, from_name: 'Twiline website', ...d }),
-          });
+          const { botcheck, consent, ...fields } = d;
+          const res = CFG.googleScriptUrl
+            // URL-encoded body keeps this a "simple" request, so no CORS preflight
+            ? await fetch(CFG.googleScriptUrl, { method: 'POST', body: new URLSearchParams(fields) })
+            : CFG.web3formsKey
+            ? await fetch('https://api.web3forms.com/submit', {
+                // Same as the Web3Forms sample: send the form as FormData with the access key added
+                method: 'POST',
+                body: (() => {
+                  const fd = new FormData();
+                  Object.entries(fields).forEach(([k, v]) => fd.append(k, v));
+                  fd.append('access_key', CFG.web3formsKey);
+                  fd.append('subject', subject);
+                  fd.append('from_name', 'Twiline website');
+                  return fd;
+                })(),
+              })
+            : await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(CFG.email), {
+                method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({ _subject: subject, _template: 'table', _replyto: fields.email, ...fields }),
+              });
           const out = await res.json();
-          if (!out.success) throw new Error(out.message || 'Failed');
+          if (!res.ok || !(out.success === true || out.success === 'true')) throw new Error(out.message || 'Failed');
           form.reset();
-          status.textContent = 'Thanks — your brief is on its way. We’ll be in touch soon.';
+          status.textContent = 'Thank you. Your brief has been sent and we will be in touch soon.';
           status.classList.add('ok');
         } catch (err) {
-          status.textContent = 'Something went wrong. Please email us at ' + (CFG.email || '') + '.';
+          status.innerHTML = 'Your brief could not be sent just now. Please try again in a few minutes, or reach us at '
+            + `<a href="mailto:${CFG.email}">${CFG.email}</a>`
+            + (CFG.whatsapp ? ` or on <a href="https://wa.me/${CFG.whatsapp}" target="_blank" rel="noopener">WhatsApp</a>` : '') + '.';
           status.classList.add('err');
         } finally { btn.disabled = false; }
       } else {
@@ -550,7 +580,7 @@
     function heroIn(delay) {
       gsap.timeline({ delay, defaults: { ease: 'expo.out' } })
         .to(heroLines, { yPercent: 0, duration: 1.3, stagger: 0.09 }, 0.05)
-        .add(() => $('.thread-word').classList.add('drawn'), 0.85)
+        .add(() => { const t = $('.thread-word'); if (t) t.classList.add('drawn'); }, 0.85)
         .to(['.hero-sub', '.hero-ctas'], { y: 0, opacity: 1, duration: 1.1, stagger: 0.1 }, 0.45)
         .to(cardsIn, { y: 0, opacity: 1, scale: 1, duration: 1.5, stagger: { each: 0.08, from: 'center' } }, 0.25)
         .to('.hero-badge', { scale: 1, rotation: 0, opacity: 1, duration: 1.3, ease: 'back.out(1.6)' }, 0.8)
@@ -632,7 +662,7 @@
       onEnter: () => {
         gsap.to('.mf-cap', { opacity: 1, y: 0, duration: 1, ease: 'expo.out' });
         gsap.to('.mf-headline .line-in', { yPercent: 0, duration: 1.3, stagger: 0.12, ease: 'expo.out', delay: 0.1 });
-        gsap.delayedCall(1, () => $('#mf-strike').classList.add('drawn'));
+        gsap.delayedCall(1, () => { const s = $('#mf-strike'); if (s) s.classList.add('drawn'); });
       },
     });
     const para = $('#mf-words');
