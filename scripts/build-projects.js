@@ -11,16 +11,18 @@ const write = (f, s) => fs.writeFileSync(path.join(ROOT, f), s);
 
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const projects = (JSON.parse(read('data/projects.json')).projects || []).filter(p => p && p.slug && !p.hidden);
+// file on disk is work-<slug>.html; links and URLs drop ".html" (vercel.json cleanUrls)
 const pageOf = p => `work-${p.slug.toLowerCase().replace(/[^a-z0-9-]+/g, '-')}.html`;
+const urlOf = p => pageOf(p).replace(/\.html$/, '');
 
 // service page each project tag links to
 const tagPage = {
-  'Strategy': 'business-strategy.html', 'Branding': 'branding.html',
-  'Websites': 'website-design-development.html', 'E-commerce': 'website-design-development.html',
-  'Social Media': 'digital-marketing.html', 'Content': 'digital-marketing.html', 'Meta Ads': 'digital-marketing.html',
-  'Google Ads': 'digital-marketing.html', 'Google Business Profile': 'digital-marketing.html',
-  'Video': 'video-production.html', 'AI Video': 'video-production.html',
-  'AEO & GEO': 'ai-search-optimisation.html', 'Data & Analytics': 'data-analytics.html',
+  'Strategy': 'business-strategy', 'Branding': 'branding',
+  'Websites': 'website-design-development', 'E-commerce': 'website-design-development',
+  'Social Media': 'digital-marketing', 'Content': 'digital-marketing', 'Meta Ads': 'digital-marketing',
+  'Google Ads': 'digital-marketing', 'Google Business Profile': 'digital-marketing',
+  'Video': 'video-production', 'AI Video': 'video-production',
+  'AEO & GEO': 'ai-search-optimisation', 'Data & Analytics': 'data-analytics',
 };
 
 const img = (base, alt) => /\.(jpe?g|png|webp|avif|gif)$/i.test(base || '')
@@ -37,7 +39,7 @@ for (const f of fs.readdirSync(ROOT)) {
 
 projects.forEach((p, i) => {
   const file = pageOf(p);
-  const url = SITE + file;
+  const url = SITE + urlOf(p);
   const next = projects[(i + 1) % projects.length];
   const title = `${esc(p.client)}: ${esc(p.title)} | Twiline Media`;
   const desc = esc(p.summary || `${p.title} for ${p.client}, by Twiline Media.`);
@@ -57,7 +59,7 @@ projects.forEach((p, i) => {
       ${section('The outcome', p.outcome)}
       ${(p.deliverables || []).length ? `<div class="case-block reveal"><h2>Deliverables</h2><ul class="case-list">${p.deliverables.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>` : ''}
     </div>
-    ${next && next !== p ? `<a class="case-next" href="${pageOf(next)}"><span>Next project</span><strong>${esc(next.title)}: ${esc(next.client)} →</strong></a>` : ''}`;
+    ${next && next !== p ? `<a class="case-next" href="${urlOf(next)}"><span>Next project</span><strong>${esc(next.title)}: ${esc(next.client)} →</strong></a>` : ''}`;
 
   const ld = [
     { '@context': 'https://schema.org', '@type': 'CreativeWork', name: p.title, description: p.summary, url,
@@ -66,7 +68,7 @@ projects.forEach((p, i) => {
       about: p.client, keywords: (p.tags || []).join(', ') },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
-      { '@type': 'ListItem', position: 2, name: 'Work', item: SITE + 'work.html' },
+      { '@type': 'ListItem', position: 2, name: 'Work', item: SITE + 'work' },
       { '@type': 'ListItem', position: 3, name: `${p.client}: ${p.title}`, item: url }] },
   ].map(o => `  <script type="application/ld+json">\n${JSON.stringify(o, null, 1)}\n  </script>\n`).join('');
 
@@ -89,11 +91,11 @@ projects.forEach((p, i) => {
 
 // sitemap: every indexable page + every project page
 const today = new Date().toISOString().slice(0, 10);
-const pages = ['', 'work.html', 'about.html', 'contact.html',
-  'business-strategy.html', 'branding.html', 'website-design-development.html', 'digital-marketing.html',
-  'video-production.html', 'ai-search-optimisation.html', 'data-analytics.html', 'privacy.html',
-  ...projects.map(pageOf)];
-const prio = u => u === '' ? '1.0' : /^work-/.test(u) ? '0.6' : u === 'privacy.html' ? '0.2' : '0.8';
+const pages = ['', 'work', 'about', 'contact',
+  'business-strategy', 'branding', 'website-design-development', 'digital-marketing',
+  'video-production', 'ai-search-optimisation', 'data-analytics', 'privacy',
+  ...projects.map(urlOf)];
+const prio = u => u === '' ? '1.0' : /^work-/.test(u) ? '0.6' : u === 'privacy' ? '0.2' : '0.8';
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod><priority>${prio(u)}</priority></url>`).join('\n')}

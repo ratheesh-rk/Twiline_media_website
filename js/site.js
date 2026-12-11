@@ -64,7 +64,7 @@
     : `<img src="${esc(base)}-sm.webp" srcset="${esc(base)}-sm.webp 720w, ${esc(base)}.webp 1400w" sizes="${sizes}" alt="${esc(alt)}" loading="lazy" width="720" height="480">`;
 
   // every project has its own static page (built by scripts/build-projects.js)
-  const projectUrl = p => `work-${encodeURIComponent(p.slug)}.html`;
+  const projectUrl = p => `work-${encodeURIComponent(p.slug)}`; // clean URL (vercel.json cleanUrls)
 
   function workCard(p) {
     return `<a class="work-card reveal" href="${projectUrl(p)}" data-tags="${esc((p.tags || []).join('|'))}">
