@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const SITE = 'https://twilinemediawebsite.vercel.app/'; // change to the real domain when it is connected
+const SITE = 'https://www.twilinemedia.com/'; // change to the real domain when it is connected
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const write = (f, s) => fs.writeFileSync(path.join(ROOT, f), s);
 
