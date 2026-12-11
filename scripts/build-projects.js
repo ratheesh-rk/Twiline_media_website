@@ -82,7 +82,7 @@ projects.forEach((p, i) => {
   h = setMeta(h, /<meta property="og:url" content="[^"]*">/, url);
   h = setMeta(h, /<meta name="twitter:title" content="[^"]*">/, title);
   h = setMeta(h, /<meta name="twitter:description" content="[^"]*">/, desc);
-  h = h.replace('  <link rel="icon" href="favicon.svg" type="image/svg+xml">\n', '  <link rel="icon" href="favicon.svg" type="image/svg+xml">\n' + ld);
+  h = h.replace('  <link rel="icon" href="/favicon.svg" type="image/svg+xml">\n', '  <link rel="icon" href="/favicon.svg" type="image/svg+xml">\n' + ld);
   h = h.replace('<article class="case" data-render="project">', '<article class="case">');
   h = h.replace(/\s*<p class="case-missing" hidden>[\s\S]*?<\/p>/, body);
   h = h.replace('<!-- generated -->', '');
