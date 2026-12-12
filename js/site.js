@@ -571,14 +571,28 @@
     gsap.set(heroLines, { yPercent: 112 });
     gsap.set('.mf-headline .line-in', { yPercent: 112 });
     gsap.set(['.hero-h1', '.mf-headline'], { visibility: 'visible' });
-    gsap.set(['.hero-sub', '.hero-ctas'], { y: 24, opacity: 0 });
+    gsap.set(['.hero-kicker', '.hero-sub', '.hero-ctas'], { y: 24, opacity: 0 });
     gsap.set('.hero-strip', { y: 16, opacity: 0 });
     gsap.set('.hero-badge', { scale: 0.4, rotation: -60, opacity: 0 });
     $$('.hc').forEach(c => gsap.set(c, { rotation: baseRot[key(c)] }));
     gsap.set(cardsIn, { y: 140, opacity: 0, scale: 0.94 });
 
+    // Wait for the web font and the card photos (max ~1.2s) so nothing reflows or pops in mid-animation
+    const imgUrls = $$('.hc-img').map(el => (el.style.backgroundImage.match(/url\(['"]?([^'")]+)/) || [])[1]).filter(Boolean);
+    const assetsReady = Promise.race([
+      Promise.all([
+        document.fonts ? document.fonts.ready : Promise.resolve(),
+        ...imgUrls.map(src => new Promise(res => { const i = new Image(); i.onload = i.onerror = res; i.src = src; })),
+      ]),
+      new Promise(res => setTimeout(res, 1200)),
+    ]);
+
     function heroIn(delay) {
+      assetsReady.then(() => heroTimeline(delay));
+    }
+    function heroTimeline(delay) {
       gsap.timeline({ delay, defaults: { ease: 'expo.out' } })
+        .to('.hero-kicker', { y: 0, opacity: 1, duration: 1 }, 0)
         .to(heroLines, { yPercent: 0, duration: 1.3, stagger: 0.09 }, 0.05)
         .add(() => { const t = $('.thread-word'); if (t) t.classList.add('drawn'); }, 0.85)
         .to(['.hero-sub', '.hero-ctas'], { y: 0, opacity: 1, duration: 1.1, stagger: 0.1 }, 0.45)

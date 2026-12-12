@@ -337,22 +337,23 @@ body.menu-open .wa-float { opacity: 0; pointer-events: none; }
   .hero-h1 { font-size: clamp(40px, 11.5vw, 58px); }
   .hero-sub { font-size: 16px; }
   .hero-ctas { margin-bottom: 2.25rem; }
-  .hero-visual { height: 380px; }
-  .hc-a, .hc-e { display: none; }
-  .hc-c { width: 62%; height: 80%; left: 19%; top: 4%; }
-  .hc-b, .hc-d { width: 44%; height: 40%; }
-  .hc-b { left: 0; }
-  .hc-d { right: 0; }
-  .hc-text-card { padding: 1rem; }
-  .hero-badge { width: 96px; height: 96px; left: calc(50% - 48px); bottom: -4%; }
-  .hero-badge text { font-size: 8px; }
-  .badge-mark { width: 28px; }
+  /* Phones: photo collage on top (all five cards), text and buttons below */
+  #hero { padding-top: calc(var(--nav-h) + 10px + 1.25rem); }
+  .hero-grid { gap: 2.75rem; }
+  .hero-visual { order: -1; height: min(112vw, 420px); }
+  .hc-c { width: 52%; height: 70%; left: 24%; top: 11%; }
+  .hc-a { width: 37%; height: 42%; left: 0; top: 0; }
+  .hc-e { width: 37%; height: 42%; right: 0; top: 5%; }
+  .hc-b { width: 40%; height: 33%; left: -1%; bottom: 6%; }
+  .hc-d { width: 40%; height: 33%; right: -1%; bottom: 12%; }
+  .hc-face { border-radius: 6px; }
+  .hc-label { display: none; } /* overlapping cards would cut the captions off; photos read better clean */
+  .hc-text-card { padding: .8rem; }
+  .hc-stat-label { font-size: 8px; margin-bottom: .4rem; }
+  .hc-quote-text { font-size: 16px; }
   .strip-label { display: none; }
   .hero-strip { padding-left: 0; }
   .strip-list li { font-size: 17px; gap: 1.1rem; padding-right: 1.1rem; }
-  .hero-visual { height: 330px; }
-  .hero-badge { width: 84px; height: 84px; left: calc(50% - 42px); }
-  .hero-badge text { font-size: 7px; }
 }
 
 /* ── MANIFESTO ───────────────────────────────────────── */
@@ -1016,6 +1017,7 @@ h2 em, .footer-tag em { font-style: italic; }
   .js:not(.no-motion) .reveal-lines { visibility: hidden; }
   .js:not(.no-motion) .reveal { opacity: 0; }
   .js:not(.no-motion) .hero-steps,
+  .js:not(.no-motion) .hero-kicker,
   .js:not(.no-motion) .hero-sub,
   .js:not(.no-motion) .hero-ctas,
   .js:not(.no-motion) .hc-in,
