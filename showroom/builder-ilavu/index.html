@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ilavu Homes: apartments and villas in Palakkad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="styles.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="home">
+<header class="top" id="top"></header>
+<main>
+<section class="hero"><img src="images/hero.jpg" alt="A two storey house with palm trees"><div><h1>Homes in Palakkad, built to be lived in.</h1><p>Apartments and villas. See the plans, check the monthly payment, then come and see the site.</p><p class="act"><a class="btn" href="visit.html">Book a site visit</a><a class="btn line" href="projects.html">See projects</a></p></div></section>
+<section class="sec" id="projects"><h2>Projects</h2><div class="tabs" id="tabs"></div><div class="cards" id="cards"></div></section>
+<section class="sec story"><img src="images/family.jpg" alt="A family at home on a festival day" loading="lazy"><div><h2>See the plan before you pay</h2><p>Every home here has a drawn plan with room sizes. Put two side by side and see what the extra bedroom costs you in space elsewhere.</p><p class="act"><a class="btn line" href="projects.html#compare">Compare plans</a></p></div></section>
+<section class="sec steps"><h2>How buying works</h2><ol><li><h3>Visit the site</h3><p>Walk the plot and see the building work for yourself.</p></li><li><h3>Choose your unit</h3><p>Pick the floor and plan, and ask for the written price.</p></li><li><h3>Check the papers</h3><p>Ask for the RERA registration, approvals and title documents.</p></li><li><h3>Book and follow progress</h3><p>Pay by stage, against the schedule in your agreement.</p></li></ol></section>
+<section class="sec loan" id="loan"><h2>Home loan calculator</h2><p class="muted">An estimate only. Your bank sets the real rate and the amount it will lend. The figures filled in are examples, not prices.</p>
+<div class="loanbox"><form class="form" id="emi"><label class="full">Price of the home (₹)<input name="price" type="number" min="100000" step="100000" value="5000000" inputmode="numeric"></label><label class="full">Down payment (₹)<input name="down" type="number" min="0" step="50000" value="1000000" inputmode="numeric"></label><label>Interest, % a year<input name="rate" type="number" min="0" max="30" step="0.05" value="8.5" inputmode="decimal"></label><label>Years<input name="years" type="number" min="1" max="30" value="20" inputmode="numeric"></label></form>
+<div><div id="emiout" aria-live="polite"></div><details><summary>Year by year</summary><div class="scroll" id="years"></div></details></div></div></section>
+<section class="sec" id="team"><h2>Who you will deal with</h2><div class="team" id="people"></div></section>
+<section class="sec qa"><h2>Common questions</h2><div id="faq"></div></section>
+<section class="band"><img src="images/aerial.jpg" alt="Green fields and houses seen from above" loading="lazy"><div><h2>Come and walk the site</h2><p>Pick a day and a time. Visits run Tuesday to Sunday.</p><a class="btn" href="visit.html">Choose a time</a></div></section>
+</main>
+<footer id="foot"></footer>
+<script src="kit.js"></script>
+<script src="logic.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

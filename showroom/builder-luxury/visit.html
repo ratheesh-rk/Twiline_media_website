@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Book a site visit, Mandaram</title>
+<meta name="description" content="Pick a day and time to visit the site in Thevara.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="styles.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="visit">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top"></header>
+<main id="main">
+<section class="sec split">
+  <div>
+    <h1>Book a site visit</h1>
+    <p class="lead">About forty minutes: the site, the plans and the written price for the home you like.</p>
+    <form id="book" class="fields" novalidate>
+      <label>Your name<input name="who" autocomplete="name" required maxlength="60"></label>
+      <label>Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="16"></label>
+      <label class="wide">Home you want to see<select name="home"></select></label>
+      <label class="wide">Day<input name="date" type="date" required></label>
+      <p class="wide muted" id="dayhint" aria-live="polite"></p>
+      <fieldset class="wide"><legend>Time</legend><div class="pills" id="slots"></div></fieldset>
+      <label class="wide">Anything we should know (optional)<textarea name="note" rows="3" maxlength="300"></textarea></label>
+      <p class="wide err" id="err" role="alert"></p>
+      <button class="btn wide">Request this visit</button>
+    </form>
+  </div>
+  <figure><img src="../_builder/img/dining.jpg" alt="Dining table laid for six beside a wooden door" loading="lazy"><figcaption>Representative image</figcaption></figure>
+</section>
+</main>
+<footer id="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="logic.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

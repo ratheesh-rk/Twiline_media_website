@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Airport pickup request: Neermaruthu Ayurveda House</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gentium+Book+Plus:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="pickup">
+<div data-head></div>
+<main id="main">
+
+<div class="wrap page-top"><h1>Airport pickup</h1><p class="lead">A house car can meet you at Kochi or Coimbatore. Send your flight details and we will confirm the driver by phone.</p></div>
+<section class="sec" style="padding-top:20px"><div class="wrap day-grid">
+<div><form id="f" novalidate><div class="fields">
+<label>Airport<select name="airport" data-label="Airport"></select></label>
+<label>Flight number<input name="flight" data-label="Flight" maxlength="20" autocomplete="off"></label>
+<label>Arrival date<input name="date" data-label="Arrival date" type="date"></label>
+<label>Landing time<input name="time" data-label="Landing time" type="time"></label>
+<label>Passengers<select name="pax" data-label="Passengers"><option>1</option><option>2</option><option>3</option></select></label>
+<label>Luggage pieces<select name="bags" data-label="Luggage"><option>1</option><option selected>2</option><option>3</option><option>4 or more</option></select></label>
+<label>Your name<input name="who" data-label="Name" autocomplete="name" maxlength="80"></label>
+<label>Phone<input name="phone" data-label="Phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></label>
+<label class="full">Anything the driver should know<textarea name="note" data-label="Note" rows="3" maxlength="300" placeholder="For example, help needed with walking"></textarea></label></div>
+<p class="error" id="err" role="alert"></p><button class="btn">Request pickup</button></form></div>
+<aside class="box"><h3>Fares, one way</h3><dl class="sum" id="fares"></dl><p class="small">Sample fares for one car. Journey times depend on traffic. Pay at the house.</p><p><a class="tap" href="stay.html">Not booked yet? Estimate your stay</a></p></aside>
+</div></section>
+</main>
+<div data-foot></div>
+<script src="../_kit/kit.js"></script><script src="data.js"></script><script src="app.js"></script>
+<script>
+const { $, q, check, filled, phoneOk } = App;
+const f = $("#f"), today = Kit.isoDay(0);
+f.elements.airport.innerHTML = HOUSE.airports.map(a => `<option value="${a.name}" data-id="${a.id}">${a.name}</option>`).join("");
+const a = HOUSE.airports.find(x => x.id === q.get("airport")); if (a) f.elements.airport.value = a.name;
+f.elements.date.min = today;
+$("#fares").innerHTML = HOUSE.airports.map(x => `<div><dt>${x.name}<br><span class="small">${x.time}</span></dt><dd>${Kit.inr(x.price)}</dd></div>`).join("");
+f.onsubmit = e => {
+  e.preventDefault();
+  const bad = check(f, [
+    ["flight", filled, "Enter your flight number."],
+    ["date", el => el.value >= today, "Choose your arrival date, today or later."],
+    ["time", filled, "Enter the landing time."],
+    ["who", filled, "Enter your name."],
+    ["phone", phoneOk, "Enter a phone number with 10 to 13 digits."]
+  ]);
+  $("#err").textContent = bad;
+  if (bad) return;
+  const data = {};
+  [...f.elements].forEach(el => { if (el.dataset.label && el.value.trim()) data[el.dataset.label] = el.value.trim(); });
+  Kit.confirm(f, Kit.save("pickup", data), { title: "Pickup requested", text: "We will confirm the driver and car by phone. The car is not booked until then.", again: "Request another car" });
+};
+</script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

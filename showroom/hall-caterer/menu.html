@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Menu details: Virunnu Catering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body>
+<div data-head></div>
+<main id="main">
+<div id="page"></div>
+</main>
+<div data-foot></div>
+<script src="../_kit/kit.js"></script><script src="data.js"></script><script src="logic.js"></script><script src="app.js"></script>
+<script>
+const { $, e, inr, q, img, mark, menu, card } = App;
+const m = BIZ.menus.find(x => x.id === q.get("id"));
+if (!m) {
+  $("#page").innerHTML = `<section class="wrap"><h1>Menu not found</h1><p class="lead">That menu is not on our list.</p><a class="btn" href="menus.html">See all menus</a></section>`;
+} else {
+  document.title = `${m.name}: Virunnu Catering`;
+  const dishes = m.dishes.map(id => BIZ.dishes.find(d => d.id === id)), nv = Calc.hasNonveg(m.dishes);
+  $("#page").innerHTML = `<section class="dhead"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="menus.html">Menus</a> / <a href="menus.html?cuisine=${m.cuisine}">${BIZ.cuisines[m.cuisine]}</a></nav>
+    <h1>${e(m.name)}</h1><p>${e(m.line)}</p><p class="tag">${mark(nv)}${nv ? "Has non-veg dishes" : "All vegetarian"} · ${e(m.meal)} · ${e(m.serve)}</p></div></section>
+  <section class="wrap detail"><div class="leafsheet"><h2>What is served</h2>${Object.entries(BIZ.courses).map(([id, name]) => { const l = dishes.filter(d => d.course === id); return l.length ? `<div class="course"><h3>${name}</h3><ul>${l.map(d => `<li>${mark(d.nonveg)}${e(d.name)}</li>`).join("")}</ul></div>` : ""; }).join("")}</div>
+    <aside>${img(m.img, m.alt, "shot")}<div class="box"><h2>Price per plate</h2><table><thead><tr><th scope="col">Guests</th><th scope="col">Per plate</th></tr></thead><tbody>${[50, 100, 250, 500, 1000].map((g, i, a) => { const p = Calc.quote(m.dishes, g, g); return `<tr><td>${g}${a[i + 1] ? ` to ${a[i + 1] - 1}` : " or more"}</td><td>${inr(nv ? p.nonvegPlate : p.vegPlate)}</td></tr>`; }).join("")}</tbody></table>
+    <p class="small">Sample prices before tax. Includes leaf or plate, water and serving. Transport depends on the place.</p>
+    <p class="stack"><a class="btn" href="book.html?menu=${m.id}">Book this menu</a><a class="btn line" href="build.html?preset=${m.id}">Change the dishes</a><a class="btn line" href="tasting.html?menu=${m.id}">Taste it first</a></p></div></aside></section>
+  <section class="band"><div class="wrap"><h2>More ${BIZ.cuisines[m.cuisine]} menus</h2><div class="cards">${BIZ.menus.filter(x => x.cuisine === m.cuisine && x.id !== m.id).map(card).join("")}</div></div></section>`;
+}
+</script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

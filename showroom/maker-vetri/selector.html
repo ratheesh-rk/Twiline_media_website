@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pump selector | Vetri Flow Pumps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="selector">
+<main id="main">
+<div class="page-h"><div class="wrap"><h1>Pump selector</h1><p>Enter the total head and the flow you need. Models whose curve reaches that point are listed, closest fit first.</p></div></div>
+<div class="wrap pad split"><div>
+<form class="form" id="sel" novalidate style="grid-template-columns:1fr">
+<label>Total head (m)<input name="h" type="number" min="1" step="any" inputmode="decimal" required></label>
+<label>Flow<input name="q" type="number" min="1" step="any" inputmode="decimal" required></label>
+<label>Flow unit<select name="unit"><option value="lpm">Litres per minute</option><option value="m3h">Cubic metres per hour</option></select></label>
+<label>Supply<select name="phase"><option value="">Any phase</option><option value="Single">Single phase</option><option value="Three">Three phase</option></select></label>
+<button class="btn">Show models</button></form>
+<details><summary>Work out the head</summary><form id="est" class="form" novalidate style="grid-template-columns:1fr">
+<label>Water level to pump (m)<input name="lift" type="number" min="0" step="any" value="3"></label>
+<label>Pump to delivery point, height (m)<input name="rise" type="number" min="0" step="any" value="12"></label>
+<label>Total pipe length (m)<input name="run" type="number" min="0" step="any" value="50"></label>
+<button class="btn ghost">Estimate head</button><p id="estout" role="status" class="small">Adds 10% of pipe length for friction. A rough guide only.</p></form></details></div>
+<div><div id="results" aria-live="polite"><figure class="photo"><img src="images/farm.jpg" alt="Aerial view of paddy fields among trees" width="1200" height="800"><figcaption>Results appear here.</figcaption></figure></div><div id="tray" hidden></div></div></div>
+</main>
+<script src="kit.js"></script>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

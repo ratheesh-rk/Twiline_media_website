@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tile, paint and roofing calculators, Nila Build Mart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="styles.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="calculators">
+<header class="top" id="top"></header>
+<main>
+<div class="block"><h1>Quantity calculators</h1><p class="lead">Estimates to help you ask. We check the sizes before you order.</p>
+<p class="jump"><a href="#tiles">Tiles</a><a href="#paint">Paint</a><a href="#roof">Roofing</a></p>
+<section class="calc" id="tiles"><img src="images/tiles.jpg" alt="A tiled bathroom floor and wall" loading="lazy"><div><h2>Tiles</h2><form class="fields"><label>Room length (ft)<input name="len" type="number" min="1" max="1000" step="any" value="14" inputmode="decimal" required></label><label>Room width (ft)<input name="width" type="number" min="1" max="1000" step="any" value="12" inputmode="decimal" required></label><label class="full">Tile size<select name="size"><option value="600x600x4">600 × 600 mm, 4 a box</option><option value="600x1200x2">600 × 1200 mm, 2 a box</option><option value="800x800x3">800 × 800 mm, 3 a box</option><option value="300x450x6">300 × 450 mm, 6 a box</option></select></label><label>Extra for cuts and breakage (%)<input name="waste" type="number" min="0" max="30" step="any" value="8" inputmode="decimal" required></label></form><div class="result" aria-live="polite"></div></div></section>
+<section class="calc" id="paint"><img src="images/paint.jpg" alt="A living room with a painted terracotta wall" loading="lazy"><div><h2>Paint</h2><form class="fields"><label>Room length (ft)<input name="len" type="number" min="1" max="1000" step="any" value="14" inputmode="decimal" required></label><label>Room width (ft)<input name="width" type="number" min="1" max="1000" step="any" value="12" inputmode="decimal" required></label><label>Wall height (ft)<input name="height" type="number" min="1" max="40" step="any" value="10" inputmode="decimal" required></label><label>Coats<input name="coats" type="number" min="1" max="4" step="1" value="2" inputmode="decimal" required></label><label>Doors<input name="doors" type="number" min="0" max="20" step="1" value="1" inputmode="decimal" required></label><label>Windows<input name="windows" type="number" min="0" max="30" step="1" value="2" inputmode="decimal" required></label><label>Sq ft per litre, one coat<input name="coverage" type="number" min="40" max="200" step="any" value="120" inputmode="decimal" required></label><label class="check"><input type="checkbox" name="ceiling"> Paint the ceiling too</label></form><div class="result" aria-live="polite"></div></div></section>
+<section class="calc" id="roof"><img src="images/roof.jpg" alt="A house with a sloping roof" loading="lazy"><div><h2>Roofing</h2><p class="small">For a plain two-slope roof. Lay the sheets from ridge to eave.</p><form class="fields"><label>Building length (ft)<input name="len" type="number" min="1" max="1000" step="any" value="30" inputmode="decimal" required></label><label>Building width (ft)<input name="width" type="number" min="1" max="1000" step="any" value="20" inputmode="decimal" required></label><label>Slope (degrees)<input name="pitch" type="number" min="0" max="60" step="any" value="20" inputmode="decimal" required></label><label>Overhang each side (ft)<input name="overhang" type="number" min="0" max="8" step="any" value="1.5" inputmode="decimal" required></label><label>Cover width of one sheet (m)<input name="cover" type="number" min="0.3" max="1.5" step="any" value="1.0" inputmode="decimal" required></label></form><div class="result" aria-live="polite"></div></div></section></div>
+</main>
+<footer id="foot"></footer>
+<script src="kit.js"></script>
+<script src="calc.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

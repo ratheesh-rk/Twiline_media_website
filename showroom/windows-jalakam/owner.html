@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Owner view | Jalakam Windows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="owner">
+<header id="top"></header>
+<main id="main">
+<div id="owner"></div>
+</main>
+<footer id="foot"></footer>
+<script src="kit.js"></script>
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="common.js"></script>
+<script>
+Kit.owner(document.getElementById("owner"), { title: "Quote requests", summary: list => {
+  const open = list.filter(r => !["Closed", "Cancelled"].includes(r.status));
+  const value = open.reduce((a, r) => a + Number(String(r.data["Rough price"] || "0").split(" to ")[0].replace(/\D/g, "")), 0);
+  return `<div><b>${Kit.inr(value)}</b><span>Open requests, lower figure</span></div>`;
+} });
+</script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

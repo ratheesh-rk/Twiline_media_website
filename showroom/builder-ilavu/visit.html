@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Book a site visit, Ilavu Homes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="styles.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="visit">
+<header class="top" id="top"></header>
+<main>
+<section class="sec booking"><div><h1>Book a site visit</h1><p>Choose the project, a day and a free time. About 45 minutes on site. We are closed on Mondays.</p>
+<form id="book" class="form">
+<label>Project<select name="project"></select></label><label>Plan you like<select name="plan"></select></label>
+<fieldset class="full"><legend>Day</legend><div class="days" id="days"></div></fieldset>
+<fieldset class="full"><legend>Time</legend><div class="slots" id="slots"></div></fieldset>
+<label>Your name<input name="who" required autocomplete="name"></label><label>Phone<input name="phone" type="tel" required pattern="[0-9 +]{10,15}" inputmode="tel" autocomplete="tel" title="10 digit mobile number"></label>
+<label>How many people<select name="people"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5 or more</option></select></label><label>Anything we should know<input name="note"></label>
+<p class="full err" id="err" role="alert"></p><button class="btn">Request this visit</button></form></div>
+<aside id="summary" aria-live="polite"></aside></section>
+</main>
+<footer id="foot"></footer>
+<script src="kit.js"></script>
+<script src="logic.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

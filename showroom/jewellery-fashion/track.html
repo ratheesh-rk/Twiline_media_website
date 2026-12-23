@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track your order | Tilora</title>
+<meta name="description" content="See the status of your order with the reference and phone number.">
+<meta name="theme-color" content="#8a1c50">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="track">
+<main id="main" tabindex="-1">
+
+<div class="wrap narrow"><h1>Track your order</h1><p>Enter the reference from your order confirmation and the phone number you gave.</p>
+<form id="trackf" class="fields panel"><label>Order reference<input name="ref" required autocapitalize="characters" autocomplete="off" placeholder="O1001"></label><label>Phone number<input name="phone" required type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14"></label><button class="btn">Track order</button><p class="meta">To try it with sample data, use reference O1001 and phone 0000000000.</p></form>
+<div id="result" role="status"></div></div>
+
+</main>
+<script src="../_kit/kit.js"></script>
+<script src="../_jewel/store.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

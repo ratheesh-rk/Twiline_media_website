@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A programme day by day: Neermaruthu Ayurveda House</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gentium+Book+Plus:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="programmes">
+<div data-head></div>
+<main id="main">
+
+<div class="wrap detail-top" id="top"></div>
+<section class="sec white"><div class="wrap"><h2>Day by day</h2><p class="sub">Tap a day to see its hours. Yellow days are rest days. Timings are a sample and shift a little with therapy bookings.</p>
+<div class="days" id="days" role="group" aria-label="Days of the stay"></div></div></section>
+<section class="sec"><div class="wrap day-grid"><div aria-live="polite"><h2 id="dtitle"></h2><p class="sub" id="dnote"></p><ol class="sched" id="sched"></ol></div>
+<aside class="box sticky" id="side"></aside></div></section>
+</main>
+<div data-foot></div>
+<script src="../_kit/kit.js"></script><script src="data.js"></script><script src="app.js"></script>
+<script>
+const { $, q, img, setUrl } = App;
+const p = HOUSE.programmes.find(x => x.id === q.get("id")) || HOUSE.programmes[0];
+let day = Math.min(p.days, Math.max(1, parseInt(q.get("day"), 10) || 2));
+document.title = `${p.name}: ${HOUSE.full}`;
+$("#top").innerHTML = `<div><p><a class="tap" href="programmes.html">All programmes</a></p><h1>${p.name}</h1><p class="lead">${p.line}</p><p>${p.fits}</p><div class="row"><a class="btn" href="questionnaire.html?days=${p.days}">Ask for a consultation</a><a class="btn line" href="stay.html?prog=${p.id}">Choose a room</a></div></div><div class="ph">${img(p.img, p.alt)}</div>`;
+const i = HOUSE.programmes.indexOf(p) + 1;
+$("#side").innerHTML = `<h3>What is included</h3><dl class="sum">${HOUSE.compare.slice(0, -1).map(r => `<div><dt>${r[0]}</dt><dd style="white-space:normal">${r[i]}</dd></div>`).join("")}</dl><p class="total"><span>${Kit.inr(p.fee)}</span></p><p class="small">Care and meals for one guest. Room is extra. Sample price.</p><p class="row">${HOUSE.programmes.filter(x => x !== p).map(x => `<a class="btn line" href="programme.html?id=${x.id}">${x.days} days</a>`).join("")}</p>`;
+const draw = () => {
+  $("#days").innerHTML = Array.from({ length: p.days }, (_, n) => { const k = HOUSE.dayKind(p.days, n + 1); return `<button type="button" data-day="${n + 1}" data-kind="${k}" aria-pressed="${n + 1 === day}" aria-label="Day ${n + 1}, ${HOUSE.kinds[k].label}">${n + 1}<small>${HOUSE.kinds[k].label}</small></button>`; }).join("");
+  const k = HOUSE.kinds[HOUSE.dayKind(p.days, day)];
+  $("#dtitle").textContent = `Day ${day}: ${k.title.toLowerCase()}`;
+  $("#dnote").textContent = k.note;
+  $("#sched").innerHTML = k.plan.map(([t, a]) => `<li><time>${t}</time><span>${a}</span></li>`).join("");
+};
+$("#days").onclick = e => { const b = e.target.closest("[data-day]"); if (!b) return; day = +b.dataset.day; setUrl({ id: p.id, day }); draw(); $(`#days [data-day="${day}"]`).focus(); };
+draw();
+</script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

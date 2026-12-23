@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Request fit, size set or pre-production samples.">
+<title>Sample request | Noolvari Knits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="sample">
+<main id="main">
+<div class="wrap pad split"><div><h1>Request a sample</h1><p class="lead">Choose up to five styles. Sample charges and courier costs are confirmed before anything is sent.</p>
+<form class="form" id="sample"><fieldset class="wide"><legend>Styles</legend><div class="ticks" id="choices"></div></fieldset>
+<label>Sample type<select name="type" data-label="Sample type" required><option>Fit sample</option><option>Size set</option><option>Fabric swatches only</option><option>Pre-production sample</option></select></label><label>Size<select name="size" data-label="Size" required><option>M (adult)</option><option>S (adult)</option><option>L (adult)</option><option>Full size set</option><option>Kids or baby, see notes</option></select></label>
+<label>Name<input name="name" data-label="Name" autocomplete="name" required pattern=".*\S.*" maxlength="80"></label><label>Company<input name="company" data-label="Company" autocomplete="organization" required maxlength="100"></label><label>Email<input name="email" data-label="Email" type="email" autocomplete="email" required maxlength="100"></label><label>Phone with country code<input name="phone" data-label="Phone" type="tel" autocomplete="tel" required pattern="[0-9+\(\) \-]{7,20}" title="7 to 20 digits, spaces or +"></label><label>Country<input name="country" data-label="Country" autocomplete="country-name" required maxlength="60"></label><label>Your courier account (optional)<input name="courier" data-label="Courier account" maxlength="60"></label><label class="wide">Delivery address<textarea name="address" data-label="Delivery address" rows="3" required maxlength="300" autocomplete="street-address"></textarea></label><label class="wide">Notes (optional)<textarea name="notes" data-label="Notes" rows="3" maxlength="600"></textarea></label><p class="err wide" role="alert"></p><p class="wide"><button class="btn">Send sample request</button></p></form></div>
+<aside><figure><img src="../_maker/img/garment07.jpg" alt="Close view of hands stitching white fabric with a needle" width="1400" height="933" loading="lazy"></figure><h2>What each sample is for</h2><dl class="defs"><dt>Fit sample</dt><dd>Checks shape and measurements on one size.</dd><dt>Size set</dt><dd>Checks grading across all sizes.</dd><dt>Fabric swatches</dt><dd>Checks hand feel and weight.</dd><dt>Pre-production</dt><dd>Bulk fabric and trims, approved before cutting.</dd></dl></aside></div>
+</main>
+<script src="../_kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

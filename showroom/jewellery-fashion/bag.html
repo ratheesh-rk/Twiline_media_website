@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your cart and checkout | Tilora</title>
+<meta name="description" content="Cart, offers and checkout. Demo, no payment taken.">
+<meta name="theme-color" content="#8a1c50">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="bag">
+<main id="main" tabindex="-1">
+
+<div class="wrap"><h1>Your cart</h1>
+<div class="empty" id="empty" hidden><p>Your cart is empty.</p><a class="btn" href="shop.html">Shop all pieces</a></div>
+<div class="cart" id="cart">
+<div id="cart-side"><div class="progs" id="progs"></div><ul class="lines" id="lines"></ul><p><a href="shop.html">Add more pieces</a></p></div>
+<div class="panel"><div id="sums"></div>
+<form id="checkout" class="fields"><h2>Checkout</h2>
+<label>Name<input name="Name" required autocomplete="name" maxlength="60" pattern=".*\S.*"></label>
+<label>Phone (10 digits)<input name="Phone" required type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel-national"></label>
+<fieldset class="mode"><legend>How you get it</legend><label><input type="radio" name="mode" value="Home delivery" checked><span>Home delivery</span></label><label><input type="radio" name="mode" value="Collect"><span>Collect from shop</span></label></fieldset>
+<label>PIN code<input name="PIN" required inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" autocomplete="postal-code"></label>
+<p id="pinout" role="status"></p>
+<label id="addr">Delivery address<textarea name="Address" required rows="3" maxlength="200" autocomplete="street-address"></textarea></label>
+<p class="meta">Demo: no online payment. Pay on delivery or at the shop.</p>
+<button class="btn">Place order</button></form></div></div></div>
+
+</main>
+<script src="../_kit/kit.js"></script>
+<script src="../_jewel/store.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

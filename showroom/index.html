@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twiline Showroom: websites and 3D configurators you can try | Twiline Media</title>
+<meta name="description" content="Working websites and 3D product configurators by Twiline Media. Open one and use it.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4f2ed;--ink:#0f0f0e;--mute:#6a6860;--rule:#d6d2c8;--accent:#ff5a1f;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:17px/1.55 "Instrument Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+h1,h2,h3,.mark{font-family:"Funnel Display",system-ui,sans-serif;font-weight:400;letter-spacing:-.025em;line-height:1.08}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:var(--pad)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px}
+.mark{font-size:19px;font-weight:500;white-space:nowrap}.mark i{font-style:normal;color:var(--accent)}
+.top a.cta{background:var(--ink);color:#fff;border-radius:8px;padding:9px 18px;font-size:15px;font-weight:500;white-space:nowrap}
+.intro{padding-block:clamp(36px,7vw,96px) 32px}
+h1{font-size:clamp(48px,8.4vw,128px);font-weight:300;letter-spacing:-.045em;line-height:.95}
+.intro p{max-width:52ch;margin-top:22px;font-size:clamp(17px,1.5vw,20px);color:var(--mute)}
+.jump{position:sticky;top:0;z-index:5;background:var(--paper);border-block:1px solid var(--rule)}
+.jump div{display:flex;gap:28px;overflow-x:auto;padding-block:14px;white-space:nowrap;font-size:15px;font-weight:500}
+.jump a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:6px}
+.part{padding-top:clamp(56px,7vw,104px)}
+.part>h2{font-size:clamp(34px,5vw,68px);font-weight:300;padding-bottom:14px;border-bottom:3px solid var(--accent)}
+.part .group{padding-top:40px}
+.part .group h3.gh{font-size:clamp(24px,2.6vw,34px)}
+.group>p{margin-bottom:24px}
+.group>p{color:var(--mute);margin:8px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,34px)}
+.site .ph{overflow:hidden;border-radius:12px;background:#ddd9cf}
+.site img{aspect-ratio:4/3;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.site:hover img{transform:scale(1.04)}
+.site h3{font-size:24px;margin-top:14px}
+.site p{color:var(--mute);font-size:15px}
+.site span{display:inline-block;margin-top:8px;font-size:15px;font-weight:600;border-bottom:2px solid var(--accent)}
+.end{margin-top:clamp(70px,9vw,130px);background:var(--ink);color:#fff;padding-block:clamp(48px,7vw,96px)}
+.end h2{font-size:clamp(32px,4.4vw,64px);font-weight:300;max-width:18ch}
+.end p{margin-top:16px;max-width:52ch;color:#ffffffb3}
+.end .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.end a{border:1.5px solid #ffffff80;border-radius:8px;padding:12px 22px;font-weight:500}
+.end a.solid{background:#fff;color:var(--ink);border-color:#fff}
+footer{padding-block:22px;font-size:14px;color:var(--mute)}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.site img{transition:none}}
+</style>
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body>
+<header class="wrap top">
+  <a class="mark" href="./">Twiline Showroom<i>.</i></a>
+  <a class="cta" href="#talk">Talk to us</a>
+</header>
+<section class="wrap intro">
+  <h1>Twiline Showroom</h1>
+  <p>Websites and 3D configurators you can use, not pictures of them. Pick your line of business, open one and try it. The brands are made up, so picture yours in their place.</p>
+</section>
+<nav class="jump" aria-label="Lines of business"><div class="wrap" id="jump"></div></nav>
+<main class="wrap" id="groups"></main>
+<section class="end" id="talk">
+  <div class="wrap">
+    <h2>Want one of these with your name on it?</h2>
+    <p>Send us your products, photos and prices. We start from the one you like and make it yours.</p>
+    <div class="row"><a class="solid" href="https://www.twilinemedia.com/contact">Start a conversation</a><a href="https://www.twilinemedia.com/work">See our client work</a></div>
+  </div>
+</section>
+<footer class="wrap">Sample brands, products and prices. Orders are not processed. Photography is representative. &copy; 2026 Twiline Media</footer>
+<script>
+const CONFIGURATOR = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://localhost:5190/" : "configurator/";
+/* [folder, brand, what it is, picture] */
+const GROUPS = [
+  ["furniture", "Furniture", "Stores for showrooms and furniture makers.", [
+    ["furniture-ikea-style", "Nordhaus", "Bright and friendly, made for selling a wide range.", "images/hero.jpg"],
+    ["furniture-luxe-editorial", "Maison Alder", "Magazine style, for design-led collections.", "images/l-warm.jpg"],
+    ["furniture-arhaus-style", "Halden", "Quiet and premium, with large room photographs.", "images/hero.jpg"],
+    ["furniture-pepperfry-style", "Nivasa", "A busy marketplace with deals and filters.", "images/s-living2.jpg"],
+    ["furniture-urbanladder-style", "Woodlane", "Clean and modern, with room tiles and EMI offers.", "images/h-living2.jpg"]]],
+  ["home", "Home and kitchen", "For homeware, kitchen, bath and bedding shops.", [
+    ["home-marlow", "Marlow & Main", "Modern classic, organised by department.", "images/kit-1.jpg"],
+    ["home-whitmore", "Whitmore & Co", "Light and calm, for bedding and bath shops.", "images/x-bed.jpg"],
+    ["home-valuemart", "Dailynest", "Low prices up front, lots of products per screen.", "images/kit-2.jpg"],
+    ["home-tarrow", "Cardinal Home", "Warm and rounded, with customer favourites.", "images/b-towels.jpg"]]],
+  ["interiors", "Interiors and kitchens", "For interior studios and modular kitchen makers.", [
+    ["interior-koodu", "Koodu Interiors", "Projects, room-by-room estimate, designers and visit booking.", "images/hero.jpg"],
+    ["interior-kitchens", "Adupu Kitchens", "A kitchen specialist with a price estimator and material comparison.", "../_interior/img/kitchen09.jpg"],
+    ["interior-villa", "Ekanta", "A villa interiors studio with a large-photo portfolio.", "../_interior/img/villa01.jpg"]]],
+  ["jewellery", "Jewellery", "For gold and diamond showrooms.", [
+    ["jewellery-kanaka", "Kanaka & Co", "A jewellery store where customers design their own ring.", "images/hero.jpg"],
+    ["jewellery-heritage", "Ponkalasam", "A gold showroom with shop by budget, gold coins and free diamond testing.", "../_jewel/img/necklace11.jpg"],
+    ["jewellery-online", "Pulari", "Daily and diamond wear with price breakup and try at home.", "../_jewel/img/ring00.jpg"],
+    ["jewellery-fashion", "Tilora", "Fashion jewellery with bundle offers and quick add.", "../_jewel/img/bride09.jpg"],
+    ["jewellery-wedding", "Chemparathi", "A wedding jeweller with a gold savings plan and bridal sets.", "../_jewel/img/earring14.jpg"]]],
+  ["materials", "Building materials", "For hardware, aluminium and fittings dealers.", [
+    ["catalogue-hardware", "Nila Build Mart", "A product catalogue where buyers ask for prices on WhatsApp.", "images/hero.jpg"],
+    ["windows-jalakam", "Jalakam Windows", "Draw each window, see a rough price and ask for a quote.", "images/hero.jpg"],
+    ["materials-tiles", "Thara Tile Gallery", "Tile filters, box calculator and laying preview.", "../_materials/img/bath14.jpg"]]],
+  ["manufacturers", "Manufacturers and exporters", "For makers of pumps, machinery, parts and garments.", [
+    ["maker-vetri", "Vetri Flow Pumps", "Pump selector, data sheets, comparison and quote requests.", "images/hero.jpg"],
+    ["maker-garments", "Noolvari Knits", "A garment exporter with a quote builder and lead time estimate.", "../_maker/img/garment06.jpg"]]],
+  ["solar", "Solar", "For rooftop solar installers.", [
+    ["solar-veyil", "Veyil Solar", "Packages, savings and loan calculator, survey booking.", "images/hero.jpg"],
+    ["solar-commercial", "Kilovar Rooftop", "Factory rooftop solar with payback and financing comparison.", "../_solar/img/solar10.jpg"]]],
+  ["clinics", "Clinics and hospitals", "For dental, eye and speciality clinics.", [
+    ["clinic-thulasi", "Thulasi Clinic", "Doctor profiles, time slots, token numbers and a front desk view.", "images/hero.jpg"],
+    ["clinic-hospital", "Neelima Hospital", "A multispeciality hospital with doctor search and health checks.", "../_clinic/img/hospital11.jpg"],
+    ["clinic-dental", "Punchiri Dental", "A dental clinic with a symptom guide and instalment calculator.", "../_clinic/img/dental00.jpg"]]],
+  ["resorts", "Resorts and retreats", "For resorts, homestays and Ayurveda centres.", [
+    ["resort-mazhakaadu", "Mazhakaadu Retreat", "Room calendar, packages, price breakdown and booking.", "images/hero.jpg"],
+    ["resort-hills", "Kolunthu Hills", "A tea garden stay with availability search and price breakdown.", "../_resort/img/hill05.jpg"],
+    ["resort-ayurveda", "Neermaruthu", "An Ayurveda centre with 7, 14 and 21 day programmes.", "../_resort/img/ayur11.jpg"]]],
+  ["schools", "Schools and colleges", "For admissions season.", [
+    ["school-akshara", "Akshara Vidyalayam", "Teachers, fees, online application and campus visits.", "images/hero.jpg"],
+    ["school-college", "Neerkonam College", "Course finder, application and status lookup.", "../_school/img/college12.jpg"],
+    ["school-coaching", "Kadavu Study Centre", "Coaching batches, demo class and study abroad budget.", "../_school/img/college08.jpg"]]],
+  ["textiles", "Silk and wedding wear", "For saree and wedding textile houses.", [
+    ["textile-pattu", "Noolu Silks", "Sarees with zoom, shortlist and video-call shopping.", "images/s00.jpg"],
+    ["silk-lookbook", "Tharika", "A bridal lookbook with private viewing and blouse stitching.", "../_silk/img/saree05.jpg"],
+    ["silk-store", "Ponmani Silks", "A large saree shop with filters, bag and order tracking.", "../_silk/img/saree08.jpg"]]],
+  ["weddings", "Wedding halls and caterers", "For halls, caterers and event firms.", [
+    ["hall-mangalyam", "Mangalyam Hall & Kitchen", "Date calendar, menu builder and booking.", "images/hero.jpg"],
+    ["hall-caterer", "Virunnu Catering", "Menus, a menu builder and date booking for caterers.", "../_hall/img/food04.jpg"]]],
+  ["pharmacy", "Pharmacies", "For a licensed pharmacy serving its own customers.", [
+    ["pharmacy-marunnu", "Thanal Medicals", "Prescription upload, refills, pickup or delivery.", "images/counter.jpg"]]],
+  ["tools", "Office tools", "For tuition centres and small schools.", [
+    ["fees-kanakku", "Kanakku", "Who has paid, reminders and receipts.", "images/tuition.jpg"]]],
+  ["builders", "Builders and property", "For apartment and villa developers.", [
+    ["plots-nilam", "Marutham Meadows", "A plot layout map with available, held and sold plots.", "images/house-villa.jpg"],
+    ["builder-ilavu", "Ilavu Homes", "Projects, plan comparison, loan estimate and site visits.", "images/hero.jpg"],
+    ["builder-luxury", "Mandaram", "One luxury project with floor selector and price sheet.", "../_builder/img/tower05.jpg"]]]
+];
+/* [product id, name, what you do, picture in _showroom] */
+const CONFIGS = [
+  ["sofa", "Modular sofa", "Seats, chaise, fabric and legs.", "sofa-dusk"],
+  ["wardrobe", "Wardrobe", "Exact size, doors and the inside.", "wardrobe-room"],
+  ["windows", "Windows, doors and blinds", "Type, size, frame and glass.", "windows"],
+  ["kitchen", "Modular kitchen", "Planned to your walls.", "kitchen"],
+  ["panels", "PVC wall panels", "Try designs on a photo of a room.", "hero"],
+  ["ring", "Ring designer", "Stone, cut, setting, metal and engraving.", "ring"],
+  ["watch", "Watch builder", "Case, dial, hands and strap.", "watch"],
+  ["solar", "Solar planner", "Size the system from your bill.", "solar"],
+  ["estate", "Flat explorer", "Unit, floor and finishes.", "estate"],
+  ["sneaker", "Sneaker designer", "Colour every panel.", "sneakers"],
+  ["laptop", "Laptop builder", "Specifications and colour.", "electronics"],
+  ["gifts", "Personalised gifts", "Mugs and bottles with a name.", "gifts"],
+  ["conveyor", "Conveyor machine", "Specify a machine for a quote.", "machines"],
+  ["bicycle", "Bicycle builder", "Gears, bars, brakes and extras.", "bicycle"]
+];
+const card = (href, img, title, text, cta) => `<a class="site" href="${href}"><div class="ph"><img src="${img}" alt="" loading="lazy"></div><h3>${title}</h3><p>${text}</p><span>${cta}</span></a>`;
+document.getElementById("jump").innerHTML = `<a href="#websites">Websites</a><a href="#configurators">3D configurators</a>` + GROUPS.map(g => `<a href="#${g[0]}">${g[1]}</a>`).join("");
+document.getElementById("groups").innerHTML =
+  `<section class="part" id="websites"><h2>Websites</h2>${GROUPS.map(([id, title, note, sites]) => `<div class="group" id="${id}"><h3 class="gh">${title}</h3><p>${note}</p><div class="grid">${sites.map(([dir, brand, text, img]) => card(`${dir}/index.html`, `${dir}/${img}`, brand, text, "Open the website")).join("")}</div></div>`).join("")}</section>` +
+  `<section class="part" id="configurators"><h2>3D configurators</h2><div class="group"><p>Your customers design the product themselves and send you exactly what they built. <a href="${CONFIGURATOR}"><u>How it works</u></a></p><div class="grid">${CONFIGS.map(([p, name, text, img]) => card(`${CONFIGURATOR}configure.html?p=${p}`, `_showroom/${img}.webp`, name, text, "Try it")).join("")}</div></div></section>`;
+if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+</script>
+</body>
+</html>

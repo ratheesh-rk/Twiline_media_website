@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Free dates and booking request: Virunnu Catering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body>
+<div data-head></div>
+<main id="main">
+<section class="wrap"><h1>Check a date and book</h1><p class="lead">We cook for at most two functions in one meal time. Choose a day to see what is free. No payment is taken on this site.</p>
+<div class="book"><div><div id="cal"></div><p class="key"><span class="k-open">Free</span><span class="k-part">Partly booked</span><span class="k-full">Full</span></p></div>
+<form id="f" novalidate class="box">
+<h2 id="day">Choose a date</h2>
+<fieldset class="meals"><legend>Meal</legend><div id="meals"></div></fieldset>
+<div class="fields">
+<label>Occasion<select name="occasion"></select></label>
+<label>Guests<input type="number" name="guests" min="50" max="2000" inputmode="numeric"></label>
+<label class="wide">Menu<select name="menu"></select></label>
+<label class="wide">Of the guests, eating non-veg<input type="number" name="nonveg" min="0" max="2000" inputmode="numeric"></label>
+<label class="wide">Town of the venue<input name="place" list="places" autocomplete="off"></label><datalist id="places"></datalist>
+<label>Your name<input name="name" autocomplete="name" maxlength="60"></label>
+<label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="16"></label>
+<label class="wide">Anything else<textarea name="note" rows="3" maxlength="400"></textarea></label></div>
+<div id="sum" aria-live="polite"></div>
+<p class="error" role="alert" tabindex="-1"></p>
+<button class="btn">Send booking request</button>
+</form></div></section>
+</main>
+<div data-foot></div>
+<script src="../_kit/kit.js"></script><script src="data.js"></script><script src="logic.js"></script><script src="app.js"></script>
+<script>
+const { $, $$, e, inr, q, long, menu, setUrl, check, phoneOk } = App;
+const f = $("#f"), el = f.elements, mine = menu.get();
+const first = Kit.isoDay(BIZ.noticeDays), last = Kit.isoDay(365);
+const valid = d => /^\d{4}-\d\d-\d\d$/.test(d || "") && d >= first && d <= last;
+let date = valid(q.get("date")) ? q.get("date") : "", meal = BIZ.meals.some(x => x.id === q.get("meal")) ? q.get("meal") : "";
+let view = (date || first).slice(0, 7);
+el.occasion.innerHTML = BIZ.occasions.map(o => `<option>${o}</option>`).join("");
+el.menu.innerHTML = (mine.ids.length ? `<option value="mine">My own menu (${mine.ids.length} dishes)</option>` : "") + BIZ.menus.map(m => `<option value="${m.id}">${e(m.name)}</option>`).join("") + `<option value="later">Decide later</option>`;
+const wanted = BIZ.menus.find(m => m.id === q.get("menu"));
+el.menu.value = wanted ? wanted.id : mine.ids.length ? "mine" : "later";
+if (wanted && !meal) meal = wanted.meal;
+el.guests.value = mine.guests; el.nonveg.value = Math.min(mine.nonveg, mine.guests);
+el.place.value = (q.get("place") || "").slice(0, 40);
+$("#places").innerHTML = Object.keys(BIZ.places).map(p => `<option value="${p}">`).join("");
+
+const ids = () => el.menu.value === "mine" ? mine.ids : BIZ.menus.find(m => m.id === el.menu.value)?.dishes || [];
+const calendar = () => {
+  const [y, mo] = view.split("-").map(Number), start = new Date(y, mo - 1, 1), count = new Date(y, mo, 0).getDate(), records = Kit.list("booking");
+  let cells = "<span></span>".repeat(start.getDay());
+  for (let d = 1; d <= count; d++) {
+    const iso = `${view}-${String(d).padStart(2, "0")}`, states = BIZ.meals.map(x => Calc.meal(records, iso, x.id));
+    const state = !valid(iso) ? "off" : states.every(s => s.full) ? "full" : states.some(s => s.events) ? "part" : "open";
+    cells += `<button type="button" data-d="${iso}" class="${state}"${state === "off" ? " disabled" : ""} aria-pressed="${iso === date}" aria-label="${e(long(iso))}, ${state === "off" ? "not open for booking" : state === "full" ? "full" : state === "part" ? "partly booked" : "free"}">${d}</button>`;
+  }
+  $("#cal").innerHTML = `<div class="calhead"><button type="button" data-step="-1" aria-label="Previous month"${view <= first.slice(0, 7) ? " disabled" : ""}>&lsaquo;</button><b>${start.toLocaleDateString("en-IN", { month: "long", year: "numeric" })}</b><button type="button" data-step="1" aria-label="Next month"${view >= last.slice(0, 7) ? " disabled" : ""}>&rsaquo;</button></div>
+    <div class="grid">${["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map(d => `<i>${d}</i>`).join("")}${cells}</div>`;
+};
+const meals = () => {
+  const records = Kit.list("booking");
+  if (date && meal && Calc.meal(records, date, meal).full) meal = "";
+  $("#day").textContent = date ? long(date) : "Choose a date";
+  $("#meals").innerHTML = BIZ.meals.map(x => { const s = date ? Calc.meal(records, date, x.id) : null; return `<label><input type="radio" name="meal" value="${x.id}"${x.id === meal ? " checked" : ""}${s?.full ? " disabled" : ""}><span><b>${x.id}</b><small>${x.time}</small><small>${!s ? "" : s.full ? "Full" : s.events ? `Room for ${s.seats} guests` : "Free"}</small></span></label>`; }).join("");
+  setUrl({ date, meal, menu: el.menu.value === "later" ? "" : el.menu.value, place: el.place.value.trim() });
+};
+const totals = () => {
+  const place = Calc.findPlace(el.place.value), b = Calc.quote(ids(), el.guests.value, el.nonveg.value);
+  return { b, place, transport: place?.zone?.transport || 0 };
+};
+const sum = () => {
+  const { b, place, transport } = totals(), nv = Calc.hasNonveg(ids());
+  el.nonveg.closest("label").hidden = !nv;
+  const where = !place ? "" : !place.known ? `<p class="note">${e(place.name)} is not on our list. Send the request and we will tell you if we can come.</p>`
+    : !place.zone ? `<p class="note">${e(place.name)} is outside our usual area. We take a few such functions; transport is quoted on the phone.</p>`
+    : `<p class="note">${e(place.name)}: ${place.zone.name.toLowerCase()}, about ${place.km} km. At least ${place.zone.min} guests.</p>`;
+  $("#sum").innerHTML = where + (b.chosen.length && b.guests >= BIZ.minGuests && b.guests <= BIZ.maxGuests ? `<div class="sum"><span>Vegetarian plate</span><b>${inr(b.vegPlate)}</b></div>${nv ? `<div class="sum"><span>Non-veg plate</span><b>${inr(b.nonvegPlate)}</b></div>` : ""}<div class="sum"><span>Food</span><b>${inr(b.total)}</b></div>${transport ? `<div class="sum"><span>Transport</span><b>${inr(transport)}</b></div>` : ""}<div class="sum total"><span>Estimate</span><b>${inr(b.total + transport)}</b></div><p class="small">Sample prices before tax.${place?.zone ? "" : " Transport is not included yet."}</p>` : "");
+};
+$("#cal").onclick = ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  if (b.dataset.step) { const [y, mo] = view.split("-").map(Number), n = new Date(y, mo - 1 + +b.dataset.step, 1); view = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}`; calendar(); $(`[data-step="${b.dataset.step}"]:not(:disabled)`)?.focus(); return; }
+  date = b.dataset.d; calendar(); meals(); $(`[data-d="${date}"]`).focus({ preventScroll: true });
+};
+f.addEventListener("input", sum);
+f.addEventListener("change", ev => { if (ev.target.name === "meal") meal = ev.target.value; meals(); sum(); });
+addEventListener("storage", () => { calendar(); meals(); });
+f.onsubmit = ev => {
+  ev.preventDefault();
+  const { b, place, transport } = totals(), guests = Math.floor(+el.guests.value) || 0, nv = Calc.hasNonveg(ids()), records = Kit.list("booking");
+  const state = date && meal ? Calc.meal(records, date, meal) : null;
+  if (!check(f, [
+    [null, date, "Choose a date in the calendar."],
+    [null, meal, "Choose breakfast, lunch or dinner."],
+    [null, !state?.full, "That meal has just been filled. Choose another."],
+    [el.guests, guests >= BIZ.minGuests && guests <= BIZ.maxGuests, `Guests must be between ${BIZ.minGuests} and ${BIZ.maxGuests}.`],
+    [el.guests, !state || guests <= state.seats, `We can take ${state?.seats} more guests for that meal.`],
+    [el.nonveg, !nv || (+el.nonveg.value >= 0 && +el.nonveg.value <= guests), "Non-veg guests cannot be more than all guests."],
+    [el.place, place, "Enter the town of the venue."],
+    [el.guests, !place?.zone || guests >= place.zone.min, `For ${place?.name} we need at least ${place?.zone?.min} guests.`],
+    [el.name, el.name.value.trim().length > 1, "Enter your name."],
+    [el.phone, phoneOk(el.phone.value), "Enter a phone number with at least 10 digits."]
+  ])) { meals(); calendar(); return; }
+  const record = Kit.save("booking", {
+    Date: date, Meal: meal, Occasion: el.occasion.value, Guests: guests, "Non-veg guests": nv ? b.nonvegGuests : "",
+    Menu: el.menu.value === "mine" ? b.chosen.map(d => d.name).join(", ") : el.menu.selectedOptions[0].text, Place: place.name,
+    "Veg plate": b.chosen.length ? inr(b.vegPlate) : "", "Non-veg plate": nv ? inr(b.nonvegPlate) : "", Estimate: b.chosen.length ? inr(b.total + transport) + (place.zone ? "" : " before transport") : "",
+    Name: el.name.value.trim(), Phone: el.phone.value.trim(), Note: el.note.value.trim()
+  });
+  calendar();
+  const box = Kit.confirm(f, record, { title: "Request sent", text: "We will call you to confirm the date. Nothing has been charged.", again: "Make another request" });
+  box.querySelector("button").onclick = () => { location.href = "book.html"; };
+};
+calendar(); meals(); sum();
+</script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

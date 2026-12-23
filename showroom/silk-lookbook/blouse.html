@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Blouse stitching | Tharika</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="blouse">
+<a class="skip" href="#main">Skip to content</a>
+<header id="top"></header>
+<main id="main">
+<div class="side">
+  <figure><img src="../_silk/img/s03.jpg" alt="Woman in a coral saree with a magenta short-sleeve blouse" style="object-position:50% 25%"></figure>
+  <div class="formcol">
+    <h1>Blouse stitching</h1>
+    <p>Tell us the cut and how we get your size. Allow at least 10 days. Prices are samples.</p>
+    <form id="bf" class="form" novalidate>
+      <label>Saree<select name="Saree" id="bsaree"></select></label>
+      <fieldset><legend>Cut</legend><div class="chips"><label><input type="radio" name="Cut" value="Plain lined" data-price="900" checked><span>Plain lined, &#8377;900</span></label><label><input type="radio" name="Cut" value="Princess cut" data-price="1400"><span>Princess cut, &#8377;1,400</span></label><label><input type="radio" name="Cut" value="Bridal with hand work" data-price="3500"><span>Bridal hand work, from &#8377;3,500</span></label></div></fieldset>
+      <div class="two"><label>Back neck<select name="Back neck"><option>Round</option><option>Deep U</option><option>V</option><option>Square</option><option>Closed with keyhole</option></select></label><label>Sleeve<select name="Sleeve"><option>Short</option><option>Elbow</option><option>Full</option><option>Sleeveless</option></select></label></div>
+      <fieldset><legend>Your size</legend><div class="chips"><label><input type="radio" name="Size from" value="Measure me at the shop" checked><span>Measure me at the shop</span></label><label><input type="radio" name="Size from" value="I will give a sample blouse"><span>I will give a sample blouse</span></label><label><input type="radio" name="Size from" value="I will type measurements"><span>Type measurements</span></label></div></fieldset>
+      <fieldset id="measure" hidden disabled><legend>Measurements in inches</legend><div class="two">
+        <label>Bust<input type="number" name="Bust (in)" min="26" max="60" step="0.25" inputmode="decimal"></label>
+        <label>Waist<input type="number" name="Waist (in)" min="22" max="58" step="0.25" inputmode="decimal"></label>
+        <label>Shoulder<input type="number" name="Shoulder (in)" min="11" max="20" step="0.25" inputmode="decimal"></label>
+        <label>Blouse length<input type="number" name="Length (in)" min="12" max="22" step="0.25" inputmode="decimal"></label></div></fieldset>
+      <label>Needed by<input type="date" name="Needed by" required></label>
+      <label>Your name<input name="Name" autocomplete="name" maxlength="60" required></label>
+      <label>WhatsApp number<input type="tel" name="Phone" autocomplete="tel" inputmode="tel" maxlength="16" required></label>
+      <label>Design notes (optional)<textarea name="Note" rows="3" maxlength="400"></textarea></label>
+      <p class="estimate" id="estimate" role="status"></p>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">Send stitching request</button>
+    </form>
+  </div>
+</div>
+</main>
+<footer id="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="../_silk/data.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

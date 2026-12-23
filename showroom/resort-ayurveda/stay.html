@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rooms and price estimate: Neermaruthu Ayurveda House</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gentium+Book+Plus:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="stay">
+<div data-head></div>
+<main id="main">
+
+<div class="wrap page-top"><h1>Rooms and price</h1><p class="lead">Choose a length and a room and the estimate updates. Sending it asks us to check the dates; nothing is paid online.</p></div>
+<section class="sec" style="padding-top:20px"><div class="wrap">
+<form id="f" class="day-grid" novalidate>
+<div>
+<fieldset><legend>1. Length of stay</legend><div class="picks" id="progs"></div></fieldset>
+<fieldset><legend>2. Room</legend>
+<div class="filters"><label><input type="checkbox" id="ac">Air conditioned</label><label><input type="checkbox" id="ground">No steps</label><label><input type="checkbox" id="two">Space for a companion</label><label>Nightly rate<select id="max"><option value="">Any</option><option value="3000">Up to ₹3,000</option><option value="4000">Up to ₹4,000</option></select></label></div>
+<p class="small" id="count" role="status"></p><div class="picks" id="rooms"></div></fieldset>
+<fieldset><legend>3. Dates and travel</legend><div class="fields">
+<label>Arrival date<input type="date" name="date" data-label="Arrival date"></label>
+<label>Airport pickup<select name="airport" id="airport"></select></label>
+<label class="full"><span class="toggle"><input type="checkbox" id="companion">A companion will stay in my room (meals only)</span></label></div></fieldset>
+<fieldset><legend>4. Your details</legend><div class="fields">
+<label>Your name<input name="who" autocomplete="name" maxlength="80"></label>
+<label>Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></label></div></fieldset>
+</div>
+<aside class="box sticky"><h3>Your estimate</h3><div id="sum" aria-live="polite"></div><p class="error" id="err" role="alert"></p><button class="btn" style="width:100%">Send stay request</button><p class="small" style="margin-top:12px">Sample prices, before tax. A stay is confirmed only after the physician has spoken to you.</p></aside>
+</form></div></section>
+</main>
+<div data-foot></div>
+<script src="../_kit/kit.js"></script><script src="data.js"></script><script src="app.js"></script>
+<script>
+const { $, q, img, setUrl, check, filled, phoneOk } = App;
+const f = $("#f"), min = Kit.isoDay(3);
+const has = (list, id) => list.some(x => x.id === id);
+let prog = has(HOUSE.programmes, q.get("prog")) ? q.get("prog") : "d14";
+let room = has(HOUSE.rooms, q.get("room")) ? q.get("room") : "garden";
+["ac", "ground", "two"].forEach(k => { $("#" + k).checked = q.get(k) === "1"; });
+$("#max").value = ["3000", "4000"].includes(q.get("max")) ? q.get("max") : "";
+$("#companion").checked = q.get("companion") === "1";
+$("#airport").innerHTML = `<option value="">Not needed</option>` + HOUSE.airports.map(a => `<option value="${a.id}">${a.name}, ${Kit.inr(a.price)}</option>`).join("");
+$("#airport").value = has(HOUSE.airports, q.get("airport")) ? q.get("airport") : "";
+f.elements.date.min = min;
+if (/^\d{4}-\d\d-\d\d$/.test(q.get("date") || "") && q.get("date") >= min) f.elements.date.value = q.get("date");
+$("#progs").innerHTML = HOUSE.programmes.map(p => `<label class="pick"><input type="radio" name="prog" value="${p.id}"${p.id === prog ? " checked" : ""}><span><b>${p.days} days</b>, ${Kit.inr(p.fee)} care and meals</span></label>`).join("");
+const shown = () => HOUSE.rooms.filter(r => (!$("#ac").checked || r.ac) && (!$("#ground").checked || r.ground) && (!$("#two").checked || r.sleeps > 1) && (!$("#max").value || r.rate <= +$("#max").value));
+const drawRooms = () => {
+  const list = shown();
+  if (!list.some(r => r.id === room)) room = list[0]?.id || "";
+  $("#count").textContent = `${list.length} of ${HOUSE.rooms.length} rooms shown`;
+  $("#rooms").innerHTML = list.length ? list.map(r => `<label class="pick room"><input type="radio" name="room" value="${r.id}"${r.id === room ? " checked" : ""}><span class="ph">${img(r.img, r.alt, `style="object-position:${r.pos}" loading="lazy"`)}</span><span><b>${r.name}</b>${r.text}<br><span class="small">${Kit.inr(r.rate)} a night. ${r.sleeps > 1 ? "Sleeps 2" : "For one"}. ${r.ac ? "Air conditioned" : "Fan"}. ${r.ground ? "No steps" : "One flight of steps"}.</span></span></label>`).join("") : `<div class="empty"><p>No room matches all of these.</p><button type="button" class="btn line" id="clear">Clear filters</button></div>`;
+};
+const companionOn = () => $("#companion").checked && !$("#companion").disabled;
+const summary = () => {
+  const r = HOUSE.rooms.find(x => x.id === room);
+  $("#companion").disabled = !!r && r.sleeps < 2;
+  if ($("#companion").disabled) $("#companion").checked = false;
+  const e = HOUSE.estimate({ prog, room, companion: companionOn(), airport: $("#airport").value });
+  $("#sum").innerHTML = e.total ? `<dl class="sum">${e.lines.map(([k, v]) => `<div><dt>${k}</dt><dd>${Kit.inr(v)}</dd></div>`).join("")}</dl><p class="total"><span>Total</span><span>${Kit.inr(e.total)}</span></p>` : `<p class="small">Choose a room to see the price.</p>`;
+  setUrl({ prog, room, ac: $("#ac").checked && "1", ground: $("#ground").checked && "1", two: $("#two").checked && "1", max: $("#max").value, companion: companionOn() && "1", airport: $("#airport").value, date: f.elements.date.value });
+};
+f.addEventListener("change", e => {
+  if (e.target.name === "prog") prog = e.target.value;
+  if (e.target.name === "room") room = e.target.value;
+  if (["ac", "ground", "two", "max"].includes(e.target.id)) drawRooms();
+  $("#err").textContent = "";
+  summary();
+});
+f.addEventListener("click", e => {
+  if (e.target.id !== "clear") return;
+  ["ac", "ground", "two"].forEach(k => { $("#" + k).checked = false; }); $("#max").value = "";
+  drawRooms(); summary();
+});
+f.onsubmit = ev => {
+  ev.preventDefault();
+  const bad = !room ? "Choose a room. Clear the filters if none is shown." : check(f, [
+    ["date", el => el.value >= min, "Choose an arrival date at least three days from today."],
+    ["who", filled, "Enter your name."],
+    ["phone", phoneOk, "Enter a phone number with 10 to 13 digits."]
+  ]);
+  $("#err").textContent = bad;
+  if (bad) return;
+  const p = HOUSE.programmes.find(x => x.id === prog), a = HOUSE.airports.find(x => x.id === $("#airport").value);
+  const record = Kit.save("booking", { Name: f.elements.who.value.trim(), Phone: f.elements.phone.value.trim(), Programme: p.name, Room: HOUSE.rooms.find(x => x.id === room).name, "Arrival date": f.elements.date.value, Companion: companionOn() ? "Yes" : "No", "Airport pickup": a ? a.name : "Not needed", Estimate: Kit.inr(HOUSE.estimate({ prog, room, companion: companionOn(), airport: a?.id }).total) });
+  Kit.confirm(f, record, { title: "Stay request received", text: a ? "We will call you about the dates. Send your flight details on the airport pickup page." : "We will call you about the dates. Nothing has been charged.", again: "Make another request" });
+};
+f.addEventListener("reset", () => setTimeout(() => { $("#err").textContent = ""; prog = f.elements.prog.value; drawRooms(); summary(); }));
+drawRooms(); summary();
+</script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

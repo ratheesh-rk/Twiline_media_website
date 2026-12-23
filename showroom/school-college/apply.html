@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Apply in five steps. Your draft is saved in this browser.">
+<title>Apply online | Neerkonam College</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="apply">
+<header id="top"></header>
+<main id="main">
+<div class="title"><div class="wrap"><h1>Apply online</h1><p>Five short steps for 2027-28. What you type is saved in this browser until you send it.</p></div></div>
+<div class="wrap sec narrow">
+<p class="note" id="draft-note" hidden>Your saved draft has been filled in. <button type="button" class="linkish" id="clear">Clear it and start again</button></p>
+<ol class="progress" id="progress" aria-label="Application steps"></ol>
+<form class="sheet" id="apply" novalidate>
+<fieldset data-step="Course"><legend>Choose your course</legend><div class="fields">
+<label class="wide">First choice<select name="course1" required></select></label>
+<label class="wide">Second choice, same level<select name="course2"></select></label>
+<p class="wide small" id="need" aria-live="polite"></p></div></fieldset>
+<fieldset data-step="Marks" hidden><legend>Your marks</legend>
+<div id="plus2"><div class="fields">
+<label>Plus Two board<select name="board" required><option value="">Choose</option><option>Kerala Higher Secondary</option><option>CBSE</option><option>ISC</option><option>Tamil Nadu HSC</option><option>Other</option></select></label>
+<label>Year passed, or appearing<select name="passed" required><option>2027</option><option>2026</option><option>2025</option><option>Earlier</option></select></label>
+<label class="wide">Marks in percent (leave empty if results are awaited)<input name="marks" type="number" inputmode="decimal" min="0" max="100" step="0.01"></label></div>
+<fieldset class="plain" id="subs-set"><legend>Subjects you took</legend><div class="chips" id="subs" tabindex="-1"></div></fieldset></div>
+<div id="degree" hidden><div class="fields">
+<label class="wide">Degree and subject<input name="degree" required></label>
+<label class="wide">Marks in percent (leave empty if results are awaited)<input name="degmarks" type="number" inputmode="decimal" min="0" max="100" step="0.01"></label></div></div>
+</fieldset>
+<fieldset data-step="You" hidden><legend>About you</legend><div class="fields">
+<label class="wide">Full name, as on your certificates<input name="pname" required autocomplete="name"></label>
+<label>Date of birth<input name="dob" type="date" required></label>
+<label>Mobile number<input name="phone" type="tel" required autocomplete="tel"></label>
+<label>Email, if any<input name="email" type="email" autocomplete="email"></label>
+<label>Home town<input name="town" required></label>
+<label class="wide">Parent or guardian's name<input name="guardian" required></label></div></fieldset>
+<fieldset data-step="Documents" hidden><legend>Documents you have ready</legend><p class="small">Nothing is uploaded here. Tick what you can bring; the rest can follow.</p><div class="ticks">
+<label><input type="checkbox" name="docs" value="Class 10 certificate"><span>Class 10 certificate, for date of birth</span></label>
+<label><input type="checkbox" name="docs" value="Mark list"><span>Plus Two or degree mark list</span></label>
+<label><input type="checkbox" name="docs" value="Transfer certificate"><span>Transfer certificate</span></label>
+<label><input type="checkbox" name="docs" value="Community certificate"><span>Community or category certificate, if it applies</span></label>
+<label><input type="checkbox" name="docs" value="Photos"><span>Two passport photos</span></label></div></fieldset>
+<fieldset data-step="Check" hidden><legend>Check and send</legend><dl class="review" id="review"></dl>
+<div class="ticks"><label><input type="checkbox" name="agree"><span>These details are correct and the college may contact me about this application.</span></label></div></fieldset>
+<div class="nav-row"><button type="button" class="btn line" id="back">Back</button><button type="submit" class="btn" id="next">Continue</button></div>
+</form>
+<p class="small" id="saved" role="status"></p>
+</div>
+</main>
+<footer id="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

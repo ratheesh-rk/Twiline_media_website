@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Virunnu Catering, Palakkad: sadya, Tamil feasts and Malabar food</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body>
+<div data-head></div>
+<main id="main">
+<section class="hero">
+<img src="../_hall/img/food12.jpg" alt="Banana leaf laid with chicken, mutton, idli and gravies">
+<div class="wrap"><div class="panel"><h1>Feast food for your function, cooked in Palakkad</h1>
+<p>Kerala sadya, Tamil virundhu and Malabar biryani, served at your house or hall.</p>
+<form class="quick" action="book.html"><label>Date of the function<input type="date" name="date" id="qd" required></label><button class="btn">Check the date</button></form></div></div>
+</section>
+<section class="wrap"><h2>Three kitchens, one team</h2>
+<div class="trio" id="trio"></div></section>
+<section class="band"><div class="wrap"><div class="row between"><h2>Menus people start with</h2><a class="more" href="menus.html">All menus</a></div><div class="cards" id="top"></div></div></section>
+<section class="wrap split"><div class="pics"><img src="../_hall/img/family.jpg" alt="Family sitting together for a ceremony at home"><img src="../_hall/img/hosts.jpg" alt="Couple in festive dress holding their child"></div>
+<div><h2>From a house ceremony to a full hall</h2><p>A seemantham for 60 at home and a wedding lunch for 2,000 need different plans. Tell us the date, the place and the number of guests.</p>
+<ol class="steps"><li><b>Pick a menu</b><span>Take a ready one or tick your own dishes and see the price per plate.</span></li><li><b>Taste it</b><span>Come to the kitchen on a Tuesday, Thursday or Saturday.</span></li><li><b>Hold the date</b><span>We call you, visit the venue if needed and confirm in writing.</span></li></ol>
+<p class="row"><a class="btn" href="build.html">Build a menu</a><a class="btn line" href="tasting.html">Ask for a tasting</a></p></div></section>
+<section class="wrap person"><img src="../_hall/img/manager.jpg" alt="Events manager in a light jacket"><div><h2>One person for your function</h2><p>Arun takes your call, writes down the menu and is at the venue on the day. Ask him about leaf or buffet service, the number of servers and what the venue needs to provide.</p><p class="small">Sample name and photo.</p></div></section>
+</main>
+<div data-foot></div>
+<script src="../_kit/kit.js"></script><script src="data.js"></script><script src="logic.js"></script><script src="app.js"></script>
+<script>
+const { $, img, card } = App;
+$("#qd").min = Kit.isoDay(BIZ.noticeDays); $("#qd").max = Kit.isoDay(365);
+$("#trio").innerHTML = [["kerala", "leaf", "Rice on a banana leaf with pappadam and sides", "Sadya served course by course: avial, olan, erissery and two payasams."],
+  ["tamil", "food00", "Steel plate with bowls of vegetable dishes", "Kalyana virundhu, tiffin before the muhurtham and pepper-hot Chettinad dinners."],
+  ["malabar", "curries", "Rice and two curries with whole spices", "Ghee rice, pathiri, Thalassery biryani, fish curry and Kozhikode halwa."]]
+  .map(([id, pic, alt, text]) => `<a href="menus.html?cuisine=${id}">${img(pic, alt)}<h3>${BIZ.cuisines[id]}</h3><p>${text}</p></a>`).join("");
+$("#top").innerHTML = ["wedding-sadya", "kalyana-virundhu", "ghee-rice-lunch"].map(id => card(BIZ.menus.find(m => m.id === id))).join("");
+</script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

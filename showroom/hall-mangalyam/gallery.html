@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gallery: Mangalyam Hall & Kitchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body>
+<div data-head></div>
+<main id="main">
+<section class="pad"><h1>Gallery</h1><p class="lead">Representative photos of the kind of functions and food. A real hall's own pictures go here.</p>
+<div class="filters" id="filters" role="group" aria-label="Show"></div><div class="mosaic" id="mosaic"></div></section>
+<dialog id="light" aria-label="Photo viewer"><img id="big" alt=""><p id="cap"></p><div class="row"><button type="button" data-s="-1">Previous</button><button type="button" data-s="1">Next</button><button type="button" data-close>Close</button></div></dialog>
+</main>
+<div data-foot></div>
+<script src="kit.js"></script><script src="data.js"></script><script src="logic.js"></script><script src="site.js"></script>
+<script>
+const { $ } = Site;
+const PHOTOS = [["stage","Halls","Stage lit for a wedding"],["leaf","Food","Meal on a banana leaf"],["couple","Functions","Under strings of jasmine"],["hero","Halls","Main hall and mandapam"],["idli","Food","Idli and vada"],["entrance","Decoration","Entrance with marigold strings"],["family","Functions","A family ceremony"],["dosa","Food","Dosa with chutneys"],["flowers","Decoration","Flower panels behind the seat"],["kalash","Functions","Kalasam with mango leaves"],["lawn","Halls","Lawn set for an outdoor ceremony"],["thali","Food","A non-veg meals plate"],["courtyard","Decoration","Courtyard in bright cloth"],["uttapam","Food","Dosa on leaf and palm plate"],["hands","Functions","Ritual with rings and bangles"],["curries","Food","Curries from the kitchen"]];
+let show = "All", at = 0, list = PHOTOS;
+const dlg = $("#light");
+const draw = () => {
+  list = PHOTOS.filter(p => show === "All" || p[1] === show);
+  $("#filters").innerHTML = ["All", ...new Set(PHOTOS.map(p => p[1]))].map(t => `<button type="button" data-t="${t}" aria-pressed="${t === show}">${t}</button>`).join("");
+  $("#mosaic").innerHTML = list.map(([s, , alt], i) => `<figure><button type="button" data-i="${i}"><img src="images/${s}.jpg" alt="${alt}" loading="lazy"></button><figcaption>${alt}</figcaption></figure>`).join("");
+};
+const open = i => { at = (i + list.length) % list.length; $("#big").src = `images/${list[at][0]}.jpg`; $("#big").alt = $("#cap").textContent = list[at][2]; if (!dlg.open) dlg.showModal(); };
+$("#filters").onclick = e => { const b = e.target.closest("[data-t]"); if (b) { show = b.dataset.t; draw(); $(`[data-t="${show}"]`).focus(); } };
+$("#mosaic").onclick = e => { const b = e.target.closest("[data-i]"); if (b) open(+b.dataset.i); };
+dlg.onclick = e => { const s = e.target.closest("[data-s]"); if (s) open(at + +s.dataset.s); if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); };
+dlg.onkeydown = e => { if (e.key === "ArrowRight") open(at + 1); if (e.key === "ArrowLeft") open(at - 1); };
+draw();
+</script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

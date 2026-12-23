@@ -1,0 +1,2 @@
+document.getElementById("recent").innerHTML = ["sarjapur-dining", "whitefield-island", "jayanagar-wardrobe", "hebbal-study", "yelahanka-tv"].map(id => projectCard(PROJECTS.find(p => p.id === id))).join("");
+document.getElementById("team").innerHTML = DESIGNERS.map(d => `<a href="designers.html#${d.id}"><img src="images/${d.img}.jpg" alt="${d.name}" loading="lazy"><b>${d.name}</b><span>${d.role}</span></a>`).join("");

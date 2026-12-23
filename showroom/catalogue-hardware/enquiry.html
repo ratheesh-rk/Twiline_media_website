@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Send an enquiry, Nila Build Mart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="styles.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="enquiry">
+<header class="top" id="top"></header>
+<main>
+<div class="block enq"><div id="yours"><h1>Ask the price</h1><h2>Your list</h2><div id="enqitems"></div><p><a class="more" href="products.html">Add more products</a></p></div>
+<div><form id="enq" class="fields"><label>Your name<input name="who" required autocomplete="name"></label><label>Phone<input name="phone" type="tel" required pattern="[0-9 +]{10,15}" inputmode="tel" autocomplete="tel" title="10 digit mobile number"></label>
+<label class="full">Sizes, finish or anything else<textarea name="details" rows="4" placeholder="e.g. 2 doors, 210 x 90 cm, white"></textarea></label>
+<label>How you want it<select name="collect"><option>Shop pickup</option><option>Delivery</option></select></label><label>Place<input name="place" autocomplete="address-level2"></label>
+<p class="err full" id="err" role="alert"></p><button class="btn">Send enquiry</button></form></div></div>
+</main>
+<footer id="foot"></footer>
+<script src="kit.js"></script>
+<script src="calc.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Menus, veg and non-veg: Virunnu Catering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body>
+<div data-head></div>
+<main id="main">
+<section class="wrap"><h1>Menus</h1><p class="lead">Each menu can be changed. Plate prices are for 250 guests and are lower for bigger functions.</p>
+<form class="filters" id="f" role="search"><fieldset><legend>Cuisine</legend><div class="chips" id="cu"></div></fieldset>
+<fieldset><legend>Food</legend><div class="chips" id="di"></div></fieldset>
+<label class="search">Search menus or dishes<input type="search" name="q" placeholder="biryani, payasam"></label></form>
+<p id="count" role="status" class="small"></p><div class="cards" id="list"></div></section>
+</main>
+<div data-foot></div>
+<script src="../_kit/kit.js"></script><script src="data.js"></script><script src="logic.js"></script><script src="app.js"></script>
+<script>
+const { $, e, q, card, setUrl } = App;
+const f = $("#f");
+const chips = (name, list, val) => list.map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}"${v === val ? " checked" : ""}><span>${e(t)}</span></label>`).join("");
+const cuisines = [["", "All"], ...Object.entries(BIZ.cuisines)], diets = [["", "All"], ["veg", "Vegetarian only"], ["nonveg", "With non-veg"]];
+const pick = (list, v) => list.some(([k]) => k === v) ? v : "";
+$("#cu").innerHTML = chips("cuisine", cuisines, pick(cuisines, q.get("cuisine")));
+$("#di").innerHTML = chips("diet", diets, pick(diets, q.get("diet")));
+f.elements.q.value = q.get("q") || "";
+const draw = () => {
+  const cuisine = f.elements.cuisine.value, diet = f.elements.diet.value, term = f.elements.q.value.trim();
+  const list = BIZ.menus.filter(m => (!cuisine || m.cuisine === cuisine) && (!diet || (diet === "nonveg") === Calc.hasNonveg(m.dishes))
+    && `${m.name} ${m.line} ${m.meal} ${m.dishes.map(id => BIZ.dishes.find(d => d.id === id).name).join(" ")}`.toLowerCase().includes(term.toLowerCase()));
+  $("#count").textContent = `${list.length} menu${list.length === 1 ? "" : "s"}`;
+  $("#list").innerHTML = list.map(card).join("") || `<div class="empty"><h2>No menu matches</h2><p>Try another cuisine or word, or put your own dishes together.</p><p class="row"><button type="button" class="btn line" data-reset>Show all menus</button><a class="btn" href="build.html">Build a menu</a></p></div>`;
+  setUrl({ cuisine, diet, q: term });
+};
+f.addEventListener("input", draw); f.addEventListener("change", draw); f.onsubmit = ev => ev.preventDefault();
+$("#list").onclick = ev => { if (ev.target.closest("[data-reset]")) { f.elements.cuisine.value = ""; f.elements.diet.value = ""; f.elements.q.value = ""; draw(); } };
+draw();
+</script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

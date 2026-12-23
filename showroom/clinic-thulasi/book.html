@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Choose a doctor, a date and a free time. Demo website.">
+<meta name="theme-color" content="#173f2c">
+<title>Book a token | Thulasi Clinic, Palakkad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Mukta:wght@400;500;600;700&family=Noto+Serif+Malayalam:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="book">
+<main id="main">
+<section class="wrap head"><h1>Book a token</h1><p>Four steps. You see your token number before you confirm. Not for emergencies: call <a href="tel:108">108</a>.</p></section>
+<div class="wrap book">
+  <ol class="stepper" id="steps"></ol>
+  <div class="book-main">
+    <div id="panel"></div>
+    <form id="patient" novalidate hidden>
+      <h2 tabindex="-1">Who is the patient?</h2>
+      <div class="fields">
+        <p><label for="f-name">Patient's name</label><input id="f-name" name="Patient" autocomplete="name" maxlength="60" aria-describedby="f-name-err"><span class="err" id="f-name-err"></span></p>
+        <p><label for="f-phone">Phone number</label><input id="f-phone" name="Phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="16" aria-describedby="f-phone-err"><span class="err" id="f-phone-err"></span></p>
+        <p><label for="f-age">Age</label><input id="f-age" name="Age" inputmode="numeric" maxlength="3" aria-describedby="f-age-err"><span class="err" id="f-age-err"></span></p>
+        <p><label for="f-visit">Visit</label><select id="f-visit" name="Visit"><option>First visit</option><option>Follow-up</option></select></p>
+        <p class="full"><label for="f-reason">What is the visit for? (optional)</label><textarea id="f-reason" name="Reason" rows="3" maxlength="200"></textarea></p>
+        <p class="full"><label class="tick"><input type="checkbox" id="f-consent" name="consent" aria-describedby="f-consent-err"> The clinic may call or message this number about the appointment.</label><span class="err" id="f-consent-err"></span></p>
+      </div>
+      <button class="btn" type="submit">Hold my slot</button>
+    </form>
+  </div>
+  <aside class="slip" id="slip" aria-label="Your appointment"></aside>
+</div>
+</main>
+<script src="kit.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="book.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

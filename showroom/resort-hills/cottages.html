@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cottages and availability: Kolunthu Hills</title>
+<meta name="description" content="Search cottages by date and guests and see the price breakdown.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="cottages">
+<div data-head></div>
+<main id="main">
+
+<section class="wrap title"><h1>Cottages</h1><p>Choose dates and guests to see which are free and what the stay costs.</p></section>
+<div class="wrap"><form id="find" class="finder"  novalidate>
+<label>Check in<input type="date" name="in"></label>
+<label>Check out<input type="date" name="out"></label>
+<label>Guests<select name="guests"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></label>
+<button class="btn">Search stays</button>
+<label class="toggle"><input type="checkbox" name="flat" value="1">No steps only</label><p class="error" id="finderr" role="alert"></p>
+</form>
+<div class="bar"><p id="count" role="status"></p><label>Sort<select id="sort"><option value="">Our order</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></label></div>
+<div id="list"></div><div id="others" class="others"></div></div>
+</main>
+<div data-foot></div>
+<noscript><p class="wrap">This page needs JavaScript. Phone 00000 00000.</p></noscript>
+<script src="../_kit/kit.js"></script><script src="data.js"></script><script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

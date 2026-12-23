@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Search doctors by department, name, language and day. Demo website.">
+<meta name="theme-color" content="#0b2a55">
+<title>Find a doctor - Neelima Hospital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather+Sans:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="doctors">
+<main id="main">
+<div class="wrap crumbs"><a href="index.html">Home</a> / <span>Find a doctor</span></div>
+<section class="wrap"><h1>Find a doctor</h1>
+<form id="filters" class="filters panel" role="search">
+<div class="field"><label for="x-dept">Department</label><select id="x-dept" name="dept"></select></div>
+<div class="field"><label for="x-q">Doctor's name</label><input id="x-q" name="q" type="search" maxlength="40"></div>
+<div class="field"><label for="x-lang">Language</label><select id="x-lang" name="lang"></select></div>
+<div class="field"><label for="x-day">Day</label><select id="x-day" name="day"></select></div>
+</form>
+<p id="count" class="count" aria-live="polite"></p>
+<ul id="list" class="docs"></ul>
+<div id="empty" class="empty" hidden><p>No doctor matches these choices.</p><button type="button" class="btn ghost" id="clear">Clear filters</button></div>
+</section>
+</main>
+<noscript><p style="padding:24px">This site needs JavaScript. Call 00000 00000 (sample).</p></noscript>
+<script src="../_kit/kit.js"></script>
+<script src="../_clinic/data.js"></script>
+<script src="hosp.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

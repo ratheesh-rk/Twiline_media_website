@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Lookbook | Tharika</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="lookbook">
+<a class="skip" href="#main">Skip to content</a>
+<header id="top"></header>
+<main id="main">
+<div class="wrap">
+  <header class="pagehead"><h1 id="lbTitle">The lookbook</h1><p id="lbNote"></p></header>
+  <nav class="tabs" id="tabs" aria-label="Occasion"></nav>
+  <form class="filters" id="filters" role="search" onsubmit="return false">
+    <label>Search<input type="search" name="q" placeholder="Name, weave or colour" autocomplete="off"></label>
+    <label>Weave<select name="weave"><option value="">All weaves</option></select></label>
+    <label>Colour<select name="colour"><option value="">All colours</option></select></label>
+    <label>Order<select name="sort"><option value="">As arranged</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></label>
+  </form>
+  <p class="count" id="count" role="status"></p>
+  <div class="looks" id="looks"></div>
+  <p class="note">Sample sarees, prices and stock. Photographs are stand-ins.</p>
+</div>
+</main>
+<footer id="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="../_silk/data.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

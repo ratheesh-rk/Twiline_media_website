@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quote builder | Jalakam Windows, Thrissur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="quote">
+<header id="top"></header>
+<main id="main">
+<section class="wrap page-head"><h1>Quote builder</h1><p>Add one opening at a time. The drawing follows what you enter, seen from inside the room.</p></section>
+<form id="opening" class="wrap builder" novalidate>
+  <div class="inputs">
+    <fieldset id="types" class="tiles"><legend>Type</legend></fieldset>
+    <div class="fields">
+      <label class="span">Room or wall (optional)<input name="room" maxlength="40" placeholder="Front bedroom"></label>
+      <label>Width<input name="w" type="number" inputmode="decimal" min="0" step="1" required></label>
+      <label>Height<input name="h" type="number" inputmode="decimal" min="0" step="1" required></label>
+      <label>Sizes in<select name="unit"><option value="mm">millimetres</option><option value="ft">feet</option></select></label>
+      <label>How many<input name="qty" type="number" min="1" max="50" step="1" value="1" required></label>
+      <label>Frame<select name="material"></select></label>
+      <label>Glass<select name="glass"></select></label>
+    </div>
+    <p id="limits" class="fine"></p>
+    <fieldset id="colours" class="colours"><legend>Frame colour</legend></fieldset>
+    <label class="check"><input type="checkbox" name="mesh"> Add mosquito mesh</label>
+  </div>
+  <div class="preview">
+    <div class="board" id="svg"></div>
+    <p class="price" aria-live="polite"><span>Rough price for this line, sample rates</span><b id="price"></b></p>
+    <p id="error" class="error" role="alert"></p><p id="advice" class="advice"></p>
+    <p class="actions"><button class="btn" id="add-btn">Add to list</button><button type="button" class="btn alt" id="cancel" hidden>Cancel edit</button></p>
+    <p id="said" class="fine" role="status"></p>
+    <p class="fine"><a data-design>Or see it in the window designer</a></p>
+  </div>
+</form>
+<section class="wrap block" id="list">
+  <div class="print-head"><b>Jalakam Windows</b><span>Ollur, Thrissur · 00000 00000 · <span id="printed"></span></span></div>
+  <h2>Your list</h2>
+  <p id="empty">Nothing added yet. Fill in an opening above and press Add to list.</p>
+  <ol id="items"></ol>
+  <div id="totals" hidden>
+    <p class="price big"><span>Rough total, sample rates. <span id="count"></span></span><b id="total"></b></p>
+    <p class="fine">Not a quotation. Excludes site corrections, removal of old frames, transport and GST. A written price follows measurement.</p>
+    <button type="button" class="btn alt" id="print">Print or save the list</button>
+  </div>
+</section>
+<section class="wrap block ask"><img src="images/villa.jpg" alt="A three-storey house with balconies and tall windows" loading="lazy">
+  <form id="send">
+    <h2>Ask for a written price</h2>
+    <div class="fields">
+      <label>Your name<input name="Name" autocomplete="name" required></label>
+      <label>Phone<input name="Phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+ ]{10,15}" title="10 digit phone number" required></label>
+      <label>Place<input name="Place" required></label>
+      <label>Day to measure<input name="Measure date" type="date" required></label>
+      <label class="span">Notes<textarea name="Note" rows="3"></textarea></label>
+    </div>
+    <p id="send-error" class="error" role="alert"></p>
+    <button class="btn">Send request with my list</button>
+  </form>
+</section>
+</main>
+<footer id="foot"></footer>
+<script src="kit.js"></script>
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="common.js"></script>
+<script src="quote.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

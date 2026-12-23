@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Admission, tuition, books and bus charges by class, with a first-year estimate.">
+<title>Fees for the year | Akshara Vidyalayam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="fees">
+<header id="top"></header>
+<main id="main">
+<div class="wrap sec">
+  <h1>Fees for 2027-28</h1>
+  <p class="lead">Sample figures. Everything charged by the school is on this page.</p>
+  <div class="scroll"><table class="fees"><thead><tr><th scope="col">Classes</th><th scope="col">Admission, once</th><th scope="col">Tuition a year</th><th scope="col">Books and uniform</th></tr></thead><tbody id="fee-rows"></tbody></table></div>
+</div>
+<section class="band"><div class="wrap sec split">
+  <div>
+    <h2>Work out your first year</h2>
+    <form class="form one" id="calc">
+      <label>Class<select name="stage"></select></label>
+      <label>School bus<select name="bus"></select></label>
+      <label class="check"><input type="checkbox" name="fresh" checked><span>New admission</span></label>
+    </form>
+  </div>
+  <div class="card" id="calc-out" aria-live="polite"></div>
+</div></section>
+<section class="wrap sec split">
+  <div>
+    <h2>School bus</h2>
+    <table class="plain"><tbody id="bus-rows"></tbody></table>
+    <p>Routes: <span id="routes"></span>.</p>
+  </div>
+  <div>
+    <h2>Paying</h2>
+    <p>Pay at the office by UPI, bank transfer or cheque, in one amount or in three parts (June, September, January). A receipt is given for every payment.</p>
+    <p>If paying on time is difficult, speak to the principal before the due date.</p>
+  </div>
+</section>
+</main>
+<footer id="foot"></footer>
+<script src="kit.js"></script>
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="site.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

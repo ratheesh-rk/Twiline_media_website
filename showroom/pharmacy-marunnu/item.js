@@ -1,0 +1,3 @@
+const it=ITEMS.find(i=>i.id===new URLSearchParams(location.search).get("id"));
+if(it) document.title=`${it.name} | Thanal Medicals`;
+$("#item").innerHTML=it?`<p><a href="essentials.html">All essentials</a></p><div class="box" style="max-width:680px"><h1>${it.name}</h1><p><b>${it.pack}</b>, ${Kit.inr(it.price)} (sample price)</p><p>${it.note}</p><div class="row"><a class="btn" href="order.html?add=${it.id}">Ask for this with my order</a><a class="btn ghost" href="tel:+910000000000">Call to check stock</a></div></div>`:'<h1>Item not found</h1><a class="btn" href="essentials.html">See the list</a>';

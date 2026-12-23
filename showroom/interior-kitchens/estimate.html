@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitchen price estimate | Adupu Kitchens</title>
+<meta name="description" content="Work out a modular kitchen price range by layout, size, material and finish.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="estimate">
+<header id="top"></header>
+<main id="main">
+<div class="wrap head"><h1>Kitchen price estimate</h1><p>Sample rates. The final quote follows a site measurement.</p></div>
+<div class="wrap calc"><form id="calc" aria-label="Kitchen choices"></form>
+<div class="side-col"><section class="panel" id="sheet" aria-labelledby="sheet-h"><h2 id="sheet-h">Your estimate</h2><p class="result" aria-live="polite"><span id="picked"></span><b id="range"></b></p><table><tbody id="lines"></tbody></table></section>
+<section class="panel"><h2>Ask for an exact quote</h2><form id="send" class="stack"><label class="field">Name<input name="Name" required autocomplete="name" maxlength="60"></label>
+<label class="field">Phone<input name="Phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="[+]?[0-9 ]{10,15}" title="10 digit phone number" maxlength="15"></label>
+<label class="field">Locality<input name="Locality" required maxlength="60"></label><button class="btn wide" type="submit">Send my estimate</button></form></section></div></div>
+<a class="dock" href="#sheet"><span>Estimate</span><b id="mini"></b></a>
+</main>
+<footer id="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="../_interior/data.js"></script>
+<script src="../_interior/logic.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

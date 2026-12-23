@@ -1,0 +1,25 @@
+/* Marlow & Main: colours, type and page shapes */
+:root{--sx-accent:#151515;--sx-on:#fff;--sx-ink:#1b1b1a;--sx-bg:#fff;--sx-card:#fff;--sx-soft:#f5f3ef;--sx-line:#e3e1dc;--sx-muted:#6b6b66;--sx-r:0px;--sx-br:999px;--sx-fr:4px;--sx-head:'Libre Franklin',sans-serif;--sx-hw:700;--kit-accent:#151515;--kit-on:#fff;--kit-ink:#1b1b1a;--kit-bg:#fff;--kit-card:#fff;--kit-line:#e3e1dc;--kit-r:0px}
+.kit-owner h1,.kit-done h3{font-family:var(--sx-head);font-weight:var(--sx-hw)}
+body[data-page=owner]{background:var(--sx-soft);margin:0}.sx-ownerbar{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;background:var(--sx-card);border-bottom:1px solid var(--sx-line)}.sx-ownerbar a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;color:var(--sx-ink)}.sx-ownerbar b{font-family:var(--sx-head);font-size:20px}
+
+body{overflow-wrap:break-word}
+body[data-page=owner]{font-family:system-ui,sans-serif;line-height:1.5}body[data-page=owner] *{box-sizing:border-box}body[data-page=owner] h1{line-height:1.2}
+@media(max-width:700px){main img{max-width:100%}.pdp>*,.shop>*{min-width:0}.qty button{min-width:44px;height:44px}.icon-btn,.ic,.act,.icons button,.ics button,.hr button,.hdr-r button{min-width:44px;min-height:44px}
+.card .wish,.wish{width:44px;height:44px}.sh .arr button,.arrows button{min-width:44px;min-height:44px}}
+
+.hm-design{display:grid;grid-template-columns:1fr 1fr;background:#151515;color:#fff;margin-top:56px}.hm-design>img{width:100%;height:100%;min-height:460px;object-fit:cover}
+.hm-txt{padding:56px 48px}.hm-txt h2{font-size:clamp(30px,3.6vw,48px);letter-spacing:-.03em;line-height:1.05}.hm-txt p{margin:12px 0 24px;color:#d6d6d0;max-width:44ch}
+.hm-txt ul{list-style:none}.hm-txt li{display:flex;gap:16px;align-items:center;padding:12px 0;border-top:1px solid #444}.hm-txt li img{width:64px;height:80px;object-fit:cover;object-position:top}.hm-txt li b{display:block}.hm-txt li span{color:#bdbdb6;font-size:14px}
+.hm-txt>a{display:inline-flex;align-items:center;min-height:48px;margin-top:22px;padding:0 28px;background:#fff;color:#151515;border-radius:999px;font-weight:700}
+@media(max-width:900px){.hm-design{grid-template-columns:1fr}.hm-design>img{min-height:300px;order:-1}.hm-txt{padding:32px 20px}}
+.sx-head h1{text-transform:lowercase;letter-spacing:-.03em}.sx-summary{background:#151515;color:#fff;--sx-muted:#bdbdb6;--sx-line:#3a3a36;--sx-ink:#fff}.sx-checkout{gap:56px}
+
+/* headings */
+h1,h2,h3{font-family:"Tenor Sans",sans-serif}
+h1,h2,h3{font-weight:400}
+
+body[data-page="owner"]{font-family:"Libre Franklin",sans-serif}
+
+/* keep the header off the screen edge on phones */
+@media(max-width:700px){header .wrap{padding-left:16px;padding-right:16px}}

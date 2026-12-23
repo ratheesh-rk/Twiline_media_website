@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Ask for a factory visit or a video walk-through in Tiruppur.">
+<title>Factory visit request | Noolvari Knits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="visit">
+<main id="main">
+<div class="wrap pad split"><div><h1>Visit the factory</h1><p class="lead">Come to Tiruppur or ask for a video walk-through. Monday to Saturday.</p>
+<form class="form" id="visit"><label>Visit type<select name="mode" data-label="Visit type" required><option>Visit in person</option><option>Video walk-through</option></select></label><label>Preferred date<input name="date" data-label="Date" type="date" required></label><label>Time<select name="time" data-label="Time" required><option>Morning (10.00 to 13.00 IST)</option><option>Afternoon (14.00 to 17.00 IST)</option></select></label><label>Number of visitors<input name="people" data-label="Visitors" type="number" min="1" max="10" value="1" required inputmode="numeric"></label><label>Name<input name="name" data-label="Name" autocomplete="name" required pattern=".*\S.*" maxlength="80"></label><label>Company<input name="company" data-label="Company" autocomplete="organization" required maxlength="100"></label><label>Email<input name="email" data-label="Email" type="email" autocomplete="email" required maxlength="100"></label><label>Phone with country code<input name="phone" data-label="Phone" type="tel" autocomplete="tel" required pattern="[0-9+\(\) \-]{7,20}" title="7 to 20 digits, spaces or +"></label><label>Country<input name="country" data-label="Country" autocomplete="country-name" required maxlength="60"></label><label class="wide">What you want to see (optional)<textarea name="see" data-label="Want to see" rows="3" maxlength="600"></textarea></label><p class="err wide" role="alert"></p><p class="wide"><button class="btn">Request visit</button></p></form></div>
+<aside><figure><img src="../_maker/img/garment06.jpg" alt="Women and men sewing at machines on a factory floor" width="1400" height="933" loading="lazy"></figure><h2>Getting here</h2><dl class="defs"><dt>Area</dt><dd>Avinashi Road area, Tiruppur</dd><dt>Nearest airport</dt><dd>Coimbatore (CJB), about an hour by road</dd><dt>Nearest station</dt><dd>Tiruppur railway station</dd><dt>Hours</dt><dd>Monday to Saturday, 9.00 to 18.00 IST</dd></dl></aside></div>
+</main>
+<script src="../_kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

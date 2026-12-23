@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Where we serve: Virunnu Catering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body>
+<div data-head></div>
+<main id="main">
+<section class="wrap"><h1>Do we come to your town?</h1><p class="lead">Our kitchen is in Palakkad. Type the town of your venue.</p>
+<form id="f" class="areaform"><label>Town<input name="place" list="places" autocomplete="off" maxlength="40" placeholder="Thrissur, Coimbatore"></label><datalist id="places"></datalist><button class="btn">Check</button></form>
+<div id="out" aria-live="polite"></div>
+<h2 class="gap">Towns by zone</h2><div class="zones" id="zones"></div>
+<p class="small">Distances are rounded road distances and are samples, as are the charges.</p></section>
+</main>
+<div data-foot></div>
+<script src="../_kit/kit.js"></script><script src="data.js"></script><script src="logic.js"></script><script src="app.js"></script>
+<script>
+const { $, e, inr, q, setUrl } = App;
+const f = $("#f"), input = f.elements.place;
+$("#places").innerHTML = Object.keys(BIZ.places).map(p => `<option value="${p}">`).join("");
+const show = () => {
+  const p = Calc.findPlace(input.value);
+  setUrl({ place: input.value.trim() });
+  if (!p) { $("#out").innerHTML = `<p class="note">Enter a town name to check.</p>`; return; }
+  const book = `book.html?place=${encodeURIComponent(p.name)}`;
+  $("#out").innerHTML = !p.known ? `<div class="result maybe"><h2>${e(p.name)} is not on our list</h2><p>Check the spelling, pick the nearest town below, or send us the details and ask.</p><p class="row"><a class="btn" href="${e(book)}">Ask with a date</a></p></div>`
+    : !p.zone ? `<div class="result maybe"><h2>${e(p.name)} is outside our usual area</h2><p>About ${p.km} km from our kitchen. We take a few large functions this far, with transport quoted on the phone.</p><p class="row"><a class="btn line" href="${e(book)}">Ask with a date</a></p></div>`
+    : `<div class="result"><h2>Yes, we serve ${e(p.name)}</h2><dl><div><dt>Distance</dt><dd>About ${p.km} km</dd></div><div><dt>Zone</dt><dd>${p.zone.name}</dd></div><div><dt>Smallest party</dt><dd>${p.zone.min} guests</dd></div><div><dt>Transport</dt><dd>${p.zone.transport ? inr(p.zone.transport) : "Free"}</dd></div></dl><p>${p.zone.note}</p><p class="row"><a class="btn" href="${e(book)}">Check a date for ${e(p.name)}</a></p></div>`;
+};
+let from = 0;
+$("#zones").innerHTML = BIZ.zones.map(z => { const towns = Object.entries(BIZ.places).filter(([, km]) => km > from && km <= z.to), range = from ? `${from} to ${z.to} km` : `Up to ${z.to} km`; from = z.to; return `<div><h3>${z.name}</h3><p class="small">${range}. ${z.transport ? inr(z.transport) + " transport" : "Free transport"}, from ${z.min} guests.</p><p class="towns">${towns.map(([n]) => `<button type="button" data-t="${n}">${n}</button>`).join("")}</p></div>`; }).join("");
+$("#zones").onclick = ev => { const b = ev.target.closest("[data-t]"); if (b) { input.value = b.dataset.t; show(); $("#out").scrollIntoView({ block: "center" }); } };
+f.onsubmit = ev => { ev.preventDefault(); show(); };
+input.value = (q.get("place") || "").slice(0, 40);
+show();
+</script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#11100e">
+<title>Budget enquiry | Ekanta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="enquiry">
+<a class="skip" href="#main">Skip to content</a>
+<header id="head" class="head"></header>
+<main id="main">
+<div class="formpage">
+<figure class="side"><img src="../_interior/img/villa04.jpg" alt="Living room with stone panel, timber slats and arched light lines"><figcaption>Stock render</figcaption></figure>
+<div class="formwrap">
+<h1>Budget enquiry</h1>
+<p>Pick a range. We reply with what it can cover.</p>
+<form id="enquiry">
+<p id="ref-note" class="refnote" hidden></p>
+<fieldset><legend>Home</legend><div class="opts">
+<label><input type="radio" name="Home" value="New villa" required checked><span>New villa</span></label>
+<label><input type="radio" name="Home" value="Renovation"><span>Renovation</span></label>
+</div></fieldset>
+<div class="pair">
+<label class="field">City<select name="City" required><option value="">Choose</option></select></label>
+<label class="field">Built-up area, sq ft<input type="number" name="Area (sq ft)" id="area" min="800" max="30000" step="1" inputmode="numeric" required></label>
+</div>
+<fieldset><legend>Scope</legend><div class="opts" id="scopes"></div></fieldset>
+<p id="guide" class="guide" aria-live="polite"></p>
+<fieldset><legend>Your budget range</legend><div class="opts" id="budgets"></div></fieldset>
+<label class="field">When do you want to start?<select name="Start" required><option value="">Choose</option><option>Within 3 months</option><option>3 to 6 months</option><option>6 to 12 months</option><option>Just planning</option></select></label>
+<div class="pair">
+<label class="field">Name<input name="Name" autocomplete="name" maxlength="60" pattern=".*\S.*\S.*" title="At least 2 letters" required></label>
+<label class="field">Phone<input name="Phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" pattern="\+?[0-9 ]{10,15}" title="10 to 15 digits" required></label>
+</div>
+<label class="field">Notes (optional)<textarea name="Notes" rows="3" maxlength="500"></textarea></label>
+<button class="btn" type="submit">Send enquiry</button>
+<p class="small">Demo: the enquiry is saved only in this browser.</p>
+</form>
+</div>
+</div>
+</main>
+<footer id="foot" class="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

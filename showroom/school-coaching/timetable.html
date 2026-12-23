@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Course and batch timetable with filters.">
+<title>Batch timetable | Kadavu Study Centre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="timetable">
+<header id="top"></header>
+<main id="main">
+<section class="page-head"><div class="wrap"><h1>Batch timetable</h1><p class="lead">Filter by course, time and place of class. Start dates and seats are samples.</p></div></section>
+<section class="wrap sec">
+<form class="filters" id="filters" aria-label="Filter batches">
+<label>Course<select name="course"><option value="">All courses</option><option value="ielts">IELTS</option><option value="oet">OET</option><option value="german">German</option></select></label><label>Class type<select name="mode"><option value="">Classroom or online</option><option value="classroom">Classroom</option><option value="online">Online</option></select></label><label>Time of day<select name="slot"><option value="">Any time</option><option value="morning">Early morning</option><option value="daytime">Daytime</option><option value="evening">Evening</option></select></label><label>Days<select name="days"><option value="">Any days</option><option value="weekdays">Weekdays</option><option value="weekend">Weekend</option></select></label><label>Search<input type="search" name="q" placeholder="Level or time, e.g. B1"></label>
+<label class="check"><input type="checkbox" name="open"><span>Only with seats</span></label>
+<button type="reset" class="btn line">Clear filters</button>
+</form>
+<p id="count" class="small" role="status"></p>
+<ul class="board light" id="list"></ul>
+<div id="none" class="empty" hidden><h2>No batch matches</h2><p>Try fewer filters, or ask us for a new batch time.</p><button type="button" class="btn">Show all batches</button></div>
+</section>
+</main>
+<footer id="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

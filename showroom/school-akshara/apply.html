@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Step-by-step school application with a saved draft and document checklist.">
+<title>Apply online | Akshara Vidyalayam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="apply">
+<header id="top"></header>
+<main id="main">
+<div class="wrap sec narrow">
+  <h1>Apply online</h1>
+  <p class="notice" id="draft-note" hidden>Your saved draft has been filled in. <button type="button" class="linkish" id="clear">Clear it and start again</button></p>
+  <ol class="progress" id="progress"></ol>
+  <form class="card" id="apply" novalidate>
+    <fieldset data-step="Child"><legend>About the child</legend><div class="form">
+      <label class="wide">Child's full name<input name="child" required autocomplete="off"></label>
+      <label>Date of birth<input name="dob" type="date" required></label>
+      <label>Joining in June of<select name="year"></select></label>
+      <label>Class sought<select name="cls" required></select></label>
+      <label>Present school, if any<input name="prev"></label>
+    </div></fieldset>
+    <fieldset data-step="Parent" hidden><legend>Parent or guardian</legend><div class="form">
+      <label>Name<input name="parent" required autocomplete="name"></label>
+      <label>Mobile number<input name="phone" type="tel" inputmode="tel" required autocomplete="tel"></label>
+      <label>Email, if any<input name="email" type="email" autocomplete="email"></label>
+      <label>Home area and town<input name="area" required></label>
+    </div></fieldset>
+    <fieldset data-step="Needs" hidden><legend>Bus, language and notes</legend><div class="form">
+      <label>School bus<select name="bus"></select></label>
+      <label>Bus stop area<select name="route"></select></label>
+      <label>Second language<select name="lang"><option>Malayalam</option><option>Hindi</option></select></label>
+      <label class="wide">Anything the school should know<textarea name="notes" rows="3"></textarea></label>
+    </div></fieldset>
+    <fieldset data-step="Documents" hidden><legend>Documents you have ready</legend>
+      <div id="docs"></div><p class="small" id="doc-count" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-step="Send" hidden><legend>Check and send</legend>
+      <dl class="facts" id="review"></dl>
+      <label class="check"><input type="checkbox" name="agree"><span>These details are correct and the school may contact me about this application.</span></label>
+      <p class="err" id="agree-err" role="alert"></p>
+    </fieldset>
+    <div class="row between"><button type="button" class="btn line" id="back">Back</button><button type="submit" class="btn" id="next">Continue</button></div>
+  </form>
+  <p class="small" id="saved" role="status"></p>
+</div>
+</main>
+<footer id="foot"></footer>
+<script src="kit.js"></script>
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="site.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

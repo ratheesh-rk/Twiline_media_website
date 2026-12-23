@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Filter knit styles by category, fabric, GSM and minimum quantity.">
+<title>Styles | Noolvari Knits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="range">
+<main id="main">
+<div class="wrap pad"><h1>Styles</h1><p class="lead">Every style can be made to your measurements, shades and labels. Prices shown are samples.</p>
+<form class="filters" id="filters" role="search"><label>Search<input type="search" name="q" placeholder="Name or code"></label><label>Category<select name="cat"><option value="">All</option></select></label><label>Fabric<select name="fabric"><option value="">All</option></select></label><label>Weight<select name="gsm"><option value="">All</option><option value="light">Light, under 190 GSM</option><option value="mid">Medium, 190 to 259</option><option value="heavy">Heavy, 260 and over</option></select></label><label>MOQ per colour<select name="moq"><option value="">Any</option><option value="300">Up to 300</option><option value="500">Up to 500</option></select></label><button type="button" class="btn line" data-clear>Clear</button></form>
+<p class="found" id="found" role="status"></p><div class="cards" id="grid"></div>
+<div class="blank" id="empty" hidden><h2>No styles match</h2><p>Try a wider filter, or send us your own specification with a quote request.</p><p><button type="button" class="btn" data-clear>Clear filters</button></p></div></div>
+</main>
+<script src="../_kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

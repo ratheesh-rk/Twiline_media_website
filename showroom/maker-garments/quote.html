@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Build an enquiry with several styles, colours and quantities per size.">
+<title>Quote list | Noolvari Knits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="quote">
+<main id="main">
+<div class="wrap pad"><h1>Quote list</h1><p class="lead">Add each style and colour, then enter pieces by size. The minimum applies to each line. Price breaks count all colours of a style.</p>
+<div id="builder"><form class="adder" id="pick"><label>Style<select name="style"></select></label><label>Colour<select name="colour"></select></label><button class="btn line">Add line</button></form>
+<div id="lines"></div><dl class="total" id="total" aria-live="polite"></dl><p class="note">Indicative only, from sample FOB prices. Print, embroidery, special trims and freight are quoted separately.</p>
+<h2>Your details</h2><form class="form" id="enquiry"><label>Name<input name="name" data-label="Name" autocomplete="name" required pattern=".*\S.*" maxlength="80"></label><label>Company<input name="company" data-label="Company" autocomplete="organization" required maxlength="100"></label><label>Email<input name="email" data-label="Email" type="email" autocomplete="email" required maxlength="100"></label><label>Phone with country code<input name="phone" data-label="Phone" type="tel" autocomplete="tel" required pattern="[0-9+\(\) \-]{7,20}" title="7 to 20 digits, spaces or +"></label><label>Country<input name="country" data-label="Country" autocomplete="country-name" required maxlength="60"></label><label>Destination port<input name="port" data-label="Destination port" maxlength="80" required></label><label>Delivery needed by (optional)<input name="date" data-label="Delivery needed by" type="date"></label><label class="wide">Labels, packing, print or other notes (optional)<textarea name="notes" data-label="Notes" rows="4" maxlength="600"></textarea></label><p class="err wide" id="qerr" role="alert"></p><p class="wide"><button class="btn">Send enquiry</button></p></form></div></div>
+</main>
+<script src="../_kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

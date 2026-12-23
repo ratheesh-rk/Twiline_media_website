@@ -1,0 +1,23 @@
+/* Cardinal Home: colours, type and page shapes */
+:root{--sx-accent:#cc0000;--sx-on:#fff;--sx-ink:#333;--sx-bg:#fff;--sx-card:#fff;--sx-soft:#fbf3ee;--sx-line:#e3e3e3;--sx-muted:#666;--sx-r:24px;--sx-br:999px;--sx-fr:12px;--sx-head:'Asap',sans-serif;--sx-hw:900;--kit-accent:#cc0000;--kit-on:#fff;--kit-ink:#333;--kit-bg:#fff;--kit-card:#fff;--kit-line:#e3e3e3;--kit-r:24px}
+.kit-owner h1,.kit-done h3{font-family:var(--sx-head);font-weight:var(--sx-hw)}
+body[data-page=owner]{background:var(--sx-soft);margin:0}.sx-ownerbar{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;background:var(--sx-card);border-bottom:1px solid var(--sx-line)}.sx-ownerbar a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;color:var(--sx-ink)}.sx-ownerbar b{font-family:var(--sx-head);font-size:20px}
+
+body{overflow-wrap:break-word}
+body[data-page=owner]{font-family:system-ui,sans-serif;line-height:1.5}body[data-page=owner] *{box-sizing:border-box}body[data-page=owner] h1{line-height:1.2}
+@media(max-width:700px){main img{max-width:100%}.pdp>*,.shop>*{min-width:0}.qty button{min-width:44px;height:44px}.icon-btn,.ic,.act,.icons button,.ics button,.hr button,.hdr-r button{min-width:44px;min-height:44px}
+.card .wish,.wish{width:44px;height:44px}.sh .arr button,.arrows button{min-width:44px;min-height:44px}}
+
+.hm-life{text-align:center}.hm-pics{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:12px;align-items:center}.hm-pics img{width:100%;height:280px;object-fit:cover;border-radius:24px}.hm-pics img:nth-child(2){height:340px}
+.hm-life h2{font-size:clamp(26px,3vw,40px);font-weight:900;letter-spacing:-.03em;margin:30px 0 6px}.hm-bubbles{display:flex;justify-content:center;gap:40px;margin:26px 0;flex-wrap:wrap}.hm-bubbles img{width:130px;height:130px;border-radius:50%;object-fit:cover;object-position:top;border:5px solid var(--sx-accent);margin:0 auto 8px;display:block}.hm-bubbles b{display:block}.hm-bubbles figcaption{font-size:14px;color:var(--sx-muted)}
+.hm-life .btn-main{min-height:48px;display:inline-flex;align-items:center}
+@media(max-width:700px){.hm-pics{grid-template-columns:1fr 1fr}.hm-pics img,.hm-pics img:nth-child(2){height:180px;border-radius:16px}.hm-pics img:nth-child(2){grid-column:1/-1;order:-1;height:230px}.hm-bubbles{gap:14px}.hm-bubbles img{width:92px;height:92px}.hm-bubbles figure{width:30%}}
+.sx-head h1{color:var(--sx-accent)}.sx-card{box-shadow:0 2px 14px #0000000f}.sx-steps li{border:0;flex-direction:column;gap:4px}.sx-steps li span{width:34px;height:34px}.sx-checkout>form{background:var(--sx-soft);border-radius:24px;padding:24px;min-width:0}.sx-summary{background:#fff;border:2px solid var(--sx-line)}@media(max-width:700px){.sx-checkout>form{padding:16px}}
+
+/* headings */
+h1,h2,h3{font-family:"Asap Condensed",sans-serif}
+
+body[data-page="owner"]{font-family:"Asap",sans-serif}
+
+/* keep the header off the screen edge on phones */
+@media(max-width:700px){header .wrap{padding-left:16px;padding-right:16px}}

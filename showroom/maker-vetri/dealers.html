@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dealer finder | Vetri Flow Pumps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="dealers">
+<main id="main">
+<div class="page-h"><div class="wrap"><h1>Dealer finder</h1><p>Sample dealers by state. The names are made up.</p></div></div>
+<div class="wrap pad split"><div><figure class="photo"><img src="images/set.jpg" alt="Two motor driven pump sets side by side" width="1000" height="750"></figure></div>
+<div><label style="max-width:320px">State<select id="state"></select></label><p id="dcount" role="status"></p>
+<table class="dtable"><thead><tr><th scope="col">Town</th><th scope="col">Dealer</th><th scope="col">Phone</th></tr></thead><tbody id="dealers"></tbody></table></div></div>
+<div class="wrap pad split even" style="padding-top:0"><div><h2>Become a dealer</h2><p>Tell us where you sell and what you stock today.</p><figure class="photo"><img src="images/hero.jpg" alt="Vertical pumps with blue pipework" width="1600" height="1000" loading="lazy"></figure></div>
+<form class="form" id="dform"><label class="">Name<input name="name" data-label="Name" type="text" required></label><label class="">Phone<input name="phone" data-label="Phone" type="tel" required pattern="[0-9+ \(\)\-]{8,}" title="At least 8 digits" autocomplete="tel"></label><label class="">Firm<input name="firm" data-label="Firm" type="text" required></label><label class="">Town and state<input name="town" data-label="Town and state" type="text" required></label><label class="full">Brands you sell now<input name="brands" data-label="Brands sold"></label><button class="btn full">Send enquiry</button></form></div>
+</main>
+<script src="kit.js"></script>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

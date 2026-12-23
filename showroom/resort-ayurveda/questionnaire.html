@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Health questionnaire and consultation request: Neermaruthu Ayurveda House</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gentium+Book+Plus:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="questionnaire">
+<div data-head></div>
+<main id="main">
+
+<div class="wrap narrow page-top"><h1>Health questionnaire</h1><p class="lead">Your answers help the physician prepare for a call with you.</p>
+<p class="notice">This is a request for a consultation. It gives no diagnosis, result or advice. It is not for urgent problems: if you feel very unwell, contact a doctor or hospital now.</p></div>
+<section style="padding-bottom:64px"><div class="wrap narrow">
+<form id="f" novalidate>
+<ol class="progress" id="progress"><li>Your visit</li><li>Health</li><li>Daily life</li><li>Contact</li></ol>
+<div data-step>
+<fieldset><legend>What would you like to talk about?</legend><p class="small">Choose any that apply.</p><div class="picks two"><label class="pick"><input type="checkbox" name="topic" data-label="Wants to talk about" value="Rest and time away"><span>Rest and time away</span></label><label class="pick"><input type="checkbox" name="topic" data-label="Wants to talk about" value="Sleep routine"><span>Sleep routine</span></label><label class="pick"><input type="checkbox" name="topic" data-label="Wants to talk about" value="Stiffness or body aches"><span>Stiffness or body aches</span></label><label class="pick"><input type="checkbox" name="topic" data-label="Wants to talk about" value="Stress from work or home"><span>Stress from work or home</span></label><label class="pick"><input type="checkbox" name="topic" data-label="Wants to talk about" value="Eating routine"><span>Eating routine</span></label><label class="pick"><input type="checkbox" name="topic" data-label="Wants to talk about" value="Something else"><span>Something else</span></label></div></fieldset>
+<fieldset><legend>How many days can you stay?</legend><div class="picks two"><label class="pick"><input type="radio" name="days" data-label="Days available" value="7"><span>7</span></label><label class="pick"><input type="radio" name="days" data-label="Days available" value="14"><span>14</span></label><label class="pick"><input type="radio" name="days" data-label="Days available" value="21"><span>21</span></label><label class="pick"><input type="radio" name="days" data-label="Days available" value="Not sure"><span>Not sure</span></label></div></fieldset>
+</div>
+<div data-step hidden>
+<fieldset><legend>Has a doctor told you that you have any of these?</legend><div class="picks two"><label class="pick"><input type="checkbox" name="cond" data-label="Told by a doctor" value="Diabetes"><span>Diabetes</span></label><label class="pick"><input type="checkbox" name="cond" data-label="Told by a doctor" value="High blood pressure"><span>High blood pressure</span></label><label class="pick"><input type="checkbox" name="cond" data-label="Told by a doctor" value="Heart condition"><span>Heart condition</span></label><label class="pick"><input type="checkbox" name="cond" data-label="Told by a doctor" value="Asthma or breathing trouble"><span>Asthma or breathing trouble</span></label><label class="pick"><input type="checkbox" name="cond" data-label="Told by a doctor" value="Skin condition"><span>Skin condition</span></label><label class="pick"><input type="checkbox" name="cond" data-label="Told by a doctor" value="Surgery in the last year"><span>Surgery in the last year</span></label><label class="pick"><input type="checkbox" name="cond" data-label="Told by a doctor" value="Pregnant now"><span>Pregnant now</span></label><label class="pick"><input type="checkbox" name="cond" data-label="Told by a doctor" value="None of these"><span>None of these</span></label></div></fieldset>
+<p class="notice" id="caution" hidden>Please speak to your own doctor before planning travel or therapies. Our physician will ask you more on the call and may advise you not to come.</p>
+<div class="fields"><label class="full">Medicines you take now<textarea name="meds" data-label="Medicines" rows="3" maxlength="500"></textarea></label><label class="full">Allergies, including to oils or food<input name="allergy" data-label="Allergies" maxlength="200"></label></div>
+</div>
+<div data-step hidden><div class="fields">
+<label>Age group<select name="age" data-label="Age group"><option value="">Choose</option><option>18 to 30</option><option>31 to 45</option><option>46 to 60</option><option>Over 60</option></select></label>
+<label>Walking and stairs<select name="walk" data-label="Mobility"><option>No difficulty</option><option>Stairs are hard</option><option>I need help to walk</option></select></label>
+<label>Sleep on most nights<select name="sleep" data-label="Sleep"><option>Under 5 hours</option><option>5 to 6 hours</option><option selected>7 to 8 hours</option><option>Over 8 hours</option></select></label>
+<label>Food<select name="food" data-label="Food"><option>Vegetarian</option><option>Mixed</option><option>Vegan</option></select></label>
+<label class="full">Anything else the physician should know<textarea name="note" data-label="Note" rows="3" maxlength="500"></textarea></label></div></div>
+<div data-step hidden><div class="fields">
+<label>Your name<input name="who" data-label="Name" autocomplete="name" maxlength="80"></label>
+<label>Phone<input name="phone" data-label="Phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></label>
+<label>Best time to call<select name="time" data-label="Preferred call time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
+<label>Language<select name="lang" data-label="Language"><option>English</option><option>Malayalam</option><option>Tamil</option><option>Hindi</option></select></label>
+<label class="full"><span class="toggle"><input type="checkbox" name="ok" value="Yes">I agree that the house may read these answers and call me.</span></label></div></div>
+<p class="error" id="err" role="alert"></p>
+<div class="row"><button type="button" class="btn line" id="back">Back</button><button type="button" class="btn" id="next">Next</button><button class="btn" id="send">Request consultation</button></div>
+<p class="small" style="margin-top:14px">Demo: answers are saved only in this browser. Do not enter real health details.</p>
+</form></div></section>
+</main>
+<div data-foot></div>
+<script src="../_kit/kit.js"></script><script src="data.js"></script><script src="app.js"></script>
+<script>
+const { $, q, check, filled, phoneOk } = App;
+const f = $("#f"), steps = [...f.querySelectorAll("[data-step]")];
+let step = 0;
+const picked = name => [...f.querySelectorAll(`[name=${name}]:checked`)].map(x => x.value);
+const prefill = () => { const d = f.querySelector(`[name=days][value="${["7", "14", "21"].includes(q.get("days")) ? q.get("days") : "Not sure"}"]`); d.checked = true; };
+const show = (move = true) => {
+  steps.forEach((s, i) => { s.hidden = i !== step; });
+  [...$("#progress").children].forEach((li, i) => { li.className = i < step ? "done" : ""; li.toggleAttribute("aria-current", i === step); if (i === step) li.setAttribute("aria-current", "step"); });
+  $("#back").hidden = step === 0; $("#next").hidden = step === 3; $("#send").hidden = step !== 3;
+  $("#err").textContent = "";
+  if (move) { $("#progress").scrollIntoView({ block: "start" }); steps[step].querySelector("input,select,textarea").focus({ preventScroll: true }); }
+};
+const problem = () => {
+  if (step === 0 && !picked("topic").length) { f.querySelector("[name=topic]").focus(); return "Choose at least one thing to talk about."; }
+  if (step === 1 && !picked("cond").length) { f.querySelector("[name=cond]").focus(); return "Choose what applies, or “None of these”."; }
+  if (step === 2) return check(f, [["age", filled, "Choose your age group. Consultations here are for adults."]]);
+  if (step === 3) return check(f, [["who", filled, "Enter your name."], ["phone", phoneOk, "Enter a phone number with 10 to 13 digits."], ["ok", el => el.checked, "Tick the box so we can read your answers and call you."]]);
+  return "";
+};
+const next = () => { const bad = problem(); if (bad) { $("#err").textContent = bad; return; } step++; show(); };
+$("#next").onclick = next;
+$("#back").onclick = () => { step--; show(); };
+f.addEventListener("change", e => {
+  if (e.target.name !== "cond") return;
+  const none = f.querySelector('[name=cond][value="None of these"]');
+  if (e.target === none && none.checked) f.querySelectorAll("[name=cond]").forEach(x => { if (x !== none) x.checked = false; });
+  else if (e.target.checked) none.checked = false;
+  $("#caution").hidden = !picked("cond").some(v => ["Heart condition", "Surgery in the last year", "Pregnant now"].includes(v));
+});
+f.onsubmit = e => {
+  e.preventDefault();
+  if (step < 3) return next();
+  const bad = problem();
+  if (bad) { $("#err").textContent = bad; return; }
+  const data = {};
+  [...f.elements].forEach(el => {
+    if (!el.dataset.label || ((el.type === "radio" || el.type === "checkbox") && !el.checked) || !el.value.trim()) return;
+    const k = el.dataset.label;
+    data[k] = data[k] ? `${data[k]}, ${el.value.trim()}` : el.value.trim();
+  });
+  const record = Kit.save("consultation", data);
+  /* Health answers are left out of the on-screen summary and the WhatsApp message. */
+  const brief = { Name: data.Name, Phone: data.Phone, "Days available": data["Days available"], "Preferred call time": data["Preferred call time"], Language: data.Language };
+  Kit.confirm(f, { ...record, data: brief }, { title: "Consultation requested", text: "The physician's office will call to fix a time. This is not a diagnosis or a confirmed stay.", again: "Fill in another" });
+};
+f.addEventListener("reset", () => setTimeout(() => { step = 0; prefill(); $("#caution").hidden = true; show(false); }));
+prefill(); show(false);
+</script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

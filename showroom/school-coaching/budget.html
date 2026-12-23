@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Estimate the cost of studying abroad.">
+<title>Budget calculator | Kadavu Study Centre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="budget">
+<header id="top"></header>
+<main id="main">
+<section class="page-head"><div class="wrap"><h1>Budget calculator</h1><p class="lead">A rough total for tuition, living and one-time costs. All figures are sample estimates.</p></div></section>
+<section class="wrap sec calc">
+<form class="form one panel" id="calc">
+<label>Country<select name="country"></select></label>
+<label>Years of study<select name="years"><option value="1">1 year</option><option value="2" selected>2 years</option><option value="3">3 years</option><option value="4">4 years</option></select></label>
+<label>Stay<select name="stay"><option value="shared">Shared room</option><option value="own">Own room</option></select></label>
+<label>Language class<select name="class"></select></label>
+<label>Money you can arrange, in lakh rupees<input name="have" type="number" inputmode="decimal" min="0" max="1000" step="0.5" value="10"></label>
+</form>
+<div class="panel dark" id="result" aria-live="polite"></div>
+</section>
+</main>
+<footer id="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

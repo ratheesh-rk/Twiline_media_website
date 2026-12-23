@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Health check packages with online booking. Demo website.">
+<meta name="theme-color" content="#0b2a55">
+<title>Health check packages - Neelima Hospital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather+Sans:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="checkups">
+<main id="main">
+<div class="wrap crumbs"><a href="index.html">Home</a> / <span>Health checks</span></div>
+<section class="wrap"><h1>Health check packages</h1>
+<p class="intro">Prices and tests are samples. Come fasting for 10 hours. Reports are explained by a doctor.</p>
+<div id="chips" class="chips" role="group" aria-label="Show packages"></div>
+<ul id="packs" class="packs"></ul></section>
+<div class="wrap"><h2>Book a health check</h2></div>
+<div class="wrap" >
+<div id="booking" class="booking">
+<div class="pickers"><section class="panel"><h2>1. Health check</h2><div class="field"><label for="pkg">Package</label><select id="pkg"></select></div></section><section id="times" class="panel"></section></div>
+<form id="patient" class="panel" novalidate></form>
+</div>
+</div>
+</main>
+<noscript><p style="padding:24px">This site needs JavaScript. Call 00000 00000 (sample).</p></noscript>
+<script src="../_kit/kit.js"></script>
+<script src="../_clinic/data.js"></script>
+<script src="hosp.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

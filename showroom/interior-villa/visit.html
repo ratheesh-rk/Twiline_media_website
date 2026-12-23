@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#11100e">
+<title>Book a site visit | Ekanta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="visit">
+<a class="skip" href="#main">Skip to content</a>
+<header id="head" class="head"></header>
+<main id="main">
+<div class="formpage">
+<figure class="side"><img src="../_interior/img/villa03.jpg" alt="Open living and dining floor with a glass staircase"><figcaption>Stock photo</figcaption></figure>
+<div class="formwrap">
+<h1>Book a site visit</h1>
+<p>About 90 minutes at your villa. Visit fee: ₹2,500 (sample), adjusted against the design fee.</p>
+<form id="visit">
+<p id="ref-note" class="refnote" hidden></p>
+<div class="pair">
+<label class="field">City<select name="City" id="city" required></select></label>
+<label class="field">Locality<input name="Locality" maxlength="60" pattern=".*\S.*" required></label>
+</div>
+<fieldset><legend>Day</legend><div class="opts days" id="days"></div></fieldset>
+<fieldset><legend>Time</legend><div class="opts" id="times"></div></fieldset>
+<p id="warn" class="warn" role="alert"></p>
+<div class="pair">
+<label class="field">Name<input name="Name" autocomplete="name" maxlength="60" pattern=".*\S.*\S.*" title="At least 2 letters" required></label>
+<label class="field">Phone<input name="Phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" pattern="\+?[0-9 ]{10,15}" title="10 to 15 digits" required></label>
+</div>
+<label class="field">Notes (optional)<textarea name="Notes" rows="3" maxlength="500"></textarea></label>
+<button class="btn" type="submit">Request visit</button>
+<p class="small">Demo: the booking is saved only in this browser.</p>
+</form>
+</div>
+</div>
+</main>
+<footer id="foot" class="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

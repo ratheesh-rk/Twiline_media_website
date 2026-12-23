@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sample board, Thara Tile Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="styles.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="board">
+<header class="top" id="top"></header>
+<main>
+<section class="band first"><h1>Your sample board</h1><p id="sum" class="lead" role="status"></p>
+<ul class="pieces" id="pieces"></ul>
+<div class="empty" id="empty" hidden><p>Your board is empty. Add tiles or fittings and they will sit here side by side.</p><a class="btn" href="tiles.html">Browse tiles</a></div></section>
+<section class="band split"><div><h2>Ask for a quote or samples</h2><p>We price what is on your board. For samples we lend up to six tiles; the piece price comes off your order.</p></div>
+<div><form id="quote" class="fields" novalidate>
+<label>I want<select name="want"><option>A quote</option><option>Sample pieces</option><option>A quote and sample pieces</option></select></label><p class="warn" id="wanterr" role="status"></p>
+<label>Your name<input name="who" data-label="Name" required autocomplete="name" maxlength="60"></label><label>Phone<input name="phone" data-label="Phone" type="tel" required inputmode="tel" autocomplete="tel" pattern="(\+91[ \-]?)?[0-9]{5}[ \-]?[0-9]{5}" title="10 digit mobile number"></label>
+<label>Area or town<input name="place" required maxlength="60" autocomplete="address-level2"></label>
+<label>Message<textarea name="message" rows="4" maxlength="500" placeholder="Rooms, sizes, when you need it"></textarea></label>
+<button class="btn">Send request</button></form></div></section>
+</main>
+<footer id="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

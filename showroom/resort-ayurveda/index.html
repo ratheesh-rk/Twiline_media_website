@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Neermaruthu Ayurveda House: residential stays in Kollengode, Palakkad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gentium+Book+Plus:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="home">
+<div data-head></div>
+<main id="main">
+
+<div class="wrap intro-grid">
+<div><h1>Ayurveda stays of 7, 14 or 21 days in Palakkad</h1>
+<p class="lead">You live at the house, eat from its kitchen and follow a daily routine set with the physician.</p>
+<div class="row"><a class="btn" href="questionnaire.html">Ask for a consultation</a><a class="btn line" href="stay.html">Estimate the price</a></div></div>
+<div class="arch"><img src="../_resort/img/ayur11.jpg" alt="Treatment room with a long wooden table, orange walls and a door to the garden" fetchpriority="high"></div>
+</div>
+<section class="sec sage"><div class="wrap"><h2>How long can you stay?</h2><p class="sub">Choose a length to see what it includes.</p>
+<div class="seg" role="group" aria-label="Length of stay" id="seg"></div>
+<div class="chooser" id="chosen" aria-live="polite"></div></div></section>
+<section class="sec white"><div class="wrap"><h2>Therapies you may be given</h2><p class="sub">The physician chooses after meeting you. Not every therapy suits every person, and some guests are advised against them.</p><div class="therapies" id="therapies"></div></div></section>
+<section class="sec"><div class="wrap split">
+<div><h2>Food and hours</h2><p>Meals are vegetarian, cooked in the house and served at fixed times. Tell us about allergies and foods you avoid before you come.</p><p>Days start at six and end by nine. There is free time each afternoon, but the house is quiet and alcohol and smoking are not allowed.</p><a class="btn line" href="programme.html?id=d14&amp;day=3">See a therapy day hour by hour</a></div>
+<div class="duo"><div><img src="../_resort/img/meal.jpg" alt="Rice, curries and pappadam on a banana leaf" loading="lazy"></div><div><img src="../_resort/img/spices.jpg" alt="Steel spice box with turmeric and other spices" loading="lazy"></div></div>
+</div></section>
+<section class="sec white"><div class="wrap split">
+<div class="person"><div class="ph"><img src="../_resort/img/doctor.jpg" alt="Physician in a white shirt with a stethoscope" loading="lazy"></div><div><h2>Who you meet first</h2><p><b>Dr. Arun Menon</b>, resident physician<br><span class="small">Sample name and photo, not a real person's profile</span></p><p>He reads your answers, calls you, and says whether a stay is sensible now or should wait.</p></div></div>
+<div><h2>Before you book</h2><p>Bring your medical records and a list of your medicines. Do not stop any prescribed medicine for the stay unless the doctor who prescribed it says so.</p><p>A stay is not a substitute for hospital care. We cannot take anyone who needs urgent or nursing care.</p></div>
+</div></section>
+<section class="sec"><div class="wrap"><h2>How it works</h2><ol class="steps">
+<li><h3>Answer the questions</h3><p>A short form about your health and dates. It takes about five minutes.</p></li>
+<li><h3>Speak to the physician</h3><p>A phone call, at a time you choose. You can ask anything before deciding.</p></li>
+<li><h3>Plan the journey</h3><p>Pick a room and dates, and ask for a car from the airport if you need one.</p></li></ol>
+<p class="row" style="margin-top:28px"><a class="btn" href="questionnaire.html">Start the questionnaire</a><a class="btn line" href="pickup.html">Airport pickup</a></p></div></section>
+</main>
+<div data-foot></div>
+<script src="../_kit/kit.js"></script><script src="data.js"></script><script src="app.js"></script>
+<script>
+const { $, q, img, setUrl } = App;
+let id = HOUSE.programmes.some(p => p.id === q.get("length")) ? q.get("length") : "d14";
+const draw = () => {
+  const p = HOUSE.programmes.find(x => x.id === id), i = HOUSE.programmes.indexOf(p) + 1;
+  $("#seg").innerHTML = HOUSE.programmes.map(x => `<button type="button" data-id="${x.id}" aria-pressed="${x.id === id}">${x.days} days</button>`).join("");
+  $("#chosen").innerHTML = `<figure>${img(p.img, p.alt)}</figure><div><h3>${p.name}</h3><p>${p.line}</p><dl class="sum">${[1, 2, 4, 8, 10].map(n => `<div><dt>${HOUSE.compare[n][0]}</dt><dd style="white-space:normal">${HOUSE.compare[n][i]}</dd></div>`).join("")}</dl><p class="small">Room is charged separately. Sample prices.</p><div class="row"><a class="btn" href="programme.html?id=${p.id}">See the days</a><a class="btn line" href="programmes.html">Compare all three</a></div></div>`;
+};
+$("#seg").onclick = e => { const b = e.target.closest("[data-id]"); if (!b) return; id = b.dataset.id; setUrl({ length: id }); draw(); $(`#seg [data-id="${id}"]`).focus(); };
+$("#therapies").innerHTML = HOUSE.therapies.map(([n, t, p, a]) => `<figure><div class="ph">${img(p, a, 'loading="lazy"')}</div><figcaption><h3>${n}</h3><p>${t}</p></figcaption></figure>`).join("");
+draw();
+</script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

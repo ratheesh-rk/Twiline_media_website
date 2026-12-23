@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Private viewing | Tharika</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="viewing">
+<a class="skip" href="#main">Skip to content</a>
+<header id="top"></header>
+<main id="main">
+<div class="side">
+  <figure><img src="../_silk/img/s02.jpg" alt="Woman in a plum brocade silk saree" style="object-position:50% 20%"></figure>
+  <div class="formcol">
+    <h1>Book a private viewing</h1>
+    <p>Ninety minutes, one family at a time. Tuesday to Sunday, up to 30 days ahead. No charge in this sample.</p>
+    <form id="vf" class="form" novalidate>
+      <label>Date<input type="date" name="Date" required></label>
+      <fieldset><legend>Time</legend><div class="chips" id="slots"></div><p class="hint" id="slotNote" role="status"></p></fieldset>
+      <fieldset><legend>Sarees to keep out</legend><div id="picked"></div></fieldset>
+      <div class="two"><label>Occasion<select name="Occasion" id="vocc"></select></label><label>People coming<select name="People"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
+      <label>Your name<input name="Name" autocomplete="name" maxlength="60" required></label>
+      <label>WhatsApp number<input type="tel" name="Phone" autocomplete="tel" inputmode="tel" maxlength="16" required></label>
+      <label>Anything we should know (optional)<textarea name="Note" rows="3" maxlength="400"></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">Request this viewing</button>
+    </form>
+  </div>
+</div>
+</main>
+<footer id="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="../_silk/data.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Owner view: Virunnu Catering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body>
+<div data-head></div>
+<main id="main">
+<div id="o"></div>
+</main>
+<div data-foot></div>
+<script src="../_kit/kit.js"></script><script src="data.js"></script><script src="logic.js"></script><script src="app.js"></script>
+<script>
+Kit.owner(App.$("#o"), { title: "Bookings and tastings", summary: list => `<div><b>${list.filter(r => r.kind === "booking" && r.status !== "Cancelled" && r.data.Date >= Kit.isoDay()).reduce((s, r) => s + (+r.data.Guests || 0), 0).toLocaleString("en-IN")}</b><span>Guests coming up</span></div>` });
+</script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

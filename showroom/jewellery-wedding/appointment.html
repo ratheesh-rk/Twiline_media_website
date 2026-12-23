@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-IN">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a wedding appointment | Chemparathi Jewellers</title>
+<meta name="description" content="Choose a date and time to visit the showroom with your family.">
+<meta name="theme-color" content="#7d0c20">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Yeseva+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="appointment">
+<a class="skip" href="#main">Skip to content</a>
+<header id="top"></header>
+<main id="main">
+<div class="wrap">
+  <div class="head"><h1><i class="orn" aria-hidden="true"></i><span>Book a wedding appointment</span><i class="orn flip" aria-hidden="true"></i></h1><p>Pick a day and a time. We call to confirm.</p></div>
+  <div class="bagcols">
+    <div class="side"><img src="../_jewel/img/bride09.jpg" alt="A smiling bride wearing a choker and drop earrings" style="object-position:50% 25%"><p><b>Showroom</b><br>Sample: Round South, Thrissur district<br>Open every day, 10:00 am to 8:00 pm</p><p>BIS hallmark details go here.</p></div>
+    <form id="visit" class="card form">
+      <label>Visit date<input name="Date" type="date" id="date" required></label>
+      <fieldset><legend>Time</legend><div class="slots" id="slots"></div></fieldset>
+      <label>Occasion<select name="Occasion"><option>Wedding</option><option>Engagement</option><option>Gold savings scheme</option><option>Custom order</option><option>Just looking</option></select></label>
+      <div class="two">
+        <label>Wedding date, if fixed<input name="Wedding date" type="date"></label>
+        <label>People coming<input name="People" type="number" inputmode="numeric" min="1" max="15" value="4"></label>
+      </div>
+      <label>Pieces you want to see<textarea name="To see" rows="3" id="tosee" maxlength="300"></textarea></label>
+      <label>Your name<input name="Name" autocomplete="name" required pattern=".*\S.*" maxlength="60"></label>
+<label>Phone, 10 digits<input name="Phone" type="tel" inputmode="numeric" autocomplete="tel-national" required pattern="[0-9]{10}" maxlength="10"></label>
+      <button class="btn" type="submit">Request appointment</button>
+    </form>
+  </div>
+</div>
+</main>
+<footer id="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="../_jewel/store.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

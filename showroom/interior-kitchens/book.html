@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a free consultation | Adupu Kitchens</title>
+<meta name="description" content="Book a free kitchen consultation by video, at home or at the studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="book">
+<header id="top"></header>
+<main id="main">
+<div class="wrap head"><h1>Book a free consultation</h1><p>About 45 minutes. Keep your kitchen's rough wall sizes handy if you have them.</p></div>
+<div class="wrap book-grid"><div><form id="book" class="panel stack">
+<p id="from" class="from-design" hidden></p>
+<fieldset class="choice"><legend>How should we meet?</legend><div><label><input type="radio" name="How" value="Video call" checked><span><b>Video call</b></span></label><label><input type="radio" name="How" value="At my home"><span><b>At my home</b></span></label><label><input type="radio" name="How" value="At the studio"><span><b>At the studio</b></span></label></div></fieldset>
+<fieldset class="choice" id="who"><legend>Designer</legend></fieldset>
+<fieldset class="choice days"><legend>Day (closed on Sundays)</legend><div id="days"></div></fieldset>
+<fieldset class="choice times"><legend>Time</legend><div id="times"></div></fieldset>
+<label class="field">Name<input name="Name" required autocomplete="name" maxlength="60"></label>
+<label class="field">Phone<input name="Phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="[+]?[0-9 ]{10,15}" title="10 digit phone number" maxlength="15"></label>
+<label class="field">Locality<input name="Locality" required maxlength="60"></label>
+<p id="warn" class="warn" role="alert"></p><button class="btn wide" type="submit">Request consultation</button></form></div>
+<aside class="note"><img src="../_interior/img/kitchen13.jpg" alt="White U-shaped kitchen with a window over the sink"><h2>What to have ready</h2><ul><li>Rough length of each kitchen wall</li><li>Where the sink, gas and power points are</li><li>Appliances you will keep or buy</li><li>Photos of kitchens you like</li></ul></aside></div>
+</main>
+<footer id="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="../_interior/data.js"></script>
+<script src="../_interior/logic.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

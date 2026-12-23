@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-IN">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All jewellery | Chemparathi Jewellers</title>
+<meta name="description" content="Browse gold and diamond necklaces, earrings, bangles, rings and coins.">
+<meta name="theme-color" content="#7d0c20">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Yeseva+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="shop">
+<a class="skip" href="#main">Skip to content</a>
+<header id="top"></header>
+<main id="main">
+<div class="wrap">
+  <div class="head"><h1><i class="orn" aria-hidden="true"></i><span>All jewellery</span><i class="orn flip" aria-hidden="true"></i></h1></div>
+  <form class="filters" id="filters" role="search">
+    <label class="q">Search<input type="search" name="q" placeholder="Jimikki, haram, ring"></label>
+    <label>Category<select name="cat"><option value="">All</option><option value="necklaces">Necklaces</option><option value="earrings">Earrings</option><option value="bangles">Bangles</option><option value="rings">Rings</option><option value="coins">Gold coins</option></select></label>
+    <label>Style<select name="style"><option value="">All</option></select></label>
+    <label>Occasion<select name="occ"><option value="">All</option></select></label>
+    <label>Purity<select name="purity"><option value="">All</option></select></label>
+    <label>Budget<select name="max"><option value="">Any</option><option value="50000">Up to ₹50,000</option><option value="100000">Up to ₹1 lakh</option><option value="200000">Up to ₹2 lakh</option><option value="300000">Up to ₹3 lakh</option></select></label>
+    <label>Sort<select name="sort"><option value="">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="light">Weight, light to heavy</option><option value="heavy">Weight, heavy to light</option></select></label>
+    <label class="check"><input type="checkbox" name="wish" value="1"> Saved only</label>
+  </form>
+  <p class="count"><span id="count" role="status"></span> <button type="button" class="textbtn" id="clear">Clear filters</button></p>
+  <div class="grid" id="results"></div>
+  <div class="empty" id="empty" hidden><h2>Nothing matches these filters</h2><p>Remove a filter, or ask us to make the piece for you.</p><a class="btn" href="shop.html">Show everything</a> <a class="btn line" href="custom.html">Custom order</a></div>
+</div>
+</main>
+<footer id="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="../_jewel/store.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

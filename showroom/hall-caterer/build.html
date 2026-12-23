@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Menu builder and price per plate: Virunnu Catering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body>
+<div data-head></div>
+<main id="main">
+<section class="wrap"><h1>Build your menu</h1><p class="lead">Tick dishes from any of the three cuisines. The price per plate follows your guest count.</p>
+<div class="builder"><div>
+<form class="counts" id="g"><label>Guests<input type="number" name="guests" min="50" max="2000" inputmode="numeric"></label><label>Of them, eating non-veg<input type="number" name="nonveg" min="0" max="2000" inputmode="numeric"></label></form>
+<form class="filters" id="f"><fieldset><legend>Cuisine</legend><div class="chips" id="cu"></div></fieldset><fieldset><legend>Food</legend><div class="chips" id="di"></div></fieldset></form>
+<div id="dishes"></div></div>
+<aside class="box bill" id="bill-box"><h2>Your plate</h2><div id="bill" aria-live="polite"></div></aside></div></section>
+<a class="peek" href="#bill-box" id="peek" hidden></a>
+</main>
+<div data-foot></div>
+<script src="../_kit/kit.js"></script><script src="data.js"></script><script src="logic.js"></script><script src="app.js"></script>
+<script>
+const { $, $$, e, inr, q, mark, menu, setUrl } = App;
+const f = $("#f"), g = $("#g"), m = menu.get();
+const preset = BIZ.menus.find(x => x.id === q.get("preset"));
+if (preset) { m.ids = [...preset.dishes]; menu.set(m); }
+const chips = (name, list, val) => list.map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}"${v === val ? " checked" : ""}><span>${t}</span></label>`).join("");
+const cuisines = [["", "All"], ...Object.entries(BIZ.cuisines)], diets = [["", "All"], ["veg", "Vegetarian"], ["nonveg", "Non-veg"]];
+const pick = (list, v) => list.some(([k]) => k === v) ? v : "";
+$("#cu").innerHTML = chips("cuisine", cuisines, pick(cuisines, q.get("cuisine")));
+$("#di").innerHTML = chips("diet", diets, pick(diets, q.get("diet")));
+g.elements.guests.value = m.guests; g.elements.nonveg.value = Math.min(m.nonveg, m.guests);
+const list = () => {
+  const cuisine = f.elements.cuisine.value, diet = f.elements.diet.value;
+  const shown = BIZ.dishes.filter(d => (!cuisine || d.cuisine === cuisine) && (!diet || (diet === "nonveg") === d.nonveg));
+  $("#dishes").innerHTML = Object.entries(BIZ.courses).map(([id, name]) => { const l = shown.filter(d => d.course === id); return l.length ? `<fieldset class="course"><legend>${name}</legend>${l.map(d => `<label class="dish"><input type="checkbox" value="${d.id}"${m.ids.includes(d.id) ? " checked" : ""}>${mark(d.nonveg)}<span>${e(d.name)}<small>${BIZ.cuisines[d.cuisine]}</small></span><b>${inr(d.price)}</b></label>`).join("")}</fieldset>` : ""; }).join("") || `<div class="empty"><p>No dishes match both filters.</p></div>`;
+  setUrl({ cuisine, diet });
+};
+const bill = () => {
+  const b = Calc.quote(m.ids, m.guests, m.nonveg), nv = Calc.hasNonveg(m.ids);
+  const ok = b.guests >= BIZ.minGuests && b.guests <= BIZ.maxGuests;
+  const change = Math.round((b.factor - 1) * 100);
+  $("#bill").innerHTML = !b.chosen.length ? `<p>No dishes yet. Tick dishes, or start from a <a href="menus.html">ready menu</a>.</p>`
+    : !ok ? `<p class="error">We cater for ${BIZ.minGuests} to ${BIZ.maxGuests.toLocaleString("en-IN")} guests. Change the guest number to see a price.</p>` : `
+    <p class="big"><b>${inr(b.vegPlate)}</b> vegetarian plate</p>${nv ? `<p class="big"><b>${inr(b.nonvegPlate)}</b> non-veg plate</p>` : ""}
+    <p class="small">${b.guests} guests${nv ? `: ${b.guests - b.nonvegGuests} veg, ${b.nonvegGuests} non-veg` : ""}. ${change > 0 ? `Includes ${change}% for a small party.` : change < 0 ? `Includes ${-change}% off for the party size.` : "Standard rate."}</p>
+    <div class="sum total"><span>Food total</span><b>${inr(b.total)}</b></div><p class="small">Sample price before tax and transport.</p>
+    <ul class="picked">${b.chosen.map(d => `<li>${mark(d.nonveg)}${e(d.name)}</li>`).join("")}</ul>
+    <p class="stack"><a class="btn" href="book.html?menu=mine">Book with this menu</a><a class="btn line" href="tasting.html?menu=mine">Taste it first</a><button type="button" class="btn line" data-clear>Clear the menu</button></p>`;
+  const peek = $("#peek"); peek.hidden = !(b.chosen.length && ok);
+  peek.textContent = `${inr(nv ? b.nonvegPlate : b.vegPlate)} a plate, ${b.chosen.length} dishes. See the bill`;
+};
+g.addEventListener("input", () => { m.guests = Math.max(0, Math.floor(+g.elements.guests.value) || 0); m.nonveg = Math.max(0, Math.floor(+g.elements.nonveg.value) || 0); menu.set(m); bill(); });
+g.onsubmit = f.onsubmit = ev => ev.preventDefault();
+f.addEventListener("change", list);
+$("#dishes").addEventListener("change", ev => {
+  const c = ev.target; m.ids = c.checked ? [...new Set([...m.ids, c.value])] : m.ids.filter(i => i !== c.value); menu.set(m); bill();
+});
+$("#bill").onclick = ev => { if (ev.target.closest("[data-clear]")) { m.ids = []; menu.set(m); list(); bill(); } };
+list(); bill();
+</script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

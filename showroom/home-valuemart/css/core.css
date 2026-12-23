@@ -1,0 +1,29 @@
+/* Structural CSS for the shared core (drawer, scrim, toast, gallery zoom). Templates add their own skin on top. */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:90}
+body.cart-open .scrim,body.menu-open .scrim{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:#fff;z-index:100;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+body.cart-open .drawer{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:18px 22px}
+.drawer .x{width:40px;height:40px;font-size:18px}
+.drawer .lines{flex:1;overflow:auto;padding:0 22px}
+.drawer footer{padding:18px 22px}
+.line{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:16px 0}
+.line .th{overflow:hidden;aspect-ratio:1/1}.line .th img{width:100%;height:100%;object-fit:cover}
+.line .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.line .rm{margin-top:6px;font-size:12px;text-decoration:underline;background:none;border:0;cursor:pointer;color:inherit;opacity:.7}
+.qty{display:inline-flex;align-items:center}
+.qty button{width:38px;height:44px;font-size:18px;background:none;border:0;cursor:pointer;color:inherit}
+.qty span{min-width:24px;text-align:center}
+.line .qty button{width:30px;height:32px;font-size:15px}
+.cart-empty{padding:70px 0;text-align:center;opacity:.7}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);padding:13px 24px;opacity:0;pointer-events:none;transition:.28s;z-index:130;background:#222;color:#fff;font-size:14px}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.btn-main{display:inline-block;cursor:pointer;border:0;text-align:center}
+.btn-block{display:block;width:100%}
+.g{overflow:hidden}.g img{width:100%;height:100%;object-fit:cover}
+.g.z1 img{transform:scale(1.8);transform-origin:20% 25%}.g.z2 img{transform:scale(1.8);transform-origin:80% 80%}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{cursor:pointer}
+.chip.sw{width:34px;height:34px;border-radius:50%;padding:0}
+details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-marker{display:none}
+.empty{grid-column:1/-1;text-align:center;padding:80px 0;opacity:.7}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

@@ -1,8 +1,7 @@
 {
   "buildCommand": "node scripts/build-projects.js",
   "outputDirectory": ".",
-  "cleanUrls": true,
-  "trailingSlash": false,
+  "cleanUrls": false,
   "headers": [
     {
       "source": "/assets/(.*)",
@@ -34,6 +33,29 @@
           "value": "strict-origin-when-cross-origin"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/showroom",
+      "destination": "/showroom/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:path((?!showroom/).+)\\.html",
+      "destination": "/:path",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/:path((?!showroom/).+)",
+      "destination": "/:path.html"
     }
   ]
 }

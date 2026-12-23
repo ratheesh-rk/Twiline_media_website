@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Book a day and time to see the campus.">
+<title>Campus visit | Neerkonam College</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="visit">
+<header id="top"></header>
+<main id="main">
+<div class="title"><div class="wrap"><h1>Visit the campus</h1><p>See classrooms, labs and the library with someone from the office. About an hour.</p></div></div>
+<div class="wrap sec two">
+<div><form class="sheet" id="visit" novalidate><div class="fields">
+<label class="wide">Day<select name="date"></select></label>
+<fieldset class="plain wide"><legend>Time</legend><div class="chips" id="slots"></div></fieldset>
+<label>Your name<input name="pname" autocomplete="name"></label>
+<label>Mobile number<input name="phone" type="tel" autocomplete="tel"></label>
+<label>Interested in<select name="interest"><option>Arts</option><option>Science</option><option>Commerce and management</option><option>Postgraduate</option><option>Not sure yet</option></select></label>
+<label>People coming<select name="people"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label></div>
+<p class="err" id="v-err" role="alert"></p><button class="btn">Request visit</button></form></div>
+<div><img class="tall" src="../_school/img/campus11.jpg" alt="A brick college building with gabled roofs and a paved forecourt"><h2>Getting here</h2><p>Ollur, Thrissur. The full address, bus stops and a map link are added by the college.</p></div>
+</div>
+</main>
+<footer id="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

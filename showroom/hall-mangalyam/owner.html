@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Owner view: Mangalyam Hall & Kitchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body>
+<div data-head></div>
+<main id="main">
+<section class="pad"><h2>Date calendar</h2><p class="small">Tap a date to see who holds it. Set an enquiry to Cancelled to free the session.</p><p class="error" id="warn" role="alert"></p>
+<div class="book"><div id="cal"></div><div class="daylist" id="day" aria-live="polite"></div></div></section>
+<div id="owner"></div>
+</main>
+<div data-foot></div>
+<script src="kit.js"></script><script src="data.js"></script><script src="logic.js"></script><script src="site.js"></script>
+<script>
+const { $, esc, today, calendar } = Site;
+let date = today;
+const show = () => {
+  $("#day").innerHTML = `<h3>${Kit.day(date)}</h3><table>${Plan.day(Kit.list("booking"), HALL, date).map(s => { const r = s.held; return `<tr><th>${s.id}</th><td>${r ? `${esc(r.data.Name)}, ${esc(r.data.Occasion)}, ${esc(r.data.Guests)} guests<br>${esc(r.data.Phone)} · ${esc(r.ref)} · ${esc(r.status)}` : "Free"}</td></tr>`; }).join("")}</table>`;
+};
+const draw = calendar($("#cal"), { sel: () => date, onPick: d => { date = d; show(); } });
+/* Stop a cancelled enquiry being revived on a session someone else now holds. Runs before the kit's own handler. */
+document.addEventListener("change", e => {
+  const s = e.target.closest("#owner [data-ref]"); if (!s) return;
+  const rec = Kit.list("booking").find(r => r.ref === s.dataset.ref);
+  $("#warn").textContent = "";
+  if (rec && s.value !== "Cancelled" && Plan.holder(Kit.list("booking"), rec.data.Date, rec.data.Session, rec.ref)) {
+    e.stopPropagation(); s.value = rec.status;
+    $("#warn").textContent = `${rec.ref} cannot be restored: that session is now held by someone else.`;
+    $("#warn").scrollIntoView({ block: "center" });
+  }
+}, true);
+Kit.owner($("#owner"), { title: "Enquiries and bookings", summary: list => `<div><b>${list.filter(r => r.status !== "Cancelled" && r.data.Date >= Kit.isoDay()).length}</b><span>Sessions held ahead</span></div>` });
+$("#owner").addEventListener("change", () => { draw(); show(); });
+addEventListener("storage", show);
+show();
+</script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

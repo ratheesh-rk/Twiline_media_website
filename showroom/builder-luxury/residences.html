@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Residences and availability, Mandaram</title>
+<meta name="description" content="Choose a floor and see which apartments are available, held or sold.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="styles.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="residences">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top"></header>
+<main id="main">
+<section class="sec phead"><h1>Choose a floor</h1><p class="lead">Pick a floor on the left, then a home. Status shown here is sample data.</p></section>
+<section class="sec selector" id="picker">
+  <form id="filters" class="filters">
+    <label>Bedrooms<select name="type"><option value="">Any</option><option value="2">2 BHK</option><option value="3">3 BHK</option></select></label>
+    <label>Status<select name="status"><option value="">All homes</option><option value="available">Available only</option></select></label>
+    <ul class="legend" aria-label="Key"><li><i class="st-a"></i>Available</li><li><i class="st-h"></i>Held</li><li><i class="st-s"></i>Sold</li></ul>
+    <p id="count" aria-live="polite"></p>
+  </form>
+  <div class="building"><h2>Floor</h2><p class="cols" aria-hidden="true"><span>A B C D</span></p><div id="stack"></div></div>
+  <div class="floor"><h2 id="floorname" aria-live="polite">Floor</h2><div id="key"></div><div id="rows"></div></div>
+</section>
+</main>
+<footer id="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="logic.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ask for the brochure, Mandaram</title>
+<meta name="description" content="Get the plans, specification and price sheet by WhatsApp or email.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="styles.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="brochure">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top"></header>
+<main id="main">
+<section class="sec split">
+  <div>
+    <h1>Ask for the brochure</h1>
+    <p class="lead">Plans, specification and the current price sheet, sent to you.</p>
+    <form id="ask" class="fields" novalidate>
+      <label>Your name<input name="who" autocomplete="name" required maxlength="60"></label>
+      <label>Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="16"></label>
+      <label class="wide">Email (needed only for email)<input name="email" type="email" autocomplete="email" maxlength="80"></label>
+      <label class="wide">Interested in<select name="interest"><option>Not decided</option><option>2 BHK</option><option>3 BHK</option></select></label>
+      <fieldset class="wide"><legend>Send it by</legend><div class="pills"><label><input type="radio" name="by" value="WhatsApp" checked><span>WhatsApp</span></label><label><input type="radio" name="by" value="Email"><span>Email</span></label></div></fieldset>
+      <p class="wide err" id="err" role="alert"></p>
+      <button class="btn wide">Send my request</button>
+    </form>
+  </div>
+  <figure><img src="../_builder/img/open.jpg" alt="Open living and kitchen space with a pale sofa and wood panels" loading="lazy"><figcaption>Representative image</figcaption></figure>
+</section>
+</main>
+<footer id="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="logic.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

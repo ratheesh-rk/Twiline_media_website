@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book appointment | Punchiri Dental</title>
+<meta name="description" content="Book a dental appointment with a dentist, date and free time.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='14' fill='%23c2410c'/%3E%3Cpath d='M10 17c2 8 6 11 10 11s8-3 10-11' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="book">
+<header id="top"></header>
+<main id="main">
+<div class="band"><div class="wrap intro"><h1>Book appointment</h1><p class="lead">Takes about a minute. You pay at the clinic.</p></div></div><div class="wrap"><div class="book" id="booking">
+<form id="book" novalidate>
+<fieldset><legend>1. What is the visit for?</legend><label for="treat" class="vh">Treatment</label><select id="treat"></select><p class="note">Not sure? Keep the check-up, or try <a href="guide.html">What hurts?</a></p></fieldset>
+<fieldset><legend>2. Dentist</legend><div class="who" id="who"></div></fieldset>
+<fieldset><legend>3. Day and time</legend><div class="days" id="days" role="group" aria-label="Day"></div><div id="times"></div><p class="err" id="slot-err" role="alert"></p></fieldset>
+<fieldset><legend>4. Patient</legend><div class="grid">
+<div class="field"><label for="patient">Patient name</label><input id="patient" aria-describedby="patient-err" name="Patient" autocomplete="name"><p class="err" id="patient-err"></p></div>
+<div class="field"><label for="phone">Phone</label><input id="phone" aria-describedby="phone-err" name="Phone" type="tel" inputmode="tel" autocomplete="tel"><p class="err" id="phone-err"></p></div>
+<div class="field"><label for="age">Age</label><input id="age" aria-describedby="age-err" name="Age" inputmode="numeric" maxlength="3"><p class="err" id="age-err"></p></div>
+<div class="field"><label for="note">Note for the dentist (optional)</label><input id="note" name="Note" maxlength="200"></div>
+<div class="field wide"><label class="check"><input type="checkbox" id="ok" name="consent" aria-describedby="ok-err"> <span>The clinic may call or message me about this.</span></label><p class="err" id="ok-err"></p></div>
+</div></fieldset>
+<button type="submit" class="btn big">Book appointment</button>
+</form>
+<aside><h2>Your visit</h2><dl id="summary" class="lines"></dl></aside>
+</div></div>
+</main>
+<footer id="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="book.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

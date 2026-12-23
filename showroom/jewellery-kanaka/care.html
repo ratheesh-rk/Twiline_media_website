@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Jewellery care and ring size guide, Kanaka & Co</title><meta name="description" content="Kanaka & Co jewellery (demo).">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="css/core.css"><link rel="stylesheet" href="css/styles.css"><script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="care">
+<header class="hdr" id="hdr"></header>
+<main class="wrap">
+<div class="crumbs"><a href="index.html">Home</a> / Care and sizes</div><div class="ph1"><h1>Care and sizes</h1></div>
+<div class="carehead"><img src="images/bench.jpg" alt="A goldsmith working on a ring by hand"><div><h2>Looking after gold and stones</h2>
+<dl class="care"><dt>Every day</dt><dd>Put jewellery on after perfume, lotion and hair products. Take it off before cooking, swimming and the gym.</dd>
+<dt>Cleaning</dt><dd>Warm water, a drop of mild soap and a soft brush. Dry with a soft cloth. Do not soak pearls, emeralds or glued stones.</dd>
+<dt>Storing</dt><dd>Keep each piece in its own pouch or box compartment, so harder stones do not scratch gold.</dd>
+<dt>Checking</dt><dd>Twice a year, have clasps and stone settings looked at. Stop wearing a piece if a stone moves.</dd></dl></div></div>
+<section id="size" class="sizes"><h2>Ring size guide</h2><p>Indian sizes. Fingers swell in heat, so measure in the evening and not straight after washing.</p>
+<div class="sizegrid">
+<div><h3>1. Compare with a ring you own</h3><p>Hold a bank card against the screen, short side across. Move the first slider until the box is as wide as the card. Then lay your ring on the circle and move the second slider until the circle just matches the inside of the ring.</p>
+<label>Match the card width<input type="range" id="cardw" min="150" max="420" value="300"></label><div class="cardbox" id="cardbox">card short side</div>
+<label>Ring size<input type="range" id="size-r" min="6" max="28" value="12"></label><div class="ringbox"><div id="ring"></div></div><p id="ringout" aria-live="polite"></p></div>
+<div><h3>2. Or measure</h3><p>Wrap a thread round the finger, mark where it meets and measure it. Or measure across the inside of a ring.</p>
+<form id="measure" class="form"><label>What you measured<select name="by"><option value="circumference">Thread round the finger</option><option value="diameter">Across inside a ring</option></select></label><label>Millimetres<input name="mm" type="number" min="1" max="100" step="0.1" inputmode="decimal"></label></form><p class="big" id="sizeout" role="status"></p>
+<table class="rtable"><thead><tr><th scope="col">Size</th><th scope="col">Inside, across</th><th scope="col">Round</th></tr></thead><tbody id="ringtable"></tbody></table>
+<h3>Bangle sizes</h3><table class="rtable"><thead><tr><th scope="col">Size</th><th scope="col">Inside, across</th></tr></thead><tbody id="bangletable"></tbody></table></div></div>
+<p class="note">A guide only. We measure you again at the store before making or resizing.</p></section>
+</main>
+<footer class="ftr" id="ftr"></footer>
+<script src="kit.js"></script><script src="js/logic.js"></script><script src="js/core.js"></script><script src="js/app.js"></script><script src="js/pages.js"></script><script src="../_kit/back.js"></script>
+</body></html>

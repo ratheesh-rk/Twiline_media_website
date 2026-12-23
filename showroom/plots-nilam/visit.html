@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Book a site visit or request a hold | Marutham Meadows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body>
+<header id="head"></header>
+<main id="main">
+
+<section class="split" style="align-items:start"><div><h1>Visit or hold a plot</h1>
+<form class="form" id="vf" novalidate>
+<fieldset class="full"><legend>I want to</legend><label class="check"><input type="radio" name="Type" value="Site visit" checked>Visit the site</label><label class="check"><input type="radio" name="Type" value="Hold request">Ask to hold a plot</label></fieldset>
+<p class="full" id="holdnote" hidden>A hold is a request. The office confirms it, and tells you the advance and for how long, before the plot shows as held.</p>
+<label class="full">Plot<select name="Plot"></select></label>
+<div class="full form" id="when"><label>Date<input type="date" name="Date"></label><label>Time<select name="Time"></select></label><label class="full">Pickup<select name="Pickup"><option>I will come myself</option><option>Pick me up at Sulur bus stand</option></select></label></div>
+<label>Your name<input name="Name" autocomplete="name"></label><label>Phone number<input name="Phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+<p class="full err" id="err" role="alert"></p><div class="full"><button class="btn" id="send">Book the visit</button></div></form></div>
+<img src="images/family-night.jpg" alt="A family standing together outside a house"></section>
+</main>
+<footer id="foot"></footer>
+<script src="kit.js"></script><script src="data.js"></script><script src="site.js"></script>
+<script src="visit.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

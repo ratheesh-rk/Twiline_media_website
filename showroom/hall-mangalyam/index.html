@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mangalyam Hall & Kitchen: wedding hall and caterer in Palakkad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body>
+<div data-head></div>
+<main id="main">
+<div class="top-photo"><img src="images/hero.jpg" alt="Wedding hall with a chandelier, flower-decked mandapam and seated guests" fetchpriority="high"></div>
+<div class="pad titleband"><h1>A wedding hall with its own kitchen, in Palakkad</h1><p>Seats 800, feeds 300 at a sitting. See free dates, build your menu and know the price before you visit.</p></div>
+<section class="check pad"><form id="check"><label>Function date<input type="date" name="date" required></label><label>Session<select name="session"><option>Morning</option><option>Evening</option></select></label><button class="btn">Is it free?</button></form><p id="answer" role="status"></p></section>
+<section class="pad"><h2>What you get</h2><div class="ledger" id="ledger"></div></section>
+<section class="pad band"><h2>From our kitchen</h2><p class="lead">Start from one of these and change any dish. The price per plate updates as you go.</p><div class="meals" id="meals"></div></section>
+<section class="pad"><h2>Who you will deal with</h2><p class="lead">One person takes your booking and is in the building on the day.</p><div class="people">
+<figure><img src="images/manager.jpg" alt="Booking manager Arun Menon in a grey jacket" loading="lazy"><figcaption>Arun Menon, bookings (made-up name, stock photo)</figcaption></figure>
+<figure><img src="images/hosts.jpg" alt="A couple in festive dress with their child" loading="lazy"><figcaption>Small functions are welcome too: naming, seemantham, sixtieth birthdays</figcaption></figure>
+<figure><img src="images/couple.jpg" alt="Bride and groom under strings of jasmine" loading="lazy"><figcaption>Morning muhurtham or evening reception</figcaption></figure></div></section>
+<section class="pad"><h2>Common questions</h2>
+<details><summary>How long is my date held after an enquiry?</summary><p>Seven days. Pay the advance at the office within that time to confirm it.</p></details>
+<details><summary>Can we bring our own caterer?</summary><p>Yes. There is a kitchen fee, and the kitchen must be handed back clean.</p></details>
+<details><summary>Is non-vegetarian food served?</summary><p>Yes, cooked and served separately from the vegetarian food.</p></details>
+<details><summary>Can we visit before booking?</summary><p>Come any day from 9 am to 7 pm. Call first if you want to see the hall empty.</p></details></section>
+</main>
+<div data-foot></div>
+<script src="kit.js"></script><script src="data.js"></script><script src="logic.js"></script><script src="site.js"></script>
+<script>
+const { $, today, valid, menu } = Site;
+$("#ledger").innerHTML = HALL.spaces.map(s => `<div><h3>${s.name}</h3><p>${s.holds}. ${s.line}</p><a class="btn line" href="space.html?id=${s.id}">Details</a></div>`).join("");
+$("#meals").innerHTML = HALL.presets.map(p => { const q = Plan.quote(HALL, { ids: p.dishes, guests: 1 }); return `<article><img src="images/${p.img}.jpg" alt="${p.name}" loading="lazy"><div><h3>${p.name}</h3><p>${p.note}. From ${Kit.inr(q.vegPlate)} a vegetarian plate.</p><a href="menu.html?preset=${p.id}">Start with this menu</a></div></article>`; }).join("");
+const f = $("#check"); f.elements.date.min = today;
+f.onsubmit = e => {
+  e.preventDefault();
+  const d = f.elements.date.value, s = f.elements.session.value;
+  if (!valid(d) || d < today) return;
+  const held = Plan.holder(Kit.list("booking"), d, s), other = HALL.sessions.find(x => x.id !== s).id;
+  $("#answer").innerHTML = !held ? `${Kit.day(d)}, ${s.toLowerCase()} is free. <a href="book.html?date=${d}&session=${s}">Hold this date</a>` : `${Kit.day(d)}, ${s.toLowerCase()} is booked. ${Plan.holder(Kit.list("booking"), d, other) ? '<a href="book.html">See other dates</a>' : `<a href="book.html?date=${d}&session=${other}">The ${other.toLowerCase()} is free</a>`}`;
+};
+</script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

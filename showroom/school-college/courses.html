@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Filter degree and postgraduate courses by stream, level and Plus Two subjects.">
+<title>Courses, fees and seats | Neerkonam College</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="courses">
+<header id="top"></header>
+<main id="main">
+<div class="title"><div class="wrap"><h1>Courses</h1><p>Filter by stream, level or the subjects you studied in Plus Two. Fees and seats are samples.</p></div></div>
+<div class="wrap sec finder-layout">
+<form id="filters" aria-label="Filter courses">
+<label>Search by name<input name="q" type="search" autocomplete="off"></label>
+<label>Stream<select name="stream"><option value="">All streams</option><option value="arts">Arts</option><option value="science">Science</option><option value="commerce">Commerce and management</option></select></label>
+<label>Level<select name="level"><option value="">Degree and postgraduate</option><option value="ug">Degree (after Plus Two)</option><option value="pg">Postgraduate</option></select></label>
+<details id="subbox"><summary>Your Plus Two subjects</summary><div class="chips" id="subs"></div></details>
+<button type="button" class="btn line" data-clear>Clear filters</button>
+</form>
+<div><p id="count" class="count" role="status"></p><p class="note" id="pg-note" hidden>Showing degree courses your subjects qualify for. Postgraduate courses need a degree, so they are not listed.</p><div id="list"></div></div>
+</div>
+</main>
+<footer id="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

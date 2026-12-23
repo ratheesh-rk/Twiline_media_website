@@ -1,0 +1,1 @@
+function e(s,{config:t}){const i=t.spin;return{spin:{dir:i.dir,frames:i.frames,ext:i.ext||"webp",digits:i.digits||3,margin:i.margin,views:i.views,set:i.key(s)},dims:i.dims,hotspots:i.hotspots}}export{e as buildSpin};

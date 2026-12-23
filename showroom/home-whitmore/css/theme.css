@@ -1,0 +1,19 @@
+/* Whitmore & Co: colours, type and page shapes */
+:root{--sx-accent:#262626;--sx-on:#fff;--sx-ink:#262626;--sx-bg:#fff;--sx-card:#fff;--sx-soft:#f6f4f0;--sx-line:#e6e3de;--sx-muted:#6e6e6e;--sx-r:0px;--sx-br:0px;--sx-fr:0px;--sx-head:'Cormorant Garamond',serif;--sx-hw:500;--sx-case:uppercase;--sx-track:.14em;--kit-accent:#262626;--kit-on:#fff;--kit-ink:#262626;--kit-bg:#fff;--kit-card:#fff;--kit-line:#e6e3de;--kit-r:0px}
+.kit-owner h1,.kit-done h3{font-family:var(--sx-head);font-weight:var(--sx-hw)}
+body[data-page=owner]{background:var(--sx-soft);margin:0}.sx-ownerbar{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;background:var(--sx-card);border-bottom:1px solid var(--sx-line)}.sx-ownerbar a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;color:var(--sx-ink)}.sx-ownerbar b{font-family:var(--sx-head);font-size:20px}
+
+body{overflow-wrap:break-word}
+body[data-page=owner]{font-family:system-ui,sans-serif;line-height:1.5}body[data-page=owner] *{box-sizing:border-box}body[data-page=owner] h1{line-height:1.2}
+@media(max-width:700px){main img{max-width:100%}.pdp>*,.shop>*{min-width:0}.qty button{min-width:44px;height:44px}.icon-btn,.ic,.act,.icons button,.ics button,.hr button,.hdr-r button{min-width:44px;min-height:44px}
+.card .wish,.wish{width:44px;height:44px}.sh .arr button,.arrows button{min-width:44px;min-height:44px}}
+
+.hm-calm{text-align:center}.hm-big>img{width:100%;max-height:560px;object-fit:cover}.hm-big figcaption{padding:32px 16px 0}.hm-big h2{font-family:var(--sx-head);font-weight:500;font-size:clamp(28px,3.4vw,46px);line-height:1.15}.hm-big p{margin:8px 0 20px;color:var(--sx-muted)}
+.hm-three{display:flex;justify-content:center;gap:56px;margin-top:64px;border-top:1px solid var(--sx-line);padding-top:48px}.hm-three figure{width:220px}.hm-three img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0}.hm-three b{display:block;font-family:var(--sx-head);font-weight:500;font-size:21px;margin-top:12px}.hm-three figcaption{font-size:13px;color:var(--sx-muted)}
+@media(max-width:700px){.hm-three{gap:12px;margin-top:36px;padding-top:28px}.hm-three figure{width:33%}.hm-three b{font-size:17px}}
+@media(max-width:700px){.hr .l form{display:none}.logo{font-size:17px;letter-spacing:.08em}.hr{gap:4px}.wrap{padding:0 16px}}.sx-head{text-align:center;margin-block:12px 40px}.sx-head p{margin-inline:auto}.sx-steps{max-width:640px;margin-inline:auto}.sx-steps li{border-bottom-width:1px;justify-content:center}.sx-card{background:var(--sx-soft);border:0}.sx-summary{background:none;border-top:1px solid var(--sx-ink);padding-inline:0}
+
+body[data-page="owner"]{font-family:"Lato",sans-serif}
+
+/* keep the header off the screen edge on phones */
+@media(max-width:700px){header .wrap{padding-left:16px;padding-right:16px}}

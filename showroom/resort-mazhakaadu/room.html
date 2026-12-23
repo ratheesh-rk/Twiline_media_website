@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Room: Mazhakaadu Retreat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body>
+<div data-head></div>
+<main id="main">
+
+<section class="title"><div class="wrap"><p><a href="rooms.html">All rooms</a></p><h1 id="name"></h1><p id="short"></p></div></section>
+<section style="padding-top:24px"><div class="wrap two">
+<div><div class="gallery"><figure><button type="button" id="zoom" aria-label="Enlarge photo"><img id="big" alt=""></button></figure><div class="thumbs" id="thumbs"></div></div>
+<h2 style="margin-top:36px">The room</h2><p id="long"></p><p id="facts"></p><ul class="has" id="has"></ul></div>
+<aside class="panel"><h3>Free dates</h3><p class="small">Tap your check-in day, then your check-out day.</p><div id="cal"></div><p id="pick" role="status"></p><p class="row"><a class="btn" id="go" href="book.html">Book this room</a></p></aside></div></section>
+<dialog id="light" aria-label="Photo viewer"><img id="lbimg" alt=""><div class="row"><button type="button" data-s="-1">Previous</button><button type="button" data-s="1">Next</button><button type="button" data-close>Close</button></div></dialog>
+
+</main>
+<div data-foot></div>
+<script src="kit.js"></script><script src="data.js"></script><script src="logic.js"></script><script src="site.js"></script>
+<script>
+const { $, q, calendar } = Site;
+const r = RESORT.rooms.find(x => x.id === q.get("id")) || RESORT.rooms[0];
+document.title = `${r.name}: Mazhakaadu Retreat`;
+$("#name").textContent = r.name; $("#short").textContent = r.short; $("#long").textContent = r.long;
+$("#facts").innerHTML = `${r.size} · ${r.bed} · sleeps ${r.sleeps}<br><b>${Kit.inr(r.rate)}</b> a night for two, before tax`;
+$("#has").innerHTML = r.has.map(h => `<li>${h}</li>`).join("");
+let at = 0;
+const dlg = $("#light");
+const show = i => {
+  at = (i + r.photos.length) % r.photos.length;
+  const [src, alt] = r.photos[at];
+  [$("#big"), $("#lbimg")].forEach(el => { el.src = `images/${src}.jpg`; el.alt = alt; });
+  document.querySelectorAll("#thumbs button").forEach((b, n) => b.setAttribute("aria-pressed", n === at));
+};
+$("#thumbs").innerHTML = r.photos.map(([s, alt], i) => `<button type="button" data-i="${i}" aria-label="${alt}"><img src="images/${s}.jpg" alt="" loading="lazy"></button>`).join("");
+$("#thumbs").onclick = e => { const b = e.target.closest("[data-i]"); if (b) show(+b.dataset.i); };
+$("#zoom").onclick = () => dlg.showModal();
+dlg.onclick = e => { const s = e.target.closest("[data-s]"); if (s) show(at + +s.dataset.s); if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); };
+dlg.onkeydown = e => { if (e.key === "ArrowRight") show(at + 1); if (e.key === "ArrowLeft") show(at - 1); };
+show(0);
+let sel = { in: "", out: "" };
+const link = () => {
+  $("#go").href = `book.html?room=${r.id}${sel.in ? `&in=${sel.in}` : ""}${sel.out ? `&out=${sel.out}` : ""}`;
+  $("#pick").textContent = sel.out ? `${Kit.day(sel.in)} to ${Kit.day(sel.out)}: ${Kit.inr(Stay.price(RESORT, { room: r.id, from: sel.in, to: sel.out }).total)} for the room.` : sel.in ? `Check in ${Kit.day(sel.in)}. Now tap your check-out day.` : "";
+};
+calendar($("#cal"), { room: () => r.name, sel: () => sel, onPick: s => { sel = s; link(); } });
+link();
+</script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

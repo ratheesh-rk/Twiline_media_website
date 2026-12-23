@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tile, Thara Tile Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="styles.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="tile">
+<header class="top" id="top"></header>
+<main>
+<div id="missing" class="band first empty" hidden><h1>Tile not found</h1><p>That link does not match a tile.</p><a class="btn" href="tiles.html">See all tiles</a></div>
+<div id="tile">
+<p class="crumb"><a href="tiles.html">Tiles</a> / <span id="crumb"></span></p>
+<div class="detail">
+<div class="viewer">
+<div class="lay wall" id="preview" role="img"></div>
+<fieldset class="chips" id="patterns-set"><legend>Laying pattern</legend><div id="patterns"></div></fieldset>
+<fieldset class="chips" id="grouts"><legend>Grout</legend><label><input type="radio" name="grout" value="light"><span>Light</span></label><label><input type="radio" name="grout" value="grey"><span>Grey</span></label><label><input type="radio" name="grout" value="dark"><span>Dark</span></label></fieldset>
+<p class="small">The preview repeats one photographed piece. Real pieces vary in shade and print.</p>
+</div>
+<div class="about"><h1 id="name"></h1><p id="note"></p><dl class="spec" id="spec"></dl><div id="pinhere"></div>
+<form id="calc" class="calc" novalidate><h2>Boxes for your room</h2>
+<div class="row"><label>Where<select name="surface"><option value="floor">Floor</option><option value="wall">All four walls</option></select></label>
+<label>Sizes in<select name="unit"><option value="ft">Feet</option><option value="m">Metres</option></select></label></div>
+<div class="row"><label>Length (<span class="u">ft</span>)<input name="l" type="number" inputmode="decimal" min="0" step="any" value="12"></label>
+<label>Width (<span class="u">ft</span>)<input name="w" type="number" inputmode="decimal" min="0" step="any" value="10"></label></div>
+<div class="row wallonly" hidden><label>Tile height (<span class="u">ft</span>)<input name="h" type="number" inputmode="decimal" min="0" step="any" value="7"></label>
+<label>Doors and windows (<span class="u2">sq ft</span>)<input name="open" type="number" inputmode="decimal" min="0" step="any" value="24"></label></div>
+<label>Wastage<select name="waste"><option value="auto">Suggested for this pattern</option><option value="5">5%</option><option value="8">8%</option><option value="10">10%</option><option value="12">12%</option><option value="15">15%</option></select></label>
+<div id="out" class="out" aria-live="polite"></div>
+<button class="btn" id="addcalc">Save this count to my board</button><p id="added" role="status"></p>
+</form></div>
+</div>
+<section class="band"><h2>As photographed</h2><img class="photo" id="photo" src="../_materials/img/tiles.jpg" alt=""></section>
+<section class="band"><h2>Hung nearby</h2><ul class="gallery four" id="near"></ul></section>
+</div>
+</main>
+<footer id="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+/* Nivasa: colours, type and page shapes */
+:root{--sx-accent:#d81b6a;--sx-on:#fff;--sx-ink:#14283c;--sx-bg:#fff;--sx-card:#fff;--sx-soft:#f8f5f1;--sx-line:#e9e3dc;--sx-muted:#5d6773;--sx-r:12px;--sx-br:10px;--sx-fr:8px;--sx-head:'Mukta',sans-serif;--sx-hw:800;--kit-accent:#d81b6a;--kit-on:#fff;--kit-ink:#14283c;--kit-bg:#fff;--kit-card:#fff;--kit-line:#e9e3dc;--kit-r:12px}
+.kit-owner h1,.kit-done h3{font-family:var(--sx-head);font-weight:var(--sx-hw)}
+body[data-page=owner]{background:var(--sx-soft);margin:0}.sx-ownerbar{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;background:var(--sx-card);border-bottom:1px solid var(--sx-line)}.sx-ownerbar a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;color:var(--sx-ink)}.sx-ownerbar b{font-family:var(--sx-head);font-size:20px}
+
+body{overflow-wrap:break-word}
+body[data-page=owner]{font-family:system-ui,sans-serif;line-height:1.5}body[data-page=owner] *{box-sizing:border-box}body[data-page=owner] h1{line-height:1.2}
+@media(max-width:700px){main img{max-width:100%}.pdp>*,.shop>*{min-width:0}.qty button{min-width:44px;height:44px}.icon-btn,.ic,.act,.icons button,.ics button,.hr button,.hdr-r button{min-width:44px;min-height:44px}
+.card .wish,.wish{width:44px;height:44px}.sh .arr button,.arrows button{min-width:44px;min-height:44px}}
+
+.hm-cards{display:grid;grid-template-columns:1fr 1fr 1fr 2fr;gap:14px}.hm-cards article{border:1px solid var(--sx-line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.hm-cards img{width:100%;height:230px;object-fit:cover}.hm-cards div{padding:12px 14px;display:flex;flex-direction:column;gap:2px}.hm-cards span{font-size:13px;color:var(--sx-muted)}
+.hm-cards a{margin-top:8px;color:var(--sx-accent);font-weight:800;min-height:44px;display:inline-flex;align-items:center}.hm-wide{background:#fdf1e7}
+@media(max-width:900px){.hm-cards{grid-template-columns:1fr 1fr}.hm-cards img{height:180px}.hm-wide{grid-column:auto}}
+@media(max-width:480px){.hm-cards{grid-template-columns:1fr}.hm-cards article{flex-direction:row}.hm-cards img{width:120px;height:auto;min-height:140px}.hm-cards .hm-wide{flex-direction:column}.hm-wide img{width:100%;height:190px}}
+:root{--pink:#d81b6a;--pink-d:#b3155a;--ink:#14283c;--muted:#5d6773;--line:#e9e3dc;--lav:#fdf1e7;--soft:#f8f5f1}
+.sx-steps li{border:1px solid var(--sx-line);border-radius:8px;padding:10px;justify-content:center}.sx-steps li.on{background:#fdf1e7}.sx-checkout{grid-template-columns:minmax(0,1fr) 380px}@media(max-width:900px){.sx-checkout{grid-template-columns:minmax(0,1fr)}}
+.studio .sl li{padding:10px 0}
+
+body[data-page="owner"]{font-family:"Mukta",sans-serif}
+
+/* keep the header off the screen edge on phones */
+@media(max-width:700px){header .wrap{padding-left:16px;padding-right:16px}}
+@media(max-width:700px){.slider .sar{display:none}}

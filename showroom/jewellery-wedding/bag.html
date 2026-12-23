@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-IN">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your bag | Chemparathi Jewellers</title>
+<meta name="description" content="Your bag, checkout and order tracking.">
+<meta name="theme-color" content="#7d0c20">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Yeseva+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="bag">
+<a class="skip" href="#main">Skip to content</a>
+<header id="top"></header>
+<main id="main">
+<div class="wrap">
+  <div class="head"><h1><i class="orn" aria-hidden="true"></i><span>Your bag</span><i class="orn flip" aria-hidden="true"></i></h1></div>
+  <div class="bagcols">
+    <div>
+      <ul class="lines" id="lines"></ul>
+      <div class="empty" id="empty" hidden><h2>Your bag is empty</h2><a class="btn" href="shop.html">Shop jewellery</a></div>
+      <p class="total" id="total"></p>
+    </div>
+    <div id="checkout-wrap">
+      <form id="checkout" class="card form">
+        <h2>Checkout</h2>
+        <label>Your name<input name="Name" autocomplete="name" required pattern=".*\S.*" maxlength="60"></label>
+<label>Phone, 10 digits<input name="Phone" type="tel" inputmode="numeric" autocomplete="tel-national" required pattern="[0-9]{10}" maxlength="10"></label>
+        <label>PIN code<input name="PIN" inputmode="numeric" autocomplete="postal-code" required pattern="[1-9][0-9]{5}" maxlength="6"></label>
+        <p class="hint" id="pinmsg" role="status"></p>
+        <fieldset><legend>How do you want it?</legend>
+          <label class="check"><input type="radio" name="Receive by" value="Home delivery" checked> Home delivery</label>
+          <label class="check"><input type="radio" name="Receive by" value="Collect at showroom"> Collect at showroom</label>
+        </fieldset>
+        <label id="addr">Delivery address<textarea name="Address" rows="3" required maxlength="250" autocomplete="street-address"></textarea></label>
+        <p class="hint">No payment is taken on this site. We call to confirm the final price and payment.</p>
+        <button class="btn" type="submit">Place order request</button>
+      </form>
+    </div>
+  </div>
+  <section id="track" class="card track">
+    <h2>Track an order</h2>
+    <form id="trackform" class="form row">
+      <label>Order reference<input name="ref" required placeholder="O1001" maxlength="12"></label>
+      <label>Phone used on the order<input name="phone" type="tel" inputmode="numeric" required maxlength="11"></label>
+      <button class="btn" type="submit">Check status</button>
+    </form>
+    <div id="trackout" role="status"></div>
+  </section>
+</div>
+</main>
+<footer id="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="../_jewel/store.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

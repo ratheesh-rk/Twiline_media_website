@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Family wedding shopping planner | Noolu Silks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body>
+<header id="head"></header>
+<main id="main" class="wrap">
+<section><h1>Family wedding sheet</h1><p>Who needs what, how many, and how much for each. The estimate updates as you change it. Figures are sample rates.</p>
+<div class="cols2"><div><table class="fam"><thead><tr><th>Who and what</th><th>Number</th><th>Spend per piece</th></tr></thead><tbody id="rows"></tbody></table>
+<form class="form" id="wf" novalidate style="margin-top:26px">
+<label>Total budget (₹)<input name="Budget" type="number" min="0" step="1000" inputmode="numeric" id="budget"></label>
+<label>Wedding date<input type="date" name="Wedding date" id="wdate" required></label>
+<label>Your name<input name="Name" required autocomplete="name"></label>
+<label>Phone<input name="Phone" type="tel" required autocomplete="tel"></label>
+<p class="full err" id="err" role="alert"></p><div class="full row"><button class="btn">Send this sheet to the shop</button><button type="button" class="btn ghost" id="print">Print the sheet</button></div></form></div>
+<aside class="total" aria-live="polite"><h2>Estimate</h2><b id="tot"></b><p id="pieces"></p><p id="bud"></p></aside></div></section>
+</main>
+<footer id="foot"></footer>
+<script src="kit.js"></script><script src="data.js"></script><script src="site.js"></script>
+<script src="wedding-calc.js"></script><script src="wedding.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Buy, loan or third-party | Kilovar Rooftop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="finance">
+<header id="top"></header>
+<main id="main">
+<div class="title"><div class="wrap"><h1>Three ways to pay</h1><p>Buy the plant, borrow for it, or let a third party own it and sell you the units. All figures are estimates.</p></div></div>
+<div class="wrap tool">
+<form id="fin" class="panel" novalidate>
+<label>Monthly electricity bill (₹)<input type="number" name="bill" step="any" inputmode="decimal"></label>
+<label>Energy tariff (₹ a unit)<input type="number" name="tariff" step="any" inputmode="decimal"><small>The per unit rate on your bill.</small></label>
+<label>Shade-free roof area (sq ft)<input type="number" name="area" step="any" inputmode="decimal"></label>
+<label>Load type<select name="load"></select></label>
+<fieldset><legend>Loan</legend><label>Your contribution (%)<input type="number" name="down" step="any" inputmode="decimal"></label><label>Interest a year (%)<input type="number" name="rate" step="any" inputmode="decimal"></label><label>Years to repay<input type="number" name="term" step="any" inputmode="numeric"></label></fieldset>
+<fieldset><legend>Third-party</legend><label>Supplier price (₹ a unit)<input type="number" name="ppa" step="any" inputmode="decimal"></label><label>Price rise a year (%)<input type="number" name="pparise" step="any" inputmode="decimal"></label></fieldset>
+<p class="formerr" role="alert" hidden></p>
+<p class="row"><button class="btn" type="submit">Compare</button><a id="back" href="calculator.html">Edit other assumptions</a></p>
+</form>
+<div id="result" class="result"></div>
+</div>
+<section class="wrap sec"><h2>What differs besides money</h2><div class="three">
+<div><h3>Buy outright</h3><ul><li>You own the plant from handover</li><li>You pay for upkeep and inverter replacement</li><li>Output risk is yours, within warranties</li><li>Ask your accountant about depreciation</li></ul></div>
+<div><h3>Bank loan</h3><ul><li>You own the plant; the bank may hold a charge on it</li><li>Instalments are due even in a poor month</li><li>Lenders ask for audited accounts and roof rights</li><li>Rate and margin vary by lender and borrower</li></ul></div>
+<div><h3>Third-party (OPEX)</h3><ul><li>The supplier owns and maintains the plant</li><li>Long contract, often 15 to 25 years</li><li>Often a minimum offtake: you pay for units even on holidays</li><li>Read the exit, buyout and roof repair clauses</li></ul></div>
+</div><p class="note">The third-party estimate assumes you pay the supplier for every unit made, and get the grid saving or export credit for it. Whether this model is allowed, and its charges, depend on your state.</p></section>
+</main>
+<footer id="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Request a site survey | Kilovar Rooftop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="survey">
+<header id="top"></header>
+<main id="main">
+<div class="title"><div class="wrap"><h1>Request a site survey</h1><p>Send your bill details and pick a day. Fields marked * are needed.</p></div></div>
+<div class="wrap tool survey">
+<div>
+<form id="req" class="panel" novalidate>
+<fieldset><legend>Contact</legend>
+<label>Your name *<input name="name" data-label="Name" autocomplete="name" maxlength="60"></label>
+<label>Organisation or site *<input name="org" data-label="Organisation" autocomplete="organization" maxlength="80"></label>
+<label>Phone *<input type="tel" name="phone" data-label="Phone" autocomplete="tel" maxlength="18"></label>
+<label>Email<input type="email" name="email" data-label="Email" autocomplete="email" maxlength="80"></label></fieldset>
+<fieldset><legend>Site</legend>
+<label>Site type *<select name="type" data-label="Site type"></select></label>
+<label>Area and city *<input name="place" data-label="Area and city" maxlength="80"></label>
+<label>Roof<select name="roof" data-label="Roof"><option value="">Not sure</option><option>Metal sheet</option><option>Flat concrete</option><option>Asbestos or cement sheet</option><option>Mixed</option></select></label>
+<label>Free roof area (sq ft)<input type="number" name="area" data-label="Roof area (sq ft)" inputmode="numeric"></label></fieldset>
+<fieldset><legend>Electricity bill</legend>
+<label>Monthly bill (₹) *<input type="number" name="bill" data-label="Monthly bill (₹)" inputmode="numeric"></label>
+<label>Tariff (₹ a unit)<input type="number" name="tariff" data-label="Tariff (₹ a unit)" step="any" inputmode="decimal"></label>
+<label>Connection<select name="conn" data-label="Connection"><option value="">Not sure</option><option>LT</option><option>HT</option></select></label>
+<label>Sanctioned demand (kVA)<input type="number" name="demand" data-label="Sanctioned demand (kVA)" inputmode="decimal"></label></fieldset>
+<fieldset><legend>Visit</legend>
+<label>Preferred date *<input type="date" name="date" data-label="Preferred date"></label>
+<label>Time *<select name="time" data-label="Time"></select></label>
+<label class="wide">Anything we should know<textarea name="notes" data-label="Notes" rows="3" maxlength="500"></textarea></label></fieldset>
+<p><button class="btn" type="submit">Send survey request</button></p>
+<p class="note">Demo: the request is stored only in this browser.</p>
+</form>
+</div>
+<aside class="side"><figure><img src="../_solar/img/helmet.jpg" alt="A white safety helmet resting on solar panels" width="1000" height="750" loading="lazy"><figcaption>Stock photo.</figcaption></figure><h2>Keep ready for the visit</h2><ul class="ticks"><li>Electricity bills for the last 12 months</li><li>Roof or structural drawings, if you have them</li><li>Main panel room access and someone who knows it</li><li>Planned changes: new machines, floors or blocks</li></ul></aside>
+</div>
+</main>
+<footer id="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

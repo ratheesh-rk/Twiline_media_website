@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Book a visit or video call, Kanaka & Co</title><meta name="description" content="Kanaka & Co jewellery (demo).">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="css/core.css"><link rel="stylesheet" href="css/styles.css"><script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="visit">
+<header class="hdr" id="hdr"></header>
+<main>
+<div class="wrap booking"><div class="side"><img src="images/bride-garden.jpg" alt="A bride in a silk saree with a head ornament and necklaces"></div>
+<div><div class="ph1"><h1>Book a visit or a video call</h1><p>About an hour at the store, or 30 minutes on WhatsApp video.</p></div>
+<form id="book" class="form">
+<fieldset class="full seg"><legend>How would you like to see the pieces?</legend><label><input type="radio" name="type" value="Store visit" checked> Visit the store</label><label><input type="radio" name="type" value="Video call"> Video call</label></fieldset>
+<fieldset class="full"><legend>Day</legend><div class="days" id="days"></div></fieldset>
+<fieldset class="full"><legend>Time</legend><div class="slots" id="slots"></div></fieldset>
+<label>Your name<input name="who" required autocomplete="name"></label><label>Phone<input name="phone" type="tel" required pattern="[0-9 +]{10,15}" inputmode="tel" autocomplete="tel" title="10 digit mobile number"></label>
+<label>Occasion<select name="occasion"><option>Wedding</option><option>Engagement</option><option>Gift</option><option>Daily wear</option><option>Repair or exchange</option></select></label><label>Budget<select name="budget"><option>Not sure yet</option><option>Under ₹25,000</option><option>₹25,000 to 75,000</option><option>₹75,000 to 2 lakh</option><option>Above 2 lakh</option></select></label>
+<label class="full">Anything to keep ready<textarea name="note" rows="3"></textarea></label>
+<label class="full check" id="savedrow"><input type="checkbox" name="saved"> Include my saved pieces (<span id="savedn">0</span>)</label>
+<p class="full" id="pieces"></p><p class="full err" id="err" role="alert"></p>
+<button class="btn-main">Request this time</button></form></div></div>
+</main>
+<footer class="ftr" id="ftr"></footer>
+<script src="kit.js"></script><script src="js/logic.js"></script><script src="js/core.js"></script><script src="js/app.js"></script><script src="js/pages.js"></script><script src="../_kit/back.js"></script>
+</body></html>

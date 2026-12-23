@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rooftop solar for factories, hospitals and colleges | Kilovar Rooftop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="index">
+<header id="top"></header>
+<main id="main">
+
+<div class="wrap hero">
+<div class="herotext"><h1>Rooftop solar for factories, hospitals and colleges</h1>
+<p class="lead">We size the plant from your electricity bills and your roof, then show the cost, the yearly saving and every assumption behind them.</p>
+<p class="row"><a class="btn" href="survey.html">Request site survey</a><a class="btn line" href="finance.html">Compare ways to pay</a></p></div>
+<figure class="heroimg"><img src="../_solar/img/solar00.jpg" alt="Aerial view of long warehouse roofs covered in solar panels, beside fields" width="1400" height="1045" style="object-position:50% 45%"><figcaption>Panel-covered warehouse roofs. Stock photo, not our project.</figcaption></figure>
+<aside id="example" class="example"></aside>
+</div>
+<div class="wrap"><form id="quick" class="quick" action="calculator.html" method="get">
+<h2>Start with your bill</h2>
+<label>Monthly bill (₹)<input type="number" name="bill" min="5000" max="100000000" required inputmode="numeric" placeholder="500000"></label>
+<label>Tariff (₹ a unit)<input type="number" name="tariff" min="2" max="30" step="any" required inputmode="decimal" value="8.5"></label>
+<label>Free roof area (sq ft)<input type="number" name="area" min="100" max="10000000" required inputmode="numeric" placeholder="40000"></label>
+<label>How the site runs<select name="load"></select></label>
+<button class="btn" type="submit">Estimate savings</button>
+</form></div>
+<section class="wrap sec"><h2>The load decides the plant</h2><p class="sub">Solar earns most when you use the power as it is made. Each site type uses it differently.</p><div id="siterows" class="rows"></div></section>
+<section class="dark"><div class="wrap split"><figure><img src="../_solar/img/hero.jpg" alt="A worker in a yellow helmet fastening panels on a large array" width="1400" height="875" loading="lazy" style="object-position:35% 50%"><figcaption>Stock photo, not our project.</figcaption></figure><div><h2>What you get in writing</h2><ul class="ticks"><li>Roof layout drawing with walkways and shade marked</li><li>Single line diagram showing protection and earthing</li><li>Panel, inverter and cable makes, with their warranty terms</li><li>Estimated units month by month, and the method used</li><li>A price list that also states what is not included</li></ul></div></div></section>
+<section class="wrap sec"><h2>Eight stages, each with a document</h2><ol id="stagerows" class="steps"></ol><p><a class="btn line" href="stages.html">See timing and responsibilities</a></p></section>
+<section class="wrap sec faq"><h2>Questions from facility teams</h2>
+<details><summary>Does solar run the site during a power cut?</summary><p>No. A grid-tied plant switches off when the grid fails. It can work with a generator only with a suitable controller, which has to be designed in.</p></details>
+<details><summary>Will it cut demand charges?</summary><p>Usually not much. A cloudy quarter hour can set your recorded demand. The calculator treats fixed and demand charges as unchanged.</p></details>
+<details><summary>Can our roof carry it?</summary><p>That is checked at survey. Panels and structure add weight and wind load, and an old sheet roof may need repair or replacement first.</p></details>
+<details><summary>Are tax benefits included in the estimates?</summary><p>No. Depreciation, GST credit and any scheme depend on your books and the rules on the day. Ask your accountant.</p></details>
+</section>
+</main>
+<footer id="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

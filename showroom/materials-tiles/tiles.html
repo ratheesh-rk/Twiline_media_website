@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tiles, Thara Tile Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="styles.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="tiles">
+<header class="top" id="top"></header>
+<main>
+<section class="band first"><h1>Tiles</h1>
+<form id="filters" class="filters" role="search">
+<label class="grow">Search<input name="q" type="search" placeholder="Name, colour or size"></label>
+<label>Space<select name="space"><option value="">Any</option></select></label><label>Size<select name="size"><option value="">Any</option></select></label><label>Finish<select name="finish"><option value="">Any</option></select></label><label>Colour<select name="colour"><option value="">Any</option></select></label>
+<label>Sort<select name="sort"><option value="">Gallery order</option><option value="low">Price, low first</option><option value="high">Price, high first</option></select></label>
+</form>
+<p class="status"><span id="howmany" role="status"></span><button type="button" class="text" data-clear>Clear filters</button></p>
+<ul class="gallery" id="results"></ul>
+<div class="empty" id="none" hidden><h2>No tile matches these filters</h2><p>Remove one of them, or ask us. The showroom holds more than the site shows.</p><button type="button" class="btn line" data-clear>Clear filters</button></div>
+</section>
+</main>
+<footer id="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

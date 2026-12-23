@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Menu builder and price per plate: Mangalyam Kitchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body>
+<div data-head></div>
+<main id="main">
+<section class="pad"><h1>Build your menu</h1><p class="lead">Tick the dishes. A square-and-dot mark is vegetarian, a triangle is not. Prices are per plate.</p>
+<div class="presets" id="presets"></div>
+<div class="builder"><form id="f">
+<div class="fields" style="margin-bottom:22px"><label>Guests<input type="number" name="guests" min="100" max="1200" step="10" inputmode="numeric"></label><label>Of them, eating non-veg<input type="number" name="nv" min="0" max="1200" step="10" inputmode="numeric"></label>
+<label class="tick full-w"><input type="checkbox" name="vegonly"> Vegetarian dishes only</label></div>
+<div id="courses"></div></form>
+<aside class="bill"><h2>Estimate</h2><div id="bill" aria-live="polite"></div></aside></div></section>
+</main>
+<div data-foot></div>
+<script src="kit.js"></script><script src="data.js"></script><script src="logic.js"></script><script src="site.js"></script>
+<script>
+const { $, q, menu } = Site;
+const f = $("#f"), m = menu.get(), all = Plan.dishes(HALL);
+const preset = HALL.presets.find(p => p.id === q.get("preset"));
+if (preset) m.ids = [...preset.dishes];
+let vegOnly = false;
+$("#presets").innerHTML = HALL.presets.map(p => `<button type="button" data-p="${p.id}"><img src="images/${p.img}.jpg" alt=""><span><b>${p.name}</b><small>${p.note}</small></span></button>`).join("");
+const courses = () => {
+  $("#courses").innerHTML = HALL.courses.map(c => `<fieldset><legend>${c.name}</legend>${all.filter(d => d.course === c.id && !(vegOnly && d.nonveg)).map(d => `<label class="dish"><input type="checkbox" value="${d.id}"${m.ids.includes(d.id) ? " checked" : ""}><i class="dot${d.nonveg ? " nv" : ""}" role="img" aria-label="${d.nonveg ? "non-vegetarian" : "vegetarian"}"></i><span>${d.name}</span><b>${Kit.inr(d.price)}</b></label>`).join("")}</fieldset>`).join("");
+};
+const bill = () => {
+  const b = Plan.quote(HALL, { ...m, nonvegGuests: vegOnly ? 0 : m.nonvegGuests }), hasNv = b.chosen.some(d => d.nonveg);
+  const small = m.guests < HALL.minGuests, big = m.guests > HALL.maxGuests;
+  $("#bill").innerHTML = !b.chosen.length ? '<p>No dishes yet. Pick a ready menu above or tick dishes.</p>' : `
+    <div class="sum"><span>Vegetarian plate</span><b>${Kit.inr(b.vegPlate)}</b></div>
+    ${hasNv ? `<div class="sum"><span>Non-veg plate</span><b>${Kit.inr(b.nonvegPlate)}</b></div><div class="sum"><span>Guests</span><b>${b.guests - b.nonvegGuests} veg, ${b.nonvegGuests} non-veg</b></div>` : `<div class="sum"><span>Guests</span><b>${b.guests}</b></div>`}
+    <div class="sum big"><span>Food</span><span>${Kit.inr(b.food)}</span></div>
+    <p class="small">Plate price includes ${Kit.inr(HALL.leaf)} for leaf, water, pickle and serving. Before tax. Dining: ${b.sittings} sitting${b.sittings === 1 ? "" : "s"} of ${HALL.sitting}.${hasNv ? " Non-veg guests get the vegetarian dishes too." : ""}</p>
+    <ul>${b.chosen.map(d => `<li>${d.name}</li>`).join("")}</ul>
+    ${small || big ? `<p class="error">We cater for ${HALL.minGuests} to ${HALL.maxGuests.toLocaleString("en-IN")} guests. Change the guest number.</p>` : '<p class="row"><a class="btn" href="book.html">Take this menu to a date</a><button type="button" class="btn line" data-clear>Clear</button></p>'}`;
+};
+const sync = () => { f.elements.nv.disabled = vegOnly; menu.set(m); bill(); };
+f.elements.guests.value = m.guests; f.elements.nv.value = Math.min(m.nonvegGuests, m.guests);
+f.addEventListener("input", e => {
+  if (e.target.name === "guests") m.guests = Math.max(0, Math.floor(+e.target.value) || 0);
+  if (e.target.name === "nv") m.nonvegGuests = Math.max(0, Math.floor(+e.target.value) || 0);
+  if (e.target.name === "vegonly") { vegOnly = e.target.checked; if (vegOnly) m.ids = m.ids.filter(id => !all.find(d => d.id === id).nonveg); courses(); }
+  if (e.target.value && e.target.closest(".dish")) m.ids = e.target.checked ? [...new Set([...m.ids, e.target.value])] : m.ids.filter(i => i !== e.target.value);
+  sync();
+});
+f.onsubmit = e => e.preventDefault();
+$("#presets").onclick = e => {
+  const b = e.target.closest("[data-p]"); if (!b) return;
+  m.ids = [...HALL.presets.find(p => p.id === b.dataset.p).dishes]; vegOnly = false; f.elements.vegonly.checked = false; courses(); sync();
+};
+$("#bill").onclick = e => { if (e.target.closest("[data-clear]")) { m.ids = []; courses(); sync(); } };
+courses(); sync();
+</script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

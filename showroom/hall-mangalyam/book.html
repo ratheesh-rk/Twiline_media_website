@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Free dates and booking enquiry: Mangalyam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body>
+<div data-head></div>
+<main id="main">
+<section class="pad"><h1>Dates and booking</h1><p class="lead">Choose a date and session. Sending the enquiry holds it for seven days. No payment is taken here.</p>
+<div class="book"><div id="cal"></div>
+<form id="f" novalidate>
+<h2 id="date">Choose a date</h2>
+<fieldset class="sessions"><legend>Session</legend></fieldset>
+<div class="fields">
+<label>Occasion<select name="occasion"><option>Wedding</option><option>Reception</option><option>Engagement</option><option>Seemantham</option><option>Sixtieth birthday</option><option>Other function</option></select></label>
+<label>Guests<input type="number" name="guests" min="100" max="1200" inputmode="numeric" required></label>
+<label class="tick full-w"><input type="checkbox" name="food" checked> Include food from our kitchen</label>
+<label class="tick full-w"><input type="checkbox" name="lawn"> Add the open lawn, ₹20,000</label>
+<label class="full-w">Guest rooms (₹1,500 each)<select name="rooms"></select></label>
+<label>Your name<input name="name" autocomplete="name" required></label>
+<label>Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+<label class="full-w">Anything else<textarea name="note" rows="3"></textarea></label></div>
+<div id="sum" aria-live="polite" style="margin:18px 0"></div>
+<p class="error" id="err" role="alert"></p>
+<button class="btn">Send enquiry and hold the date</button>
+</form></div></section>
+</main>
+<div data-foot></div>
+<script src="kit.js"></script><script src="data.js"></script><script src="logic.js"></script><script src="site.js"></script>
+<script>
+const { $, q, today, valid, calendar, menu } = Site;
+const f = $("#f"), m = menu.get();
+let date = valid(q.get("date")) && q.get("date") >= today ? q.get("date") : "", session = HALL.sessions.some(s => s.id === q.get("session")) ? q.get("session") : "";
+f.elements.guests.value = m.guests;
+f.elements.food.checked = m.ids.length > 0;
+f.elements.rooms.innerHTML = Array.from({ length: 13 }, (_, i) => `<option>${i}</option>`).join("");
+const long = d => { const [y, mo, da] = d.split("-").map(Number); return new Date(y, mo - 1, da).toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); };
+const sessions = () => {
+  const list = Kit.list("booking"), day = date ? Plan.day(list, HALL, date) : HALL.sessions.map(s => ({ ...s }));
+  if (day.find(s => s.id === session)?.held) session = "";
+  if (!session && date) session = day.find(s => !s.held)?.id || "";
+  $("#date").textContent = date ? long(date) : "Choose a date";
+  $(".sessions").innerHTML = `<legend>Session</legend>` + day.map(s => `<label><input type="radio" name="session" value="${s.id}"${s.id === session ? " checked" : ""}${s.held ? " disabled" : ""}><span>${s.id}<small>${s.time}. ${s.held ? "Booked" : Kit.inr(s.rent)}</small></span></label>`).join("");
+};
+const totals = () => {
+  const guests = Math.max(0, Math.floor(+f.elements.guests.value) || 0), food = f.elements.food.checked;
+  const share = m.guests ? Math.min(1, m.nonvegGuests / m.guests) : 0;
+  const b = Plan.quote(HALL, { ids: food ? m.ids : [], guests, nonvegGuests: Math.round(guests * share) });
+  const rent = HALL.sessions.find(s => s.id === session)?.rent || 0;
+  const lawn = f.elements.lawn.checked ? 20000 : 0, rooms = 1500 * +f.elements.rooms.value;
+  return { b, rent, lawn, rooms, guests, total: rent + lawn + rooms + b.food };
+};
+const sum = () => {
+  const t = totals(), food = f.elements.food.checked;
+  $("#sum").innerHTML = `<div class="sum"><span>Hall rent</span><b>${t.rent ? Kit.inr(t.rent) : "Choose a session"}</b></div>
+    ${food ? t.b.chosen.length ? `<div class="sum"><span>Food: ${t.b.chosen.length} dishes, ${Kit.inr(t.b.vegPlate)} veg plate${t.b.nonvegPlate > t.b.vegPlate ? `, ${t.b.nonvegGuests} non-veg at ${Kit.inr(t.b.nonvegPlate)}` : ""}</span><b>${Kit.inr(t.b.food)}</b></div>` : `<div class="sum"><span>Food</span><b><a href="menu.html">Build a menu</a></b></div>` : ""}
+    ${t.lawn ? `<div class="sum"><span>Open lawn</span><b>${Kit.inr(t.lawn)}</b></div>` : ""}${t.rooms ? `<div class="sum"><span>Guest rooms</span><b>${Kit.inr(t.rooms)}</b></div>` : ""}
+    <div class="sum big"><span>Estimate</span><span>${Kit.inr(t.total)}</span></div><p class="small">Before tax and decoration.${food && t.b.chosen.length ? ' <a href="menu.html">Change the menu</a>' : ""}</p>`;
+};
+const draw = calendar($("#cal"), { sel: () => date, onPick: d => { date = d; session = ""; $("#err").textContent = ""; sessions(); sum(); } });
+f.addEventListener("input", e => { if (e.target.name === "session") session = e.target.value; sum(); });
+f.addEventListener("change", e => { if (e.target.name === "session") session = e.target.value; sum(); });
+addEventListener("storage", () => { sessions(); sum(); });
+f.onsubmit = e => {
+  e.preventDefault();
+  const { name, phone, guests } = f.elements, t = totals();
+  let bad = "", field;
+  if (!date) bad = "Choose a date in the calendar.";
+  else if (!session) bad = "Both sessions are booked that day. Choose another date.";
+  else if (Plan.holder(Kit.list("booking"), date, session)) bad = "That session has just been booked. Choose another.";
+  else if (t.guests < HALL.minGuests || t.guests > HALL.maxGuests) { bad = `Guests must be between ${HALL.minGuests} and ${HALL.maxGuests}.`; field = guests; }
+  else if (!name.value.trim()) { bad = "Enter your name."; field = name; }
+  else if (phone.value.replace(/\D/g, "").length < 10) { bad = "Enter a phone number with at least 10 digits."; field = phone; }
+  $("#err").textContent = bad;
+  [name, phone, guests].forEach(el => el.setAttribute("aria-invalid", el === field));
+  if (bad) { sessions(); draw(); (field || $("#err")).scrollIntoView({ block: "center" }); field?.focus(); return; }
+  const record = Kit.save("booking", {
+    Date: date, Session: session, Occasion: f.elements.occasion.value, Guests: t.guests,
+    Menu: t.b.chosen.map(d => d.name).join(", "), "Veg plate": t.b.chosen.length ? Kit.inr(t.b.vegPlate) : "", "Non-veg plate": t.b.nonvegPlate > t.b.vegPlate ? Kit.inr(t.b.nonvegPlate) : "",
+    Lawn: t.lawn ? "Yes" : "", "Guest rooms": t.rooms ? f.elements.rooms.value : "", Estimate: Kit.inr(t.total), Name: name.value.trim(), Phone: phone.value.trim(), Note: f.elements.note.value.trim()
+  });
+  draw();
+  const box = Kit.confirm(f, record, { title: "Date held", text: "It is held for seven days. We will call you to confirm. Nothing has been charged.", again: "Make another enquiry" });
+  box.querySelector("button").onclick = () => { location.href = "book.html"; };
+};
+sessions(); sum();
+</script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

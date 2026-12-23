@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Pick a day and time to see the school.">
+<title>Book a campus visit | Akshara Vidyalayam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="visit">
+<header id="top"></header>
+<main id="main">
+<div class="wrap sec narrow">
+  <h1>Book a campus visit</h1>
+  <p class="lead">About 45 minutes: classrooms, lab, library and a talk with a teacher. Two families to a time.</p>
+  <img class="wide-photo" src="images/class.jpg" alt="An empty classroom with wooden desks and a board">
+  <form class="card" id="visit">
+    <h2>Day</h2><div class="days" id="days"></div>
+    <h2>Time</h2><div class="times" id="times"></div>
+    <h2>Your details</h2>
+    <div class="form">
+      <label>Parent name<input name="parent" required autocomplete="name"></label>
+      <label>Mobile number<input name="phone" type="tel" inputmode="tel" required pattern="[0-9 +\-]{10,15}" title="10-digit mobile number" autocomplete="tel"></label>
+      <label>Class sought<select name="cls"></select></label>
+      <label>People coming<select name="people"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+    </div>
+    <p class="err" id="visit-err" role="alert"></p>
+    <button class="btn" type="submit">Book the visit</button>
+  </form>
+</div>
+</main>
+<footer id="foot"></footer>
+<script src="kit.js"></script>
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="site.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

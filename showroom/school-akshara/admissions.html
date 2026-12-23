@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="How to get admission, which documents to bring and the key dates.">
+<title>Admissions: class by age, documents and dates | Akshara Vidyalayam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="admissions">
+<header id="top"></header>
+<main id="main">
+<div class="wrap sec">
+  <h1>Admissions 2027-28</h1>
+  <p class="lead">Apply online or at the office. The class depends on the child's age on 1 June (sample rule).</p>
+  <div class="desk" id="finder"><h2>Class by age</h2><div data-finder></div></div>
+</div>
+<section class="band"><div class="wrap sec">
+  <h2>How it goes</h2>
+  <ol class="steps">
+    <li><h3>Visit</h3><p>See classrooms and meet a teacher. <a href="visit.html">Book a time</a>.</p></li>
+    <li><h3>Apply</h3><p>The online form takes about five minutes and keeps your draft. <a href="apply.html">Start</a>.</p></li>
+    <li><h3>Family meeting</h3><p>A short talk with parent and child in March. No entrance test for kindergarten.</p></li>
+    <li><h3>Pay and join</h3><p>The admission fee holds the seat. Bring original documents then.</p></li>
+  </ol>
+</div></section>
+<section class="wrap sec split">
+  <div>
+    <h2>Documents to bring</h2>
+    <label class="field" for="doc-class">Class sought<select id="doc-class"></select></label>
+    <ul class="ticks" id="doc-list"></ul>
+    <p class="small">One copy of each, with the originals for checking.</p>
+  </div>
+  <figure class="side"><img src="images/library.jpg" alt="A stack of school books" loading="lazy"><figcaption>Books are handed out on the first day.</figcaption></figure>
+</section>
+<section class="wrap sec" id="dates"><h2>Key dates</h2><ol class="dates" data-dates=""></ol></section>
+<section class="wrap sec split" id="ask">
+  <div>
+    <h2>Ask the office</h2>
+    <form class="form" id="enquiry">
+      <label>Parent name<input name="parent" data-label="Parent name" required autocomplete="name"></label>
+      <label>Mobile number<input name="phone" data-label="Phone" type="tel" inputmode="tel" required pattern="[0-9 +\-]{10,15}" title="10-digit mobile number" autocomplete="tel"></label>
+      <label>Class sought<select name="cls" data-label="Class sought"></select></label>
+      <label class="wide">Your question<textarea name="q" data-label="Question" rows="3" required></textarea></label>
+      <button class="btn" type="submit">Send question</button>
+    </form>
+  </div>
+  <div>
+    <h2>Common questions</h2>
+    <details><summary>Is there a waiting list?</summary><p>Yes, when a class is full. The office calls in the order applications arrived.</p></details>
+    <details><summary>Can a child join in the middle of the year?</summary><p>If there is a seat, with a transfer certificate. Ask the office.</p></details>
+    <details><summary>Is the school bus compulsory?</summary><p>No. The routes and charges are on the <a href="fees.html">fees page</a>.</p></details>
+    <details><summary>Which second language is taught?</summary><p>Malayalam or Hindi. Choose it on the application.</p></details>
+  </div>
+</section>
+</main>
+<footer id="foot"></footer>
+<script src="kit.js"></script>
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="site.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

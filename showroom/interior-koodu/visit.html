@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Book a design visit | Koodu Interiors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="visit">
+<header id="top" class="rail"></header>
+<div class="shell">
+<main id="main">
+<section class="page-head"><h1>Book a design visit</h1><p>Choose a designer, a day and a time. We are closed on Sundays.</p></section>
+<div class="book" id="book">
+<form id="book-form" class="form">
+  <fieldset id="who" class="who"><legend>Designer</legend></fieldset>
+  <fieldset class="chips"><legend>Where</legend><label class="day"><input type="radio" name="Where" value="At my home" checked required><span>At my home</span></label><label class="day"><input type="radio" name="Where" value="At the studio" required><span>At the studio</span></label></fieldset>
+  <fieldset class="chips"><legend>Day</legend><div id="days" class="chip-row"></div></fieldset>
+  <fieldset class="chips"><legend>Time</legend><div id="times" class="chip-row"></div></fieldset>
+  <p id="warn" class="warn" role="alert"></p>
+  <div class="fields">
+    <label>Your name<input name="Name" autocomplete="name" required></label>
+    <label>Phone<input name="Phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+ ]{10,15}" title="10 digit phone number" required></label>
+    <label>Area or locality<input name="Locality" required></label>
+    <label>Home<select name="Home"><option>1 BHK</option><option selected>2 BHK</option><option>3 BHK</option><option>4 BHK or villa</option></select></label>
+  </div>
+  <label>Anything we should know<textarea name="Note" rows="3"></textarea></label>
+  <button class="btn">Request this visit</button>
+</form>
+<aside><img src="images/shelf.jpg" alt="A styled living corner with a sofa and terracotta wall" loading="lazy"><h2>On the day</h2><p>The visit takes about an hour. Keep the floor plan handy and tell us which rooms come first.</p><p>To change a time, call <a href="tel:+910000000000">00000 00000</a>.</p></aside>
+</div>
+</main>
+<footer id="foot"></footer>
+</div>
+<script src="kit.js"></script>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script src="visit.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

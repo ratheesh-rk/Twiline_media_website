@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kanakku: fee register, reminders and receipts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body class="app">
+<header class="appbar">
+  <div class="wrap">
+    <a class="logo" href="index.html">Kanakku</a>
+    <span id="centre"></span>
+    <nav aria-label="Sections">
+      <button type="button" data-view="month">This month</button>
+      <button type="button" data-view="students">Students</button>
+      <button type="button" data-view="receipts">Receipts</button>
+      <button type="button" data-view="settings">Settings</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="alert" id="warn" role="alert" hidden></p>
+  <p class="hint" id="sample" hidden>These are made-up sample students. Data is kept only in this browser, on this device. <button type="button" class="link" data-view="settings">Start with your own list</button></p>
+
+  <section data-panel="month" aria-labelledby="month-name">
+    <div class="monthbar">
+      <button type="button" class="arrow" data-step="-1" aria-label="Previous month">&#8249;</button>
+      <h1 id="month-name"></h1>
+      <button type="button" class="arrow" data-step="1" aria-label="Next month">&#8250;</button>
+      <label class="sr" for="month-pick">Go to month</label><select id="month-pick"></select>
+    </div>
+    <div class="totals" id="totals"></div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Show"><button type="button" data-filter="all">All</button><button type="button" data-filter="due">Not paid</button><button type="button" data-filter="paid">Paid</button></div>
+      <select data-batch aria-label="Batch"></select>
+      <input type="search" data-search placeholder="Search name or phone" aria-label="Search students">
+      <button type="button" class="btn line" data-export="month">Export month (CSV)</button>
+    </div>
+    <table class="ledger"><thead><tr><th scope="col">Student</th><th scope="col">Batch</th><th scope="col" class="num">Fee</th><th scope="col">Status</th><th scope="col"><span class="sr">Actions</span></th></tr></thead><tbody id="month-rows"></tbody></table>
+  </section>
+
+  <section data-panel="students" hidden>
+    <div class="head"><h1>Students</h1><span id="student-count"></span></div>
+    <div class="tools">
+      <button type="button" class="btn" id="add">Add student</button>
+      <button type="button" class="btn line" id="paste">Paste a list (CSV)</button>
+      <select data-batch aria-label="Batch"></select>
+      <input type="search" data-search placeholder="Search name or phone" aria-label="Search students">
+      <button type="button" class="btn line" data-export="students">Export students (CSV)</button>
+    </div>
+    <table class="ledger"><thead><tr><th scope="col">Student</th><th scope="col">Batch</th><th scope="col" class="num">Monthly fee</th><th scope="col">Fees from</th><th scope="col"><span class="sr">Actions</span></th></tr></thead><tbody id="student-rows"></tbody></table>
+  </section>
+
+  <section data-panel="receipts" hidden>
+    <div class="head"><h1>Receipts</h1></div>
+    <div class="tools">
+      <input type="search" data-search placeholder="Search number or name" aria-label="Search receipts">
+      <button type="button" class="btn line" data-export="receipts">Export receipts (CSV)</button>
+    </div>
+    <table class="ledger"><thead><tr><th scope="col">Receipt</th><th scope="col">Student</th><th scope="col">For</th><th scope="col" class="num">Amount</th><th scope="col">Mode</th><th scope="col"><span class="sr">Actions</span></th></tr></thead><tbody id="receipt-rows"></tbody></table>
+  </section>
+
+  <section data-panel="settings" hidden class="settings">
+    <div class="head"><h1>Settings</h1></div>
+    <form id="centre-form">
+      <h2>Your centre</h2>
+      <p>Printed on receipts and written in reminders.</p>
+      <label>Name<input name="name" required></label>
+      <label>Town<input name="place"></label>
+      <label>Phone<input name="phone" type="tel"></label>
+      <button type="submit" class="btn">Save</button>
+    </form>
+    <div>
+      <h2>Your data</h2>
+      <p>Students, payments and receipts are stored in this browser on this device. Nothing is sent to a server. Clearing the browser's site data deletes them, and another phone or computer will not see them. Export the CSV files regularly.</p>
+      <p><button type="button" class="btn line" id="reset">Restore sample data</button> <button type="button" class="btn line" id="empty">Start with an empty list</button></p>
+    </div>
+  </section>
+  <p class="demo">Demo. The centre and students shown at first are made up.</p>
+</main>
+
+<dialog id="pay" aria-labelledby="pay-title">
+  <form id="pay-form" novalidate>
+    <h2 id="pay-title">Mark paid</h2><p id="pay-who"></p>
+    <label>Amount received (₹)<input name="amount" inputmode="numeric" required></label>
+    <label>Paid by<select name="mode"><option>UPI</option><option>Cash</option><option>Bank transfer</option><option>Cheque</option></select></label>
+    <label>Date<input name="date" type="date" required></label>
+    <p class="err" id="pay-err" role="alert"></p>
+    <div class="end"><button type="button" class="btn line" data-close>Cancel</button><button type="submit" class="btn">Save and show receipt</button></div>
+  </form>
+</dialog>
+
+<dialog id="receipt" aria-label="Receipt">
+  <div id="receipt-body"></div>
+  <div class="end">
+    <button type="button" class="link danger" id="receipt-cancel">Cancel this receipt</button>
+    <button type="button" class="btn line" data-close>Close</button>
+    <a class="btn line" id="receipt-wa" target="_blank" rel="noopener">Send on WhatsApp</a>
+    <button type="button" class="btn" id="print-btn">Print</button>
+  </div>
+</dialog>
+
+<dialog id="student" aria-labelledby="student-title">
+  <form id="student-form" novalidate>
+    <h2 id="student-title">Add student</h2>
+    <label>Student name<input name="name" required autocomplete="off"></label>
+    <label>Parent name<input name="parent" autocomplete="off"></label>
+    <label>Parent's WhatsApp number<input name="phone" type="tel" inputmode="tel" required autocomplete="off"></label>
+    <label>Batch<input name="batch" list="batch-list" required autocomplete="off"></label><datalist id="batch-list"></datalist>
+    <label>Monthly fee (₹)<input name="fee" inputmode="numeric" required></label>
+    <label>First fee month (year-month)<input name="joined" placeholder="2027-01" required></label>
+    <p class="small" id="fee-note"></p>
+    <p class="err" id="student-err" role="alert"></p>
+    <div class="end"><button type="button" class="btn line" data-close>Cancel</button><button type="submit" class="btn">Save</button></div>
+  </form>
+</dialog>
+
+<dialog id="import" aria-labelledby="import-title">
+  <h2 id="import-title">Paste a student list</h2>
+  <p>One student to a line: name, parent, phone, batch, monthly fee. Cells copied from a spreadsheet also work. Fees start from the month open on the first screen.</p>
+  <label>List<textarea id="import-text" rows="7" placeholder="name,parent,phone,batch,fee&#10;Anu K,Kumar,0000000000,Class 9 Maths,1200"></textarea></label>
+  <div id="import-preview" aria-live="polite"></div>
+  <div class="end"><button type="button" class="btn line" data-close>Cancel</button><button type="button" class="btn" id="import-go" disabled>Add students</button></div>
+</dialog>
+
+<dialog id="ask" aria-labelledby="ask-title">
+  <h2 id="ask-title"></h2><p id="ask-text"></p>
+  <div class="end"><button type="button" class="btn line" data-close>Keep as it is</button><button type="button" class="btn warn" id="ask-yes">Yes</button></div>
+</dialog>
+
+<div id="toast" role="status"></div>
+<div id="print"></div>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

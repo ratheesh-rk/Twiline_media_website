@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="See what is in place and what is missing, then ask for counselling.">
+<title>Eligibility check | Kadavu Study Centre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="eligibility">
+<header id="top"></header>
+<main id="main">
+<section class="page-head"><div class="wrap"><h1>Eligibility check</h1><p class="lead">This shows what to work on. It is not an admission or visa decision, and nothing is saved until you send the request.</p></div></section>
+<section class="wrap sec narrow">
+<form class="form panel" id="quiz" novalidate>
+<label>Your goal<select name="goal"><option value="">Choose</option><option value="masters">Study a Master's</option><option value="bachelors">Study a Bachelor's</option><option value="nurse">Work as a nurse abroad</option></select></label>
+<label>Country<select name="country"></select></label>
+<label>Highest qualification<select name="qual"><option value="">Choose</option><option>Plus Two</option><option>Diploma</option><option>GNM Nursing</option><option>BSc Nursing</option><option>Other degree</option></select></label>
+<label>Marks in that qualification (%)<input name="marks" type="number" inputmode="decimal" min="35" max="100"></label>
+<label>Backlogs or supplementary papers<input name="backlogs" type="number" inputmode="numeric" min="0" max="60" value="0"></label>
+<label>English test<select name="english"><option value="none">Not taken</option><option value="mid">IELTS 5.5 to 6, or similar</option><option value="high">IELTS 6.5 or more, or OET B</option></select></label>
+<label class="wide">German level<select name="german"><option value="none">None</option><option value="a">A1 or A2</option><option value="b1">B1</option><option value="b2">B2 or higher</option></select></label>
+<button class="btn">Show what I need</button>
+</form>
+<div id="out" hidden>
+<h2 tabindex="-1">Where you stand</h2>
+<ul class="findings" id="findings"></ul>
+<p id="next"></p>
+<div class="counsel">
+<h2>Ask for counselling</h2>
+<p>Your answers go with the request, so you do not repeat them.</p>
+<form class="form panel" id="request" novalidate>
+<label>Name<input name="name" data-label="Name" autocomplete="name" maxlength="60"></label>
+<label>Mobile number<input name="phone" data-label="Phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="16"></label>
+<label class="wide">Best time to call<select name="when" data-label="Call time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
+<label class="check wide"><input type="checkbox" name="agree"><span>You may call or WhatsApp me about this.</span></label>
+<button class="btn sun">Request counselling</button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<footer id="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

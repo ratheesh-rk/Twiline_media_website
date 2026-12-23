@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Programmes and comparison: Neermaruthu Ayurveda House</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gentium+Book+Plus:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="programmes">
+<div data-head></div>
+<main id="main">
+
+<div class="wrap page-top"><h1>Programmes</h1><p class="lead">Three lengths of stay. The daily routine is the same; longer stays add rest days, reviews and kitchen time.</p></div>
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="plist" id="list"></div></div></section>
+<section class="sec white" id="compare"><div class="wrap"><h2>Side by side</h2>
+<label class="toggle"><input type="checkbox" id="diff">Show only what differs</label>
+<table class="cmp"><thead id="th"></thead><tbody id="tb"></tbody></table>
+<p class="small" style="margin-top:14px">Sample figures. Session numbers are upper limits; the physician may advise fewer. The room is charged separately.</p></div></section>
+</main>
+<div data-foot></div>
+<script src="../_kit/kit.js"></script><script src="data.js"></script><script src="app.js"></script>
+<script>
+const { $, q, img, setUrl } = App;
+$("#list").innerHTML = HOUSE.programmes.map(p => `<article class="prow"><div class="num">${p.days}<small>days</small></div><div class="ph">${img(p.img, p.alt, 'loading="lazy"')}</div><div><h3>${p.name}</h3><p>${p.fits}</p><p><b>${Kit.inr(p.fee)}</b> care and meals</p></div><a class="btn line" href="programme.html?id=${p.id}">See the days</a></article>`).join("");
+$("#th").innerHTML = `<tr><td></td>${HOUSE.programmes.map(p => `<th scope="col"><a href="programme.html?id=${p.id}">${p.days} days</a></th>`).join("")}</tr>`;
+const box = $("#diff");
+box.checked = q.get("diff") === "1";
+const draw = () => {
+  $("#tb").innerHTML = HOUSE.compare.filter(([, a, b, c]) => !box.checked || !(a === b && b === c)).map(([k, ...v]) => `<tr><th scope="row">${k}</th>${v.map(x => `<td>${x}</td>`).join("")}</tr>`).join("");
+};
+box.onchange = () => { setUrl({ diff: box.checked ? "1" : "" }); draw(); };
+draw();
+</script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

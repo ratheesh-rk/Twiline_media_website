@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Owner view: Mazhakaadu Retreat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body>
+<div data-head></div>
+<main id="main">
+
+<section style="padding-bottom:0"><div class="wrap"><h2>Availability, next free dates</h2><p class="small">Set a booking to Cancelled and its nights become free.</p><p class="error" id="warn" role="alert"></p><div class="owner-cal" id="cals"></div></div></section>
+<div id="owner"></div>
+
+</main>
+<div data-foot></div>
+<script src="kit.js"></script><script src="data.js"></script><script src="logic.js"></script><script src="site.js"></script>
+<script>
+const { $, calendar } = Site;
+const redraw = RESORT.rooms.map(r => {
+  const box = document.createElement("div"); box.className = "panel";
+  box.innerHTML = `<h3>${r.name}</h3><div></div>`; $("#cals").append(box);
+  return calendar(box.lastElementChild, { room: () => r.name, sel: () => ({ in: "", out: "" }), onPick: s => s });
+});
+const host = $("#owner");
+/* Stop a cancelled booking being revived on top of another one. Runs before the kit's own handler. */
+document.addEventListener("change", e => {
+  const s = e.target.closest("#owner [data-ref]"); if (!s) return;
+  const rec = Kit.list("booking").find(r => r.ref === s.dataset.ref);
+  $("#warn").textContent = "";
+  if (rec && s.value !== "Cancelled" && !Stay.free(Kit.list("booking"), rec.data.Room, rec.data["Check in"], rec.data["Check out"], rec.ref)) {
+    e.stopPropagation(); s.value = rec.status;
+    $("#warn").textContent = `${rec.ref} cannot be restored: those nights are now booked by someone else.`;
+    $("#warn").scrollIntoView({ block: "center" });
+  }
+}, true);
+Kit.owner(host, { title: "Enquiries and bookings", summary: list => {
+  const nights = list.filter(r => r.status !== "Cancelled" && r.data["Check out"] > Kit.isoDay()).reduce((s, r) => s + Stay.nights(r.data["Check in"], r.data["Check out"]).filter(d => d >= Kit.isoDay()).length, 0);
+  return `<div><b>${nights}</b><span>Room nights held ahead</span></div>`;
+} });
+host.addEventListener("change", () => redraw.forEach(d => d()));
+</script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

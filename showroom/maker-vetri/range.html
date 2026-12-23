@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pump range | Vetri Flow Pumps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="range">
+<main id="main">
+<div class="page-h"><div class="wrap"><h1>Pump range</h1><p>Filter by application, supply and size. Tick up to three to compare. All figures are samples.</p></div></div>
+<div class="wrap pad catalogue"><form class="filters" id="filters" aria-label="Filter pumps">
+<label>Search<input name="term" type="search"></label>
+<label>Application<select name="app"><option value="">All</option><option value="farm">Agriculture</option><option value="building">Buildings</option><option value="industry">Industry</option></select></label>
+<label>Supply<select name="phase"><option value="">Any phase</option><option value="Single">Single phase</option><option value="Three">Three phase</option></select></label>
+<label>Power up to<select name="power"><option value="">Any</option><option value="2">2 HP</option><option value="5">5 HP</option><option value="10">10 HP</option><option value="15">15 HP</option></select></label>
+<label>Sort by<select name="sort"><option value="hp">Power</option><option value="head">Highest head</option><option value="flow">Highest flow</option></select></label>
+<button type="reset" class="btn ghost">Clear</button></form>
+<div><p id="count" role="status"></p><ul class="list" id="list"></ul><div id="tray" hidden></div></div></div>
+</main>
+<script src="kit.js"></script>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Book a stay: Mazhakaadu Retreat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body>
+<div data-head></div>
+<main id="main">
+
+<section class="title"><div class="wrap"><h1>Book a stay</h1><p>Your dates are held as soon as you send. We confirm by phone or WhatsApp. No payment is taken here.</p></div></section>
+<section style="padding-top:24px"><div class="wrap">
+<form id="f" class="book" novalidate>
+<div>
+<fieldset><legend>1. Room</legend><div id="rooms"></div></fieldset>
+<fieldset><legend>2. Dates</legend><p class="small">Tap your check-in day, then your check-out day. The room is free again on the check-out day.</p><div id="cal"></div></fieldset>
+<fieldset><legend>3. Stay type</legend><div id="pkgs"></div></fieldset>
+<fieldset><legend>4. Extras</legend><div id="extras"></div></fieldset>
+<fieldset><legend>5. Your details</legend><div class="fields">
+<label>Your name<input name="name" autocomplete="name" required></label>
+<label>Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+<label>Guests<select name="guests"></select></label>
+<label>Arriving by<select name="travel"><option>Car</option><option>Train to Kottayam</option><option>Flight to Cochin</option><option>Not decided</option></select></label>
+<label class="full">Food, health or travel notes<textarea name="note" rows="3"></textarea></label></div></fieldset>
+</div>
+<aside class="panel summary"><h3>Your stay</h3><div id="sum" aria-live="polite"></div><p class="error" id="err" role="alert"></p><p><button class="btn" style="width:100%">Send booking request</button></p><p class="small">Sample prices, before tax.</p></aside>
+</form></div></section>
+
+</main>
+<div data-foot></div>
+<script src="kit.js"></script><script src="data.js"></script><script src="logic.js"></script><script src="site.js"></script>
+<script>
+const { $, q, esc, calendar, today } = Site;
+const f = $("#f");
+const pickOne = (list, id) => (list.some(x => x.id === id) ? id : list[0].id);
+let room = pickOne(RESORT.rooms, q.get("room")), pkg = pickOne(RESORT.packages, q.get("pkg"));
+let sel = { in: "", out: "" };
+const roomOf = () => RESORT.rooms.find(r => r.id === room);
+if (Stay.valid(q.get("in")) && q.get("in") >= today) {
+  const out = q.get("out");
+  if (Stay.valid(out) && Stay.free(Kit.list("booking"), roomOf().name, q.get("in"), out)) sel = { in: q.get("in"), out };
+  else if (!Stay.booked(Kit.list("booking"), roomOf().name)[q.get("in")]) sel = { in: q.get("in"), out: "" };
+}
+$("#rooms").innerHTML = RESORT.rooms.map(r => `<label class="choice"><input type="radio" name="room" value="${r.id}"${r.id === room ? " checked" : ""}><span>${r.name}<small>Sleeps ${r.sleeps}. ${r.short}</small></span><em>${Kit.inr(r.rate)}</em></label>`).join("");
+$("#pkgs").innerHTML = RESORT.packages.map(p => `<label class="choice"><input type="radio" name="pkg" value="${p.id}"${p.id === pkg ? " checked" : ""}><span>${p.name}<small>${p.text}${p.min > 1 ? ` At least ${p.min} nights.` : ""}</small></span><em>${p.perPerson ? "+" + Kit.inr(p.perPerson) : "Included"}</em></label>`).join("");
+$("#extras").innerHTML = RESORT.extras.map(x => `<label class="choice"><input type="checkbox" name="extra" value="${x.id}"${q.get("extra") === x.id ? " checked" : ""}><span>${x.name}<small>${x.note}</small></span><em>${Kit.inr(x.price)}</em></label>`).join("");
+const chosen = () => [...f.querySelectorAll("[name=extra]:checked")].map(x => x.value);
+const fillGuests = () => {
+  const s = f.elements.guests, keep = +s.value || +q.get("guests") || 2, max = roomOf().sleeps;
+  s.innerHTML = Array.from({ length: max }, (_, i) => `<option>${i + 1}</option>`).join("");
+  s.value = Math.min(keep, max);
+};
+const quote = () => Stay.price(RESORT, { room, from: sel.in, to: sel.out, guests: +f.elements.guests.value, pkg, extras: chosen() });
+const problem = () => {
+  const p = RESORT.packages.find(x => x.id === pkg);
+  if (!sel.in || !sel.out) return "Choose your check-in and check-out days.";
+  if (!Stay.free(Kit.list("booking"), roomOf().name, sel.in, sel.out)) return "Those nights are no longer free. Choose other dates.";
+  if (Stay.nights(sel.in, sel.out).length < p.min) return `${p.name} needs at least ${p.min} nights.`;
+  return "";
+};
+const summary = () => {
+  const meals = f.querySelector("[name=extra][value=meals]"), has = RESORT.packages.find(x => x.id === pkg).meals;
+  meals.disabled = has; if (has) meals.checked = false;
+  meals.closest("label").querySelector("small").textContent = has ? "Already in your stay type" : "Per guest, per night";
+  const p = quote();
+  $("#sum").innerHTML = `<dl><div><dt>Room</dt><dd>${roomOf().name}</dd></div><div><dt>Check in</dt><dd>${sel.in ? Kit.day(sel.in) : "Choose"}</dd></div><div><dt>Check out</dt><dd>${sel.out ? Kit.day(sel.out) : "Choose"}</dd></div>${p.lines.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${Kit.inr(v)}</dd></div>`).join("")}</dl>${p.nights ? `<p class="total"><span>Total</span><span>${Kit.inr(p.total)}</span></p>` : '<p class="small">The price appears once both dates are chosen.</p>'}`;
+  $("#err").textContent = sel.out ? problem() : "";
+};
+const draw = calendar($("#cal"), { room: () => roomOf().name, sel: () => sel, onPick: s => { sel = s; summary(); } });
+f.addEventListener("change", e => {
+  if (e.target.name === "room") {
+    room = e.target.value; fillGuests();
+    if (sel.in && (sel.out ? !Stay.free(Kit.list("booking"), roomOf().name, sel.in, sel.out) : Stay.booked(Kit.list("booking"), roomOf().name)[sel.in])) sel = { in: "", out: "" };
+    draw();
+  }
+  if (e.target.name === "pkg") pkg = e.target.value;
+  summary();
+});
+f.onsubmit = e => {
+  e.preventDefault();
+  const name = f.elements.name, phone = f.elements.phone;
+  let bad = problem(), field;
+  if (!bad && !name.value.trim()) { bad = "Enter your name."; field = name; }
+  if (!bad && phone.value.replace(/\D/g, "").length < 10) { bad = "Enter a phone number with at least 10 digits."; field = phone; }
+  $("#err").textContent = bad;
+  [name, phone].forEach(el => el.setAttribute("aria-invalid", el === field));
+  if (bad) { (field || $("#err")).scrollIntoView({ block: "center" }); field?.focus(); return; }
+  const p = quote();
+  const record = Kit.save("booking", {
+    Room: roomOf().name, "Check in": sel.in, "Check out": sel.out, Nights: p.nights, Guests: f.elements.guests.value,
+    Package: RESORT.packages.find(x => x.id === pkg).name, Extras: RESORT.extras.filter(x => chosen().includes(x.id)).map(x => x.name).join(", "),
+    Name: name.value.trim(), Phone: phone.value.trim(), "Arriving by": f.elements.travel.value, Note: f.elements.note.value.trim(), Estimate: Kit.inr(p.total)
+  });
+  const box = Kit.confirm(f, record, { title: "Dates held for you", text: "We will confirm by phone or WhatsApp. Nothing has been charged.", again: "Make another booking" });
+  box.querySelector("button").onclick = () => { box.remove(); f.hidden = false; f.reset(); location.href = "book.html"; };
+};
+fillGuests(); summary();
+</script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quote list | Vetri Flow Pumps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="quote">
+<main id="main">
+<div class="page-h"><div class="wrap"><h1>Quote list</h1><p>Set quantities, add your details and send one request.</p></div></div>
+<div class="wrap pad split even"><div><h2>Models</h2><div id="items"></div></div>
+<div><h2>Your details</h2><form class="form" id="qform">
+<label class="">Name<input name="name" data-label="Name" type="text" required autocomplete="name"></label><label class="">Phone<input name="phone" data-label="Phone" type="tel" required pattern="[0-9+ \(\)\-]{8,}" title="At least 8 digits" autocomplete="tel"></label>
+<label class="">Email<input name="email" data-label="Email" type="email" autocomplete="email"></label><label class="">Firm<input name="firm" data-label="Firm" type="text" autocomplete="organization"></label>
+<label class="">Town or port<input name="town" data-label="Town or port" type="text" required></label><label class="">Country<input name="country" data-label="Country" type="text" required value="India" autocomplete="country-name"></label>
+<label class="full">Message<textarea name="message" data-label="Message"></textarea></label>
+<p class="full bad" id="qerr" role="alert" style="margin:0"></p>
+<button class="btn full">Send quote request</button></form></div></div>
+</main>
+<script src="kit.js"></script>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

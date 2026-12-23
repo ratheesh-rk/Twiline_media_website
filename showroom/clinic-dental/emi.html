@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instalment calculator | Punchiri Dental</title>
+<meta name="description" content="Example monthly instalment for a dental treatment.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='14' fill='%23c2410c'/%3E%3Cpath d='M10 17c2 8 6 11 10 11s8-3 10-11' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="emi">
+<header id="top"></header>
+<main id="main">
+<div class="band"><div class="wrap intro"><h1>Instalment calculator</h1><p class="lead">A sample calculation at 14% a year. Real rates, fees and approval come from the lender.</p></div></div><div class="wrap two">
+<form id="calc" class="panel plain"><div class="grid">
+<div class="field wide"><label for="pick">Treatment</label><select id="pick"></select></div>
+<div class="field"><label for="cost">Treatment cost (rupees)</label><input type="number" id="cost" min="3000" max="500000" step="500" inputmode="numeric" aria-describedby="calc-err"></div>
+<div class="field"><label for="down">Paid at the start (rupees)</label><input type="number" id="down" min="0" step="500" inputmode="numeric" aria-describedby="calc-err"></div>
+<div class="field wide"><label for="months">Months</label><select id="months"><option>3</option><option>6</option><option>9</option><option>12</option><option>18</option></select></div>
+</div><p class="err" id="calc-err" role="alert"></p></form>
+<div>
+<div class="result" id="result" aria-live="polite"><p class="crumb">Sample monthly amount</p><p class="amount" id="monthly"></p><dl class="lines" id="lines"></dl></div>
+<form id="ask" novalidate><h2>Ask the desk about instalments</h2><div class="grid">
+<div class="field"><label for="name">Your name</label><input id="name" aria-describedby="name-err" name="Name" autocomplete="name"><p class="err" id="name-err"></p></div>
+<div class="field"><label for="phone">Phone</label><input id="phone" aria-describedby="phone-err" name="Phone" type="tel" inputmode="tel" autocomplete="tel"><p class="err" id="phone-err"></p></div>
+<div class="field wide"><label class="check"><input type="checkbox" id="ok" name="consent" aria-describedby="ok-err"> <span>The clinic may call or message me about this.</span></label><p class="err" id="ok-err"></p></div>
+</div><button type="submit" class="btn" id="send">Send request</button></form>
+</div></div>
+</main>
+<footer id="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

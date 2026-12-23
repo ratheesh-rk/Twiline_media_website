@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Book a showroom visit, Thara Tile Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="styles.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="visit">
+<header class="top" id="top"></header>
+<main>
+<section class="band first split"><div><h1>Visit the showroom</h1><p class="lead">See the tiles laid on panels and sit with someone to work through your rooms. Book a time so we can keep it free.</p>
+<dl class="spec"><div><dt>Where</dt><dd>Kakkanad, Kochi</dd></div><div><dt>Hours</dt><dd>Monday to Saturday, 10 am to 7 pm</dd></div><div><dt>Phone</dt><dd><a href="tel:+910000000000">00000 00000</a></dd></div></dl>
+<img class="photo" src="../_materials/img/bath06.jpg" alt="White bathroom with a freestanding tub, plant and basin"></div>
+<div><form id="visitform" class="fields">
+<label>Your name<input name="who" data-label="Name" required autocomplete="name" maxlength="60"></label><label>Phone<input name="phone" data-label="Phone" type="tel" required inputmode="tel" autocomplete="tel" pattern="(\+91[ \-]?)?[0-9]{5}[ \-]?[0-9]{5}" title="10 digit mobile number"></label>
+<label>Date<input name="date" data-label="Date" type="date" required></label><p class="warn" id="dateerr" role="status"></p>
+<label>Time<select name="time" data-label="Time" required><option value="">Choose a time</option></select></label>
+<label>Coming for<select name="for" data-label="Coming for"><option>Floor tiles</option><option>Bathroom</option><option>Kitchen wall</option><option>Outdoor and porch</option><option>Whole house</option></select></label>
+<label>Note (optional)<textarea name="note" data-label="Note" rows="3" maxlength="300"></textarea></label>
+<button class="btn">Book visit</button></form></div></section>
+</main>
+<footer id="foot"></footer>
+<script src="../_kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

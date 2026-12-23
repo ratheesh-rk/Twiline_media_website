@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop fashion jewellery | Tilora</title>
+<meta name="description" content="Filter necklace sets, earrings, bangles and rings by style, offer and price.">
+<meta name="theme-color" content="#8a1c50">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="shop">
+<main id="main" tabindex="-1">
+
+<div class="wrap"><div class="shophead"><div><h1>All jewellery</h1><p id="count" role="status"></p></div>
+<div class="tools"><button type="button" class="btn line-b" id="ftoggle" aria-expanded="false" aria-controls="filters">Filters<span id="fcount"></span></button><label class="sortl"><span class="sr">Sort by</span><select id="sort"><option value="">Sort: top rated (sample)</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="off">Biggest discount</option></select></label></div></div>
+<div class="shop"><form id="filters" class="filters" aria-label="Filters">
+<fieldset><legend>Category</legend><label><input type="radio" name="cat" value="" checked><span>All</span></label><label><input type="radio" name="cat" value="sets"><span>Necklace sets</span></label><label><input type="radio" name="cat" value="earrings"><span>Earrings</span></label><label><input type="radio" name="cat" value="bangles"><span>Bangles</span></label><label><input type="radio" name="cat" value="rings"><span>Rings</span></label></fieldset>
+<fieldset><legend>Style</legend><label><input type="radio" name="style" value="" checked><span>All</span></label><label><input type="radio" name="style" value="Temple"><span>Temple</span></label><label><input type="radio" name="style" value="Ethnic"><span>Ethnic</span></label><label><input type="radio" name="style" value="Kundan"><span>Kundan</span></label><label><input type="radio" name="style" value="Gold toned"><span>Gold toned</span></label><label><input type="radio" name="style" value="American diamond"><span>American diamond</span></label><label><input type="radio" name="style" value="Oxidised"><span>Oxidised</span></label></fieldset>
+<fieldset><legend>Offer</legend><label><input type="radio" name="offer" value="" checked><span>All</span></label><label><input type="radio" name="offer" value="b3"><span>Buy 3 at 999</span></label><label><input type="radio" name="offer" value="bogo"><span>Buy 1 get 1</span></label></fieldset>
+<fieldset><legend>Price</legend><label><input type="radio" name="max" value="" checked><span>All</span></label><label><input type="radio" name="max" value="499"><span>Under ₹499</span></label><label><input type="radio" name="max" value="999"><span>Under ₹999</span></label><label><input type="radio" name="max" value="1499"><span>Under ₹1,499</span></label></fieldset>
+<button type="reset" class="btn line-b">Clear filters</button></form>
+<div class="grid" id="results"></div></div></div>
+
+</main>
+<script src="../_kit/kit.js"></script>
+<script src="../_jewel/store.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

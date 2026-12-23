@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Book a site survey | Veyil Solar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,600;1,9..144,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body data-page="survey">
+<main id="main">
+<div class="wrap intro"><h1>Book a site survey</h1><p>About 45 minutes at your building. Visits Monday to Saturday.</p><p id="chosen"></p></div>
+<div class="wrap pad survey"><aside><img src="images/team.jpg" alt="Two installers placing a panel on a roof" width="1200" height="800"><img src="images/home.jpg" alt="A couple in festive dress holding a small child" width="900" height="900" loading="lazy"><p class="small">Keep a recent electricity bill ready and make sure the roof can be reached.</p></aside>
+<div><ol id="steps"><li>Building</li><li>Date and time</li><li>Your details</li></ol>
+<form id="book" novalidate>
+<fieldset><legend>Your building</legend>
+<label>Building<select name="building"><option>Home</option><option>Shop or office</option><option>Factory</option><option>School or hospital</option></select></label>
+<label>Roof<select name="roof"><option>Flat concrete</option><option>Tiled and sloping</option><option>Metal sheet</option><option>Not sure</option></select></label>
+<label>Monthly electricity bill (₹)<input name="bill" type="number" min="0" inputmode="numeric" required></label></fieldset>
+<fieldset><legend>Pick a date and time</legend><div id="days" role="group" aria-label="Date"></div><div id="slots" role="group" aria-label="Time"></div></fieldset>
+<fieldset><legend>Who should we ask for?</legend>
+<label>Name<input name="fullname" autocomplete="name" required></label>
+<label>Phone<input name="phone" type="tel" autocomplete="tel" required pattern="[0-9+ \(\)\-]{8,}" title="At least 8 digits"></label>
+<label>Area or town<input name="area" required></label>
+<label>Note for the surveyor<textarea name="note"></textarea></label></fieldset>
+<p class="bad" id="err" role="alert"></p>
+<p class="row"><button type="button" class="btn ghost" id="back">Back</button><button class="btn" id="next">Continue</button></p></form></div></div>
+</main>
+<script src="kit.js"></script>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>

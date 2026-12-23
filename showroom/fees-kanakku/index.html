@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="A fee register for tuition centres and small schools: who has not paid, a WhatsApp reminder, and a numbered receipt.">
+<title>Kanakku: fee reminder and receipt for tuition centres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="/showroom/_kit/twbar.js" defer></script></head>
+<body class="site">
+<header class="sitebar" id="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">Kanakku</a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><a href="#how">How it works</a><a href="#limits">What it does not do</a><a href="#contact">Contact</a><a class="btn" href="app.html">Open the app</a></nav>
+  </div>
+</header>
+<main>
+  <section class="wrap lede">
+    <h1>See who has not paid this month's fee.</h1>
+    <div class="lede-row">
+      <p>Kanakku is a fee register for tuition centres and small schools. It lists what is pending, opens a WhatsApp reminder to the parent and makes a numbered receipt when the money comes in.</p>
+      <p><a class="btn big" href="app.html">Open the app with sample data</a><span class="small">No login. Nothing to install.</span></p>
+    </div>
+  </section>
+  <figure class="wrap register">
+    <figcaption>Sample register, one batch</figcaption>
+    <table>
+      <thead><tr><th scope="col">Student</th><th scope="col" class="num">Fee</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Anagha S.</th><td class="num">₹1,500</td><td><span class="tag paid">Paid</span></td></tr>
+        <tr><th scope="row">Abhinav R.</th><td class="num">₹1,500</td><td><span class="tag due">Not paid</span></td></tr>
+        <tr><th scope="row">Fathima N.</th><td class="num">₹1,500</td><td><span class="tag paid">Paid</span></td></tr>
+        <tr><th scope="row">Gokul M.</th><td class="num">₹1,500</td><td><span class="tag paid">Paid</span></td></tr>
+        <tr><th scope="row">Hiba K.</th><td class="num">₹1,500</td><td><span class="tag due">Not paid</span></td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Collected ₹4,500</th><td class="num" colspan="2">Pending ₹3,000</td></tr></tfoot>
+    </table>
+  </figure>
+  <img class="wrap-img" src="images/tuition.jpg" alt="Two pupils reading and writing at a desk">
+  <section class="wrap terms" id="how">
+    <h2>How it works</h2>
+    <dl>
+      <div><dt>Add your students</dt><dd>Type them in, or paste the list from a spreadsheet: name, parent, phone, batch and monthly fee.</dd></div>
+      <div><dt>Open the month</dt><dd>Paid, part paid and not paid, with the totals collected and pending. Filter by batch.</dd></div>
+      <div><dt>Send a reminder</dt><dd>One tap opens WhatsApp with the message written: student, month and amount. You press send.</dd></div>
+      <div><dt>Take the fee</dt><dd>Enter amount, mode and date. A receipt with the next number is ready to print or send.</dd></div>
+      <div><dt>Keep a copy</dt><dd>Export the month, the students or all receipts as CSV files that open in Excel.</dd></div>
+    </dl>
+  </section>
+  <section class="limits" id="limits">
+    <div class="wrap two">
+      <div>
+        <h2>What it does not do</h2>
+        <ul>
+          <li>It does not collect money. Parents pay you as they do now.</li>
+          <li>It does not send messages on its own. Each reminder is sent by you from your WhatsApp.</li>
+          <li>It does not sync between devices. The records stay in the browser where you enter them.</li>
+          <li>It is not attendance, marks or timetable software.</li>
+        </ul>
+        <p>A version with a login and records shared between devices needs a server and is quoted separately.</p>
+      </div>
+      <img src="images/batch.jpg" alt="Pupils raising their hands in a classroom" loading="lazy">
+    </div>
+  </section>
+  <section class="wrap contact" id="contact">
+    <h2>Want it for your centre?</h2>
+    <p>Tell us how many students and batches you have.</p>
+    <p class="btns"><a class="btn" href="https://wa.me/910000000000?text=Hello%2C%20I%20want%20to%20ask%20about%20Kanakku." target="_blank" rel="noopener">Ask on WhatsApp</a><a class="btn line" href="tel:+910000000000">Call 00000 00000</a></p>
+    <p class="small"><a href="mailto:hello@kanakku.example">hello@kanakku.example</a> · Ottapalam</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">Demo website for a made-up product business, with representative stock photos. The names in the sample register are made up.</div></footer>
+<nav class="bar" aria-label="Quick actions"><a href="tel:+910000000000">Call</a><a href="https://wa.me/910000000000" target="_blank" rel="noopener">WhatsApp</a><a class="main" href="app.html">Open app</a></nav>
+<script>
+const top_ = document.getElementById("top"), menu = top_.querySelector(".menu");
+const setMenu = open => { top_.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); menu.textContent = open ? "Close" : "Menu"; };
+menu.onclick = () => setMenu(!top_.classList.contains("open"));
+top_.querySelector("nav").onclick = e => { if (e.target.closest("a")) setMenu(false); };
+</script>
+<script src="../_kit/back.js"></script>
+</body>
+</html>
